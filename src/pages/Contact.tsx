@@ -80,11 +80,11 @@ const Contact = () => {
         {/* ───────── DETAILS STRIP ───────── */}
         <section className="relative border-b border-border bg-muted overflow-hidden">
           <LinePattern variant="light" />
-          <div className="container-wide grid grid-cols-2 md:grid-cols-4 divide-x divide-foreground/10 relative z-10">
+          <div className="container-wide grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-foreground/10 relative z-10">
             {details.map((d) => {
               const Icon = d.icon;
               return (
-                <div key={d.label} className="p-6 md:p-10 first:pl-0 md:first:pl-0">
+                <div key={d.label} className="min-w-0 py-5 sm:p-6 md:p-10 sm:first:pl-0">
                   <Icon className="w-4 h-4 text-[#5B7189] mb-4" strokeWidth={1.5} />
                   <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground mb-3">
                     {d.label}
@@ -92,7 +92,7 @@ const Contact = () => {
                   {d.href ? (
                     <a
                       href={d.href}
-                      className="font-display text-base md:text-lg tracking-tight text-foreground hover:text-[#5B7189] transition-colors inline-flex items-center gap-2 group"
+                      className="font-display text-base md:text-lg tracking-tight text-foreground hover:text-[#5B7189] transition-colors inline-flex items-center gap-2 group break-words [overflow-wrap:anywhere]"
                     >
                       {d.value}
                       <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -133,7 +133,7 @@ const Contact = () => {
               </aside>
 
               <div id="contact-form" className="col-span-12 md:col-span-8">
-                <ContactSection source="sonykun.ca contact page form" />
+                <ContactSection embedded source="sonykun.ca contact page form" />
               </div>
             </div>
           </div>

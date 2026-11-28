@@ -8,9 +8,11 @@ import { translations, t } from "@/i18n/translations";
 
 interface ContactSectionProps {
   source?: string;
+  /** Rendered inside another container (e.g. Contact page) — skip outer padding. */
+  embedded?: boolean;
 }
 
-const ContactSection = ({ source = "sonykun.ca home form" }: ContactSectionProps) => {
+const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: ContactSectionProps) => {
   const [focused, setFocused] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,9 +54,9 @@ const ContactSection = ({ source = "sonykun.ca home form" }: ContactSectionProps
     }`;
 
   return (
-    <section className="py-14 md:py-20">
-      <div className="container-wide">
-        <div className="max-w-[680px] mx-auto">
+    <section className={embedded ? "" : "py-14 md:py-20"}>
+      <div className={embedded ? "" : "container-wide"}>
+        <div className={embedded ? "max-w-[680px]" : "max-w-[680px] mx-auto"}>
           <ScrollReveal>
             <h2 className="heading-section mb-4">
               {t(ct.title, lang).split("\n").map((part, i, arr) => (
