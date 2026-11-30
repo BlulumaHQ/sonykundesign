@@ -122,6 +122,20 @@ export interface Project {
 export const projects: Project[] = [
   // ── Featured Case Studies ──
   {
+    slug: "accuqi-wellness",
+    portfolioCategory: "Medical",
+    name: "AccuQi Wellness",
+    industry: "Acupuncture & Wellness",
+    services: ["Logo Design", "Signage & Window Graphics", "Website Design", "Online Booking"],
+    serviceCategories: ["Logo Design", "Branding Design", "Website Design", "SEO Setup"],
+    type: "client",
+    description: "Logo, storefront sign, window graphics, bilingual website and Square booking for a new acupuncture and wellness clinic in Port Moody, BC.",
+    category: ["Web Design"],
+    year: 2026,
+    featured: true,
+    caseStudy: true,
+  },
+  {
     slug: "one-park-home",
     portfolioCategory: "Construction",
     name: "One Park Home",

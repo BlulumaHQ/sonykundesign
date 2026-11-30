@@ -12,8 +12,9 @@ import { caseStudies } from "@/data/caseStudies";
 import { projects } from "@/data/projects";
 import { useLanguage } from "@/i18n/LanguageContext";
 
-const CaseStudyThumb = ({ cmsSlug, alt }: { cmsSlug: string; alt: string }) => {
-  const { desktop } = useProjectShots(cmsSlug);
+const CaseStudyThumb = ({ cmsSlug, image, alt }: { cmsSlug?: string; image?: string; alt: string }) => {
+  const { desktop: cmsDesktop } = useProjectShots(cmsSlug);
+  const desktop = image ?? cmsDesktop;
   return desktop ? (
     <img src={desktop} alt={alt} loading="lazy" className="w-full h-full object-cover object-top" />
   ) : (
@@ -72,7 +73,7 @@ const CaseStudyIndex = () => {
                       aria-label={`${isZh ? "查看案例" : "View case study"}: ${project.name}`}
                     >
                       <div className="aspect-[4/3] w-full overflow-hidden">
-                        <CaseStudyThumb cmsSlug={study.cmsSlug} alt={study.heroAlt} />
+                        <CaseStudyThumb cmsSlug={study.cmsSlug} image={study.images?.hero} alt={study.heroAlt} />
                       </div>
                     </Link>
 

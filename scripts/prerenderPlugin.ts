@@ -8,6 +8,7 @@ import type { Plugin, ResolvedConfig } from "vite";
 import { NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
 import { pageMeta, pageMetaZh } from "../src/i18n/pageContent";
 import { HREFLANG, localizePath, type UrlLang as Lang } from "../src/lib/locale";
+import { caseStudies } from "../src/data/caseStudies";
 
 const CMS_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co";
 const CMS_KEY = "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi"; // public, read-only (RLS)
@@ -84,22 +85,58 @@ function staticPages(root: string): Page[] {
       pages.push({ path: p, lang, ...m[lang], priority: p === "/portfolio" ? 0.9 : p === "/contact" ? 0.8 : 0.4 });
     }
   }
-  // Case studies (English-only content): read slug/name/subtitle/overview from the data file.
-  const src = fs.readFileSync(path.join(root, "src/data/caseStudies.ts"), "utf8");
-  const re = /slug:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*subtitle:\s*"([^"]+)",[\s\S]*?overview:\s*\n?\s*"([^"]+)"/g;
-  for (const m of src.matchAll(re)) {
-    const [, slug, name, subtitle, raw] = m;
-    const overview = raw.replace(/\\n/g, " ").replace(/\s+/g, " ").trim();
+  // Case studies (English-only content): full text in the static HTML so AI search can read it,
+  // plus Article / FAQPage / Breadcrumb structured data.
+  for (const cs of Object.values(caseStudies)) {
+    const overview = cs.overview.replace(/\s+/g, " ").trim();
     const description = overview.length > 160 ? `${overview.slice(0, 157).trimEnd()}…` : overview;
-    const p = `/case-study/${slug}`;
+    const p = `/case-study/${cs.slug}`;
+    const image = cs.images?.hero ? `${SITE}${cs.images.hero}` : undefined;
+    const ld: object[] = [
+      crumbs("en", [{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-study" }, { name: cs.name, path: p }]),
+      {
+        "@type": "Article",
+        headline: `${cs.name}: ${cs.subtitle}`,
+        description,
+        ...(cs.updated ? { datePublished: cs.updated, dateModified: cs.updated } : {}),
+        inLanguage: "en",
+        mainEntityOfPage: abs(p, "en"),
+        ...(image ? { image } : {}),
+        about: [cs.industry, cs.location].filter(Boolean).join(", ") || undefined,
+        author: { "@type": "Person", name: "Sony Lin", url: SITE },
+        publisher: { "@type": "Organization", name: "Sonykun Design", url: SITE },
+      },
+    ];
+    if (cs.faqs?.length) {
+      ld.push({
+        "@type": "FAQPage",
+        mainEntity: cs.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      });
+    }
+    const para = (t: string) => t.split("\n\n").map((x) => `<p>${esc(x)}</p>`).join("");
+    const body = [
+      `<main><article><h1>${esc(cs.name)}</h1><p>${esc(cs.subtitle)}</p>`,
+      cs.industry ? `<p>${esc([cs.industry, cs.location].filter(Boolean).join(" · "))}</p>` : "",
+      `<h2>Project Overview</h2>${para(cs.overview)}`,
+      cs.scope?.length ? `<h2>What I delivered</h2><ul>${cs.scope.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "",
+      cs.tools?.length ? `<p>Platforms: ${esc(cs.tools.join(", "))}</p>` : "",
+      `<h2>Design Strategy</h2>`,
+      cs.sections.map((sec) => `<h3>${esc(sec.title)}</h3><p>${esc(sec.content)}</p>`).join(""),
+      `<h2>Result</h2><p>${esc(cs.result)}</p>`,
+      cs.faqs?.length ? `<h2>Frequently Asked Questions</h2>${cs.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}` : "",
+      `</article></main>`,
+    ].join("");
     pages.push({
       path: p,
       lang: "en",
       enOnly: true,
-      title: `${name} Case Study | Sonykun Design`,
+      title: `${cs.name} Case Study | Sonykun Design`,
       description,
+      image,
       priority: 0.7,
-      jsonLd: [crumbs("en", [{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-study" }, { name, path: p }])],
+      lastmod: cs.updated,
+      jsonLd: ld,
+      body,
     });
   }
   return pages;

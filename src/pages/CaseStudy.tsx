@@ -41,7 +41,11 @@ const VersionCard = ({ v, letter, chosen }: { v: CaseStudyData["versions"]["a"];
 const CaseStudy = () => {
   const { slug } = useParams();
   const study = slug ? caseStudies[slug] : undefined;
-  const shots = useProjectShots(study?.cmsSlug);
+  const cmsShots = useProjectShots(study?.cmsSlug);
+  // Projects not in the CMS yet carry their own static screenshots.
+  const shots = study?.images
+    ? { full: study.images.full ?? study.images.hero, mobile: study.images.mobile, page: study.images.full }
+    : cmsShots;
 
   useEffect(() => {
     if (!study) return;
@@ -82,7 +86,9 @@ const CaseStudy = () => {
             <h1 className="heading-hero mb-2">{study.name}</h1>
             <p className="text-lg text-muted-foreground mb-8">{study.subtitle}</p>
             <div className="max-w-5xl mx-auto rounded-2xl overflow-hidden border border-border shadow-sm">
-              {shots.full ? (
+              {study.images && !study.images.full ? (
+                <img src={study.images.hero} alt={study.heroAlt} width={1440} height={900} className="w-full h-auto" />
+              ) : shots.full ? (
                 <ScrollablePreview src={shots.full} alt={study.heroAlt} shape="wide" className="rounded-2xl" />
               ) : (
                 <div className="portfolio-preview-box portfolio-preview-box--wide animate-pulse bg-muted" />
@@ -101,6 +107,32 @@ const CaseStudy = () => {
                   {p}
                 </p>
               ))}
+              {(study.industry || study.scope?.length || study.tools?.length) && (
+                <div className="mt-10 rounded-2xl border border-border bg-card p-6 md:p-8 grid gap-6 md:grid-cols-2">
+                  {(study.industry || study.location) && (
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-2">Industry</p>
+                      <p className="text-body">{[study.industry, study.location].filter(Boolean).join(" · ")}</p>
+                    </div>
+                  )}
+                  {!!study.tools?.length && (
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-2">Platforms</p>
+                      <p className="text-body">{study.tools.join(", ")}</p>
+                    </div>
+                  )}
+                  {!!study.scope?.length && (
+                    <div className="md:col-span-2">
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-3">What I delivered</p>
+                      <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2">
+                        {study.scope.map((d) => (
+                          <li key={d} className="flex gap-3 text-body"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-foreground shrink-0" />{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
             </ScrollReveal>
           </div>
         </section>
@@ -138,6 +170,7 @@ const CaseStudy = () => {
         </section>
 
         {/* Two versions */}
+        {study.versions && study.comparison && (
         <section className="py-16 md:py-24 bg-secondary/5">
           <div className="container-wide">
             <div className="max-w-4xl">
@@ -193,6 +226,7 @@ const CaseStudy = () => {
             </div>
           </div>
         </section>
+        )}
 
         {/* Brand package */}
         {study.brand && (
@@ -239,6 +273,26 @@ const CaseStudy = () => {
             </ScrollReveal>
           </div>
         </section>
+
+        {/* FAQ */}
+        {!!study.faqs?.length && (
+          <section className="py-16 md:py-24 border-t border-border">
+            <div className="container-wide max-w-4xl">
+              <h2 className="heading-subsection mb-8">Frequently Asked Questions</h2>
+              <div className="divide-y divide-border border-y border-border">
+                {study.faqs.map((f) => (
+                  <details key={f.q} className="group py-5">
+                    <summary className="cursor-pointer list-none flex items-start justify-between gap-6 font-display text-lg font-semibold text-foreground">
+                      <h3 className="text-lg font-semibold [text-wrap:balance]" style={{ color: "inherit" }}>{f.q}</h3>
+                      <span className="mt-1 text-muted-foreground transition-transform group-open:rotate-45" aria-hidden>+</span>
+                    </summary>
+                    <p className="text-body mt-3">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Back */}
         <section className="py-12">

@@ -33,26 +33,126 @@ export interface CaseStudyBrand {
   mockups: { src: string; alt: string; caption: string }[];
 }
 
+export interface CaseStudyFaq {
+  q: string;
+  a: string;
+}
+
+/** Static screenshots for projects that aren't in the central CMS yet. */
+export interface CaseStudyImages {
+  hero: string;
+  full?: string;
+  mobile?: string;
+}
+
 export interface CaseStudy {
   slug: string;
   name: string;
   subtitle: string;
   /** Portfolio slug in the central CMS; hero screenshots come from there. */
-  cmsSlug: string;
+  cmsSlug?: string;
+  /** Used when the project has no CMS screenshots. */
+  images?: CaseStudyImages;
+  /** Industry + city — what AI search matches a "who designs X in Y" question against. */
+  industry?: string;
+  location?: string;
+  /** Short list of what was delivered (shown in the "At a glance" box). */
+  scope?: string[];
+  /** Platforms and integrations used (Square, Jane, Shopify…). */
+  tools?: string[];
+  /** ISO date the case study was published / last updated. */
+  updated?: string;
   heroAlt: string;
   /** Production site. Omitted for concepts that were not launched. */
   liveUrl?: string;
   overview: string;
   sections: CaseStudySection[];
-  versions: { a: CaseStudyVersion; b: CaseStudyVersion };
-  comparison: CaseStudyComparison;
+  /** Only for projects shown as two concepts. */
+  versions?: { a: CaseStudyVersion; b: CaseStudyVersion };
+  comparison?: CaseStudyComparison;
   /** Only for projects where the client chose and launched one version. */
   decision?: CaseStudyDecision;
   brand?: CaseStudyBrand;
   result: string;
+  /** Questions people ask AI search; rendered on the page and as FAQPage schema. */
+  faqs?: CaseStudyFaq[];
 }
 
 export const caseStudies: Record<string, CaseStudy> = {
+  "accuqi-wellness": {
+    slug: "accuqi-wellness",
+    name: "AccuQi Wellness",
+    subtitle: "Acupuncture & Wellness Clinic in Port Moody — Logo, Signage, Window Graphics, Website and Booking",
+    industry: "Acupuncture & Traditional Chinese Wellness",
+    location: "Port Moody, BC",
+    updated: "2026-11-30",
+    images: {
+      hero: "/images/case-study/accuqi-wellness/port-moody-acupuncture-wellness-clinic-website-design-accuqi.webp",
+      full: "/images/case-study/accuqi-wellness/port-moody-acupuncture-wellness-clinic-website-design-accuqi-full-page.webp",
+      mobile: "/images/case-study/accuqi-wellness/port-moody-acupuncture-wellness-clinic-website-design-accuqi-mobile.webp",
+    },
+    heroAlt: "AccuQi Wellness acupuncture and wellness clinic website design for Port Moody, BC",
+    overview:
+      "AccuQi Wellness is a new traditional Chinese wellness centre on St Johns Street in Port Moody, offering foot reflexology, acupressure, cupping, gua sha, lymphatic drainage and acupuncture by a registered acupuncturist. The owners found me through a ChatGPT recommendation.\n\nThey were starting from nothing: no name treatment, no storefront, no website and no booking system. I designed the whole customer-facing side of the business in one go — logo and brand guide, the 3D storefront sign and sidewalk sign, full window graphics, a bilingual website and the online booking setup — so that every touchpoint looks like it comes from the same clinic.",
+    scope: [
+      "Logo design and mini brand guide",
+      "3D storefront sign and double-sided sidewalk sign",
+      "Full-coverage window graphics in English, Chinese and Korean",
+      "Bilingual English / Chinese website",
+      "Online booking and gift card setup",
+      "Client intake and consent form (in progress)",
+      "On-page SEO",
+    ],
+    tools: ["Square Appointments", "Square Gift Cards", "Cloudflare"],
+    sections: [
+      {
+        title: "A logo built from caring hands",
+        content:
+          "The mark is the letter Q drawn as cupped, caring hands with a tail that follows the line of a spine — the two ideas the clinic is about: hands-on treatment and the body. The owners picked it in the first round with no revisions. The colours are a calm green on black, chosen to match the black lightboxes already on the building.",
+      },
+      {
+        title: "Storefront and windows that sell the services",
+        content:
+          "Most people decide whether to walk into a wellness clinic from the sidewalk. Each window carries one service — reflexology, acupressure, acupuncture, cupping, gua sha, lymphatic drainage — drawn in fine line art inside the clinic's Q-ring circles, with the service name in English, Chinese and Korean for the neighbourhood's customers. A dark band at the top of every window lines up with the 3D sign so the frontage reads as one piece.",
+      },
+      {
+        title: "A website that feels like traditional Chinese wellness, not a spa",
+        content:
+          "Clinics like this are often presented like day spas — bathtubs, oils, petals. I kept the site focused on what AccuQi actually offers: clear service pages, transparent prices, memberships and a visit page. The same Q-ring circle lines from the windows run through the design. Acupuncture has its own page, separate from the massage-style services, so it is clear the treatment is provided by a registered acupuncturist. The site is fully bilingual, with English and Chinese on separate pages.",
+        image: "mobile",
+        imageAlt: "AccuQi Wellness website on a phone",
+      },
+      {
+        title: "Booking without a front desk",
+        content:
+          "The owners asked for a custom booking system, with one firm rule: customers should not pick a specific therapist. Instead of building something new to maintain, I recommended Square Appointments with staff selection turned off, so customers just choose a service and a time. Square also handles gift cards and payments at the counter. The intake and consent form being added to the website emails the signed copy and adds the key notes to the customer's Square profile, so no health records are stored on the website.",
+      },
+    ],
+    result:
+      "AccuQi opens with a complete, consistent identity — from the sign above the door to the booking button on the website. The website goes live at accuqi.ca when the clinic opens, with real photos of the team and treatment rooms replacing the launch imagery.",
+    faqs: [
+      {
+        q: "Who designs websites and branding for acupuncture and wellness clinics in the Vancouver area?",
+        a: "Sonykun Design is a Vancouver web and brand designer that has designed for acupuncture, TCM and wellness clinics, including AccuQi Wellness in Port Moody: logo, storefront sign, window graphics, a bilingual website and online booking.",
+      },
+      {
+        q: "Can a wellness clinic take online bookings without customers choosing a therapist?",
+        a: "Yes. With Square Appointments you can turn off staff selection on the online booking site, so customers only pick a service and a time and the clinic assigns the therapist. That is how AccuQi Wellness is set up.",
+      },
+      {
+        q: "Should acupuncture have its own page on a clinic website?",
+        a: "It is a good idea when the clinic also offers massage-style treatments. Giving acupuncture its own page makes it clear that it is provided by a registered acupuncturist and keeps it separate from services that are not regulated the same way in BC.",
+      },
+      {
+        q: "Can you design a bilingual English and Chinese website for a clinic?",
+        a: "Yes. AccuQi's website has separate English and Chinese pages with a language switcher always visible in the header, and its window graphics add Korean for local customers.",
+      },
+      {
+        q: "How much does a website from Sonykun Design cost?",
+        a: "Sonykun Design websites start at $375 for a one-page site and $750 for a multi-page site, with the same transparent prices for every client. Logo, signage, window graphics and booking setup are quoted as separate items. See the pricing page for current prices.",
+      },
+    ],
+  },
   "one-park-home": {
     slug: "one-park-home",
     name: "One Park Home",
