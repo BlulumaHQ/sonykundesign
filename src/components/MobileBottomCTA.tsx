@@ -13,7 +13,7 @@ const MobileBottomCTA = () => {
   const { pathname } = useLocation();
 
   // Hide on the contact page itself to avoid duplicating the form CTA.
-  if (pathname.startsWith("/contact") || pathname.startsWith("/thank-you")) {
+  if (pathname.startsWith("/contact") || pathname.startsWith("/quote") || pathname.startsWith("/thank-you")) {
     return null;
   }
 
@@ -33,10 +33,10 @@ const MobileBottomCTA = () => {
           <span>{isZh ? "致電" : "Call"}</span>
         </a>
         <Link
-          to="/contact"
+          to="/quote"
           className="flex-[1.4] flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground text-sm font-semibold px-5 py-3 shadow-md hover:bg-primary-hover active:scale-[0.98] transition-all"
         >
-          <span>{isZh ? "免費取得報價" : "Get Free Quote"}</span>
+          <span>{isZh ? "即時報價" : "Instant Quote"}</span>
           <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
         </Link>
       </div>

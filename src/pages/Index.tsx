@@ -4,7 +4,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingContactButton from "@/components/FloatingContactButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import HomeFeaturedWork from "@/components/HomeFeaturedWork";
 import GoogleRating from "@/components/GoogleRating";
@@ -18,6 +17,8 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { homeContent, pageMeta, pageMetaZh, localBusinessJsonLd } from "@/i18n/pageContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import FeaturedRotator from "@/components/FeaturedRotator";
+import { CompareSection, PrintSection } from "@/components/HomeCompareAndPrint";
+import { ContactChannelsSection } from "@/components/ContactChannels";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,9 +97,9 @@ const Index = () => {
     return () => ctx.revert();
   }, [lang]);
 
-  const heroLine1 = isZh ? "我親手設計" : "I design";
-  const heroLine2 = isZh ? "您的網站" : "websites & brands";
-  const heroLine3 = isZh ? "與品牌。" : "for small business.";
+  const heroLine1 = isZh ? "每個設計，" : "I design";
+  const heroLine2 = isZh ? "由我親自" : "websites & brands";
+  const heroLine3 = isZh ? "定稿。" : "for small business.";
 
   return (
     <div ref={root}>
@@ -114,6 +115,8 @@ const Index = () => {
               </span>
             </div>
 
+            <div className="grid grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="col-span-12 lg:col-span-8">
             <h1 aria-label={c.hero.headline[lang].replace(/\n/g, " ")}>
               <SplitTextReveal as="span" text={heroLine1} className="heading-hero block" />
               <SplitTextReveal
@@ -124,6 +127,33 @@ const Index = () => {
               />
               <SplitTextReveal as="span" text={heroLine3} className="heading-hero block" delay={0.3} />
             </h1>
+            </div>
+
+            {/* Sony's real portrait: the person behind every design */}
+            <figure data-reveal className="col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-4 lg:col-start-9 relative">
+              <div className="relative overflow-hidden bg-muted aspect-[4/5]">
+                <img
+                  src="/images/sony-lin-vancouver-web-designer.webp"
+                  alt={isZh ? "Sony Lin，溫哥華網站與品牌設計師" : "Sony Lin, Vancouver web and brand designer"}
+                  width={900}
+                  height={900}
+                  fetchPriority="high"
+                  className="absolute inset-0 w-full h-full object-cover object-[50%_30%]"
+                />
+              </div>
+              <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-foreground pt-3">
+                <span className="font-display text-base md:text-lg tracking-tight">Sony Lin</span>
+                <span className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground text-right">
+                  {isZh ? "設計總監 · 20 年經驗" : "Designer · 20+ years"}
+                </span>
+              </figcaption>
+              <p className="mt-3 text-sm text-foreground/70 leading-[1.6]">
+                {isZh
+                  ? "工具人人都有，眼光只有一個。AI 是我的工具，每個設計都由我親自主導、親自定稿。"
+                  : "Everyone has the tools. Taste is the difference. AI is one of my tools — every design is directed and signed off by me."}
+              </p>
+            </figure>
+            </div>
 
             <div className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-end">
               <div data-reveal className="max-w-xl">
@@ -139,7 +169,7 @@ const Index = () => {
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
                 <Link
-                  to="/pricing"
+                  to="/quote"
                   className="group inline-flex items-center justify-between gap-6 border border-foreground/25 px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:border-foreground hover:bg-foreground hover:text-background transition-colors"
                 >
                   {c.hero.ctaSecondary[lang]}
@@ -292,6 +322,9 @@ const Index = () => {
           <HomeFeaturedWork />
         </section>
 
+        {/* ─────────── COMPARISON: me vs agency vs DIY ─────────── */}
+        <CompareSection />
+
         {/* ─────────── BUNDLE (dark editorial) ─────────── */}
         <section className="bg-foreground text-background py-24 md:py-40">
           <div className="container-wide">
@@ -339,6 +372,9 @@ const Index = () => {
           </div>
         </section>
 
+        {/* ─────────── DESIGN + PRINT ─────────── */}
+        <PrintSection />
+
         {/* ─────────── TESTIMONIALS (kept) ─────────── */}
         <TestimonialsSection />
 
@@ -359,6 +395,9 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        {/* ─────────── FOUR MESSAGING CHANNELS ─────────── */}
+        <ContactChannelsSection />
 
         {/* ─────────── FINAL OVERSIZED CTA (high contrast, editorial) ─────────── */}
         <section className="relative bg-muted border-t border-border py-24 md:py-36 overflow-hidden">
@@ -402,7 +441,6 @@ const Index = () => {
         </section>
       </main>
       <Footer />
-      <FloatingContactButton />
       <ScrollToTop />
     </div>
   );

@@ -16,6 +16,16 @@ export const ROUTE_META: Record<string, { en: Meta; zh: Meta }> = {
       description: "瀏覽 Sonykun Design 在溫哥華為中小企業設計並建置的網站作品。",
     },
   },
+  "/quote": {
+    en: {
+      title: "Instant Website & Logo Quote | Sonykun Design Vancouver",
+      description: "Pick your website, logo and print design and see a reference price right away. Public prices, same for every client, from $375 CAD.",
+    },
+    zh: {
+      title: "即時報價｜網站、Logo 與印刷設計｜Sonykun Design",
+      description: "選擇網站、Logo 與印刷設計，馬上看到參考價。價格公開、每位客戶都一樣，$375 加幣起。",
+    },
+  },
   "/contact": {
     en: {
       title: "Contact Sonykun Design | Vancouver Web Designer",

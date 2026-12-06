@@ -1,16 +1,21 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import type { Lang } from "./translations";
-import { langFromPath, localizePath } from "@/lib/locale";
+import { langFromPath, localeFromPath, localizePath, stripLang, prefixFor, type UrlLocale } from "@/lib/locale";
 
 interface LanguageContextType {
   lang: Lang;
+  /** en / zh (Traditional) / zh-cn (Simplified) */
+  locale: UrlLocale;
   setLang: (lang: Lang) => void;
+  setLocale: (locale: UrlLocale) => void;
   toggle: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextType>({
   lang: "en",
+  locale: "en",
   setLang: () => {},
+  setLocale: () => {},
   toggle: () => {},
 });
 
@@ -22,11 +27,23 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     typeof window !== "undefined" ? langFromPath(window.location.pathname) : "en",
   );
 
+  const [locale] = useState<UrlLocale>(() =>
+    typeof window !== "undefined" ? localeFromPath(window.location.pathname) : "en",
+  );
+
   useEffect(() => {
     if (typeof document !== "undefined") {
-      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.documentElement.lang = locale === "zh-cn" ? "zh-Hans" : lang === "zh" ? "zh-Hant" : "en";
     }
-  }, [lang]);
+  }, [lang, locale]);
+
+  const setLocale = (l: UrlLocale) => {
+    if (l === locale) return;
+    const { pathname, search, hash } = window.location;
+    const base = stripLang(pathname);
+    const pre = prefixFor(l);
+    window.location.assign((pre ? (base === "/" ? pre : pre + base) : base) + search + hash);
+  };
 
   const setLang = (l: Lang) => {
     if (l === lang) return;
@@ -36,7 +53,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const toggle = () => setLang(lang === "en" ? "zh" : "en");
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggle }}>
+    <LanguageContext.Provider value={{ lang, locale, setLang, setLocale, toggle }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -8,6 +8,7 @@ import CaseStudyIndex from "@/pages/CaseStudyIndex";
 import CaseStudy from "@/pages/CaseStudy";
 import Services from "@/pages/Services";
 import Contact from "@/pages/Contact";
+import Quote from "@/pages/Quote";
 import Pricing from "@/pages/Pricing";
 import Craigslist from "@/pages/Craigslist";
 import Privacy from "@/pages/Privacy";
@@ -35,6 +36,7 @@ const AnimatedRoutes = () => {
         <Route path="/case-study/:slug" element={wrap(<CaseStudy />)} />
         <Route path="/services" element={wrap(<Services />)} />
         <Route path="/contact" element={wrap(<Contact />)} />
+        <Route path="/quote" element={wrap(<Quote />)} />
         <Route path="/pricing" element={wrap(<Pricing />)} />
         <Route path="/craigslist" element={wrap(<Craigslist />)} />
         <Route path="/privacy" element={wrap(<Privacy />)} />

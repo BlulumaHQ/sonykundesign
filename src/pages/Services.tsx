@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingContactButton from "@/components/FloatingContactButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import FaqAccordion from "@/components/FaqAccordion";
 import SplitTextReveal from "@/components/SplitTextReveal";
@@ -332,7 +331,6 @@ const Services = () => {
         </section>
       </main>
       <Footer />
-      <FloatingContactButton />
       <ScrollToTop />
     </>
   );

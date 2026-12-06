@@ -5,6 +5,8 @@ import { ChevronDown } from "lucide-react";
 import logo from "@/assets/logo.svg";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations, t } from "@/i18n/translations";
+import { ChatMenu } from "@/components/ContactChannels";
+import type { UrlLocale } from "@/lib/locale";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,7 +14,30 @@ const Header = () => {
   const [mobileWorkOpen, setMobileWorkOpen] = useState(false);
   const workRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
-  const { lang, toggle } = useLanguage();
+  const { lang, locale, setLocale } = useLanguage();
+  const LOCALES: { id: UrlLocale; label: string; aria: string }[] = [
+    { id: "en", label: "EN", aria: "English" },
+    { id: "zh", label: "繁", aria: "繁體中文" },
+    { id: "zh-cn", label: "简", aria: "简体中文" },
+  ];
+  const LangSwitch = ({ size }: { size: string }) => (
+    <div className="flex items-center" role="group" aria-label="Language">
+      {LOCALES.map((l, i) => (
+        <span key={l.id} className="flex items-center">
+          {i > 0 && <span className="text-muted-foreground/40 px-1 text-[11px]">/</span>}
+          <button
+            type="button"
+            onClick={() => setLocale(l.id)}
+            aria-label={l.aria}
+            aria-current={locale === l.id ? "true" : undefined}
+            className={`${size} transition-colors ${locale === l.id ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            {l.label}
+          </button>
+        </span>
+      ))}
+    </div>
+  );
 
   useEffect(() => {
     setMenuOpen(false);
@@ -130,13 +155,8 @@ const Header = () => {
             </NavLink>
             ),
           )}
-          <button
-            onClick={toggle}
-            className={`${navTextSize} uppercase ${navTracking} text-muted-foreground hover:text-foreground transition-colors`}
-            aria-label="Toggle language"
-          >
-            {lang === "en" ? "中文" : "EN"}
-          </button>
+          <ChatMenu />
+          <LangSwitch size="text-[12px] tracking-[0.08em]" />
           <Link
             to="/contact"
             className="text-[11px] uppercase tracking-[0.22em] border border-foreground px-4 py-2.5 hover:bg-foreground hover:text-background transition-colors"
@@ -147,13 +167,8 @@ const Header = () => {
 
         {/* Mobile: language switcher + hamburger */}
         <div className="md:hidden flex items-center gap-3">
-          <button
-            onClick={toggle}
-            className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground transition-colors px-2 py-1"
-            aria-label="Toggle language"
-          >
-            {lang === "en" ? "中文" : "EN"}
-          </button>
+          <ChatMenu compact />
+          <LangSwitch size="text-[12px] px-0.5 py-1" />
           <button
             className="flex flex-col gap-1.5 p-2"
             onClick={() => setMenuOpen(!menuOpen)}

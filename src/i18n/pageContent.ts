@@ -35,14 +35,14 @@ export const homeContent = {
     eyebrow: { en: "Vancouver Web & Brand Designer", zh: "溫哥華網站與品牌設計師" },
     headline: {
       en: "I design websites and brands for small businesses.",
-      zh: "我親手設計\n您的網站與品牌。",
+      zh: "每個設計，\n由我親自定稿。",
     },
     subhead: {
       en: "20+ years and 500+ websites, based in Vancouver. You work directly with me — no account managers, no middlemen. Every price is public and every client pays the same. One-page sites from $375 CAD.",
       zh: "20 多年經驗、500+ 個網站，位於溫哥華。您直接與我本人溝通 — 沒有業務、沒有中間人。所有價格公開，每位客戶都一樣。單頁網站起價 $375 加幣。",
     },
     ctaPrimary: { en: "Get Your Free Preview", zh: "取得免費預覽" },
-    ctaSecondary: { en: "See Website Packages", zh: "查看網站方案" },
+    ctaSecondary: { en: "Instant Quote", zh: "即時報價" },
     trust: {
       en: "500+ websites built · Since 2005 · Vancouver, BC · Free preview before you pay",
       zh: "500+ 網站完成 · 自 2005 年起 · 溫哥華 BC · 付款前先看預覽",
