@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin } from "lucide-react";
+
+const SOCIAL = [
+  { label: "Sonykun Design on Facebook", href: "https://www.facebook.com/472095299527469", Icon: Facebook },
+  { label: "Sonykun Design on Instagram", href: "https://www.instagram.com/sonykundesign/", Icon: Instagram },
+  { label: "Sony Lin on LinkedIn", href: "https://www.linkedin.com/in/sony-lin-5b498a234/", Icon: Linkedin },
+];
 import logoWhite from "@/assets/logo-white.png";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations, t } from "@/i18n/translations";
@@ -69,6 +75,21 @@ const Footer = () => {
                   <span className="w-1.5 h-1.5 bg-white/25 rounded-full" />
                   Vancouver, BC · Canada
                 </span>
+              </div>
+              <div className="mt-8 flex items-center gap-3">
+                {SOCIAL.map(({ label, href, Icon }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 text-white/80 hover:bg-white hover:text-charcoal hover:border-white transition-colors"
+                  >
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                ))}
               </div>
             </div>
 
