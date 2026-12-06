@@ -614,3 +614,7 @@ body::before {
     overflow-x: clip;
   }
 }
+
+/* Services ribbon on phones/tablets: native swipe, hidden scrollbar */
+.ribbon-swipe { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ribbon-swipe::-webkit-scrollbar { display: none; }

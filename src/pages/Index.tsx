@@ -33,6 +33,54 @@ const Index = () => {
 
   const c = homeContent;
   const root = useRef<HTMLDivElement>(null);
+  const ribbonTrack = useRef<HTMLDivElement>(null);
+
+  // Mobile/tablet: services ribbon is a native swipe carousel that loops.
+  // Cards are rendered 3× (clones hidden on desktop); we start on the middle
+  // set and silently jump one set width whenever the user drifts into a clone set.
+  useEffect(() => {
+    const track = ribbonTrack.current;
+    if (!track) return;
+    let timer: number | undefined;
+    const setWidth = () => {
+      const a = track.querySelector<HTMLElement>('[data-ribbon-first="0"]');
+      const b = track.querySelector<HTMLElement>('[data-ribbon-first="1"]');
+      return a && b ? b.offsetLeft - a.offsetLeft : 0;
+    };
+    const isMobile = () => window.innerWidth < 1024;
+    const center = () => {
+      if (!isMobile()) return;
+      const w = setWidth();
+      if (w) track.scrollLeft = w;
+    };
+    const recenter = () => {
+      if (!isMobile()) return;
+      const w = setWidth();
+      if (!w) return;
+      if (track.scrollLeft < w * 0.5) track.scrollLeft += w;
+      else if (track.scrollLeft >= w * 1.5) track.scrollLeft -= w;
+    };
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(recenter, 140);
+    };
+    // iOS fires resize when the URL bar shows/hides — only re-center on real width changes
+    let lastW = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      center();
+    };
+    const raf = requestAnimationFrame(center);
+    track.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+      track.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [lang]);
 
 
   // GSAP scroll choreography: pinned philosophy,
@@ -239,36 +287,47 @@ const Index = () => {
               {c.services.title[lang]}
             </h2>
           </div>
-          <div className="js-ribbon-track flex gap-6 lg:gap-10 pl-6 sm:pl-8 md:pl-12 lg:pl-16">
-            {c.services.cards.map((rawCard, i) => {
-              const card = rawCard as typeof rawCard & {
-                badge?: { en: string; zh: string };
-              };
-              return (
-                <Link
-                  key={i}
-                  to={card.href}
-                  className="group shrink-0 w-[82vw] sm:w-[60vw] md:w-[48vw] lg:w-[36vw] xl:w-[30vw] border-t border-foreground pt-6 hover:bg-muted/40 transition-colors px-1"
-                >
-                  <div className="flex items-baseline justify-between mb-8">
-                    <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                      {String(i + 1).padStart(2, "0")}
-                      {card.badge ? ` · ${card.badge[lang]}` : ""}
+          <div
+            ref={ribbonTrack}
+            className="js-ribbon-track flex gap-6 lg:gap-10 pl-6 sm:pl-8 md:pl-12 lg:pl-16 overflow-x-auto snap-x snap-mandatory scroll-pl-6 sm:scroll-pl-8 md:scroll-pl-12 overscroll-x-contain ribbon-swipe lg:overflow-visible lg:snap-none"
+          >
+            {[0, 1, 2].flatMap((copy) =>
+              c.services.cards.map((rawCard, i) => {
+                const card = rawCard as typeof rawCard & {
+                  badge?: { en: string; zh: string };
+                };
+                const isClone = copy !== 1;
+                return (
+                  <Link
+                    key={`${copy}-${i}`}
+                    to={card.href}
+                    aria-hidden={isClone || undefined}
+                    tabIndex={isClone ? -1 : undefined}
+                    data-ribbon-first={i === 0 ? copy : undefined}
+                    className={`group shrink-0 snap-start w-[82vw] sm:w-[60vw] md:w-[48vw] lg:w-[36vw] xl:w-[30vw] border-t border-foreground pt-6 hover:bg-muted/40 transition-colors px-1${isClone ? " lg:hidden" : ""}`}
+                  >
+                    <div className="flex items-baseline justify-between mb-8">
+                      <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                        {String(i + 1).padStart(2, "0")}
+                        {card.badge ? ` · ${card.badge[lang]}` : ""}
+                      </span>
+                      <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
+                    <h3 className="font-display text-3xl md:text-4xl leading-[1.05] tracking-tight mb-8 min-h-[2.2em]">
+                      {card.title[lang]}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-[1.7] mb-10 max-w-md">
+                      {card.body[lang]}
+                    </p>
+                    <span className="text-[12px] uppercase tracking-[0.22em] border-b border-foreground pb-1">
+                      {card.price[lang]}
                     </span>
-                    <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                  <h3 className="font-display text-3xl md:text-4xl leading-[1.05] tracking-tight mb-8 min-h-[2.2em]">
-                    {card.title[lang]}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-[1.7] mb-10 max-w-md">
-                    {card.body[lang]}
-                  </p>
-                  <span className="text-[12px] uppercase tracking-[0.22em] border-b border-foreground pb-1">
-                    {card.price[lang]}
-                  </span>
-                </Link>
-              );
-            })}
+                  </Link>
+                );
+              })
+            )}
+            {/* trailing spacer so the last card can snap with right breathing room */}
+            <span aria-hidden className="shrink-0 w-1 lg:hidden" />
           </div>
         </section>
 
