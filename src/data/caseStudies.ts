@@ -294,10 +294,10 @@ export const caseStudies: Record<string, CaseStudy> = {
       ],
       mockups: [
         { src: "/images/case-study/btn/btn-system.webp", alt: "BTN logo, triangle mark, colour palette and typography", caption: "Logo, mark, palette and typography" },
-        { src: "/images/case-study/btn/btn-cards.webp", alt: "BTN business card front and back", caption: "Business cards" },
-        { src: "/images/case-study/btn/btn-stationery.webp", alt: "BTN letterhead and envelope", caption: "Letterhead and envelope" },
-        { src: "/images/case-study/btn/btn-proposal.webp", alt: "BTN advisory proposal cover and summary page", caption: "Proposal template" },
-        { src: "/images/case-study/btn/btn-signage.webp", alt: "BTN logo on office wall signage", caption: "Office signage" },
+        { src: "/images/case-study/btn/btn-signage.webp", alt: "BTN logo on a construction site hoarding banner in Vancouver", caption: "Site hoarding banner" },
+        { src: "/images/case-study/btn/btn-cards.webp", alt: "BTN business cards on navy paper", caption: "Business cards" },
+        { src: "/images/case-study/btn/btn-realestate-sign.webp", alt: "BTN logo on a real estate yard sign", caption: "Real estate sign" },
+        { src: "/images/case-study/btn/btn-mobile.webp", alt: "BTN logo on a phone screen", caption: "Mobile" },
       ],
     },
     result:
