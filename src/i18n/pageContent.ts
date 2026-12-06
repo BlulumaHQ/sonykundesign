@@ -470,6 +470,22 @@ export const pricingContent = {
     title: { en: "Website Design", zh: "網站設計" },
     cards: [
       {
+        title: { en: "Custom Build", zh: "客製網站" },
+        price: "From $2,880",
+        note: {
+          en: "Quoted after a free discovery call",
+          zh: "免費諮詢後報價",
+        },
+        description: {
+          en: "For businesses that need more than pages: custom features, a tailored strategy and a site built around how you actually work.",
+          zh: "適合需要的不只是頁面的業務：客製功能、量身策略，依照您實際的運作方式打造網站。",
+        },
+        features: {
+          en: ["Custom features (booking, member areas, forms saved to a database)", "Strategy session and customer research", "Conversion-focused copywriting", "Bilingual site (English + one language)", "Up to 15 pages", "Advanced SEO setup", "Priority support at launch"],
+          zh: ["客製功能（線上預約、會員區、表單存入資料庫）", "策略會議與客群研究", "以轉換為目標的文案撰寫", "雙語網站（英文＋一種語言）", "最多 15 頁", "進階 SEO 設定", "上線期間優先支援"],
+        },
+      },
+      {
         title: { en: "One-Page Website", zh: "單頁網站" },
         price: "$375",
         description: {
