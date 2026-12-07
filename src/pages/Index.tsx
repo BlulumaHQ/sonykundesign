@@ -72,25 +72,23 @@ const Index = () => {
           .fromTo(cards, { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.15, ease: "power2.out" }, "-=0.4");
       }
 
-      // Horizontal capability ribbon (desktop only)
+      // Statement: words darken one by one while scrolling.
+      gsap.to(".js-ink", {
+        opacity: 1, stagger: 0.1, ease: "none",
+        scrollTrigger: { trigger: ".js-statement", start: "top 75%", end: "bottom 50%", scrub: true },
+      });
+
+      // Services: sticky cards stack; each one eases back as the next covers it (desktop only).
       if (window.innerWidth >= 1024) {
-        const ribbon = document.querySelector<HTMLElement>(".js-ribbon");
-        const track = ribbon?.querySelector<HTMLElement>(".js-ribbon-track");
-        if (ribbon && track) {
-          const distance = track.scrollWidth - window.innerWidth + 96;
-          gsap.to(track, {
-            x: -distance,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ribbon,
-              start: "top top",
-              end: () => `+=${distance}`,
-              pin: true,
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-            },
+        const cards = gsap.utils.toArray<HTMLElement>(".js-stack-card");
+        cards.forEach((card, i) => {
+          const next = cards[i + 1];
+          if (!next) return;
+          gsap.to(card, {
+            scale: 0.94, opacity: 0.7, ease: "none",
+            scrollTrigger: { trigger: next, start: "top bottom", end: "top 30%", scrub: true },
           });
-        }
+        });
       }
     }, root);
 
@@ -110,6 +108,21 @@ const Index = () => {
 
         {/* ─────────── MARQUEE STRIP (kept) ─────────── */}
         <ImageMarquee />
+
+        {/* ─────────── STATEMENT: words darken while scrolling ─────────── */}
+        <section className="js-statement py-24 md:py-36">
+          <div className="container-wide">
+            <span className="eyebrow">{isZh ? "關於我" : "About me"}</span>
+            <p className="font-display font-medium text-[30px] sm:text-[44px] md:text-[60px] lg:text-[72px] leading-[1.12] tracking-[-0.02em] max-w-6xl">
+              {(isZh
+                ? "二十年，五百多個網站。回你訊息的，就是設計師本人。沒有業務、沒有中間人，所有價格公開，每位客戶都一樣。"
+                : "Twenty years. Five hundred websites. The person who answers your message is the designer — no account managers, no middlemen. Every price public, the same for every client."
+              )
+                .split(isZh ? /(?<=[，。])/ : /(\s+)/)
+                .map((w, i) => (/^\s+$/.test(w) ? w : <span key={i} className="js-ink opacity-[0.15] motion-reduce:opacity-100">{w}</span>))}
+            </p>
+          </div>
+        </section>
 
         {/* ─────────── FEATURED PROJECTS (rotating, hover scrolls the full page) ─────────── */}
 
@@ -178,44 +191,44 @@ const Index = () => {
           </div>
         </section>
 
-        {/* ─────────── HORIZONTAL CAPABILITIES RIBBON ─────────── */}
-        <section className="js-ribbon py-24 md:py-32 overflow-hidden">
-          <div className="container-wide mb-12">
+        {/* ─────────── SERVICES: sticky stacking cards ─────────── */}
+        <section className="py-24 md:py-32">
+          <div className="container-wide">
             <span className="eyebrow">{c.services.eyebrow[lang]}</span>
-            <h2 className="heading-section max-w-3xl">
-              {c.services.title[lang]}
-            </h2>
-          </div>
-          <div className="js-ribbon-track flex gap-6 lg:gap-10 pl-6 sm:pl-8 md:pl-12 lg:pl-16">
-            {c.services.cards.map((rawCard, i) => {
-              const card = rawCard as typeof rawCard & {
-                badge?: { en: string; zh: string };
-              };
-              return (
-                <Link
-                  key={i}
-                  to={card.href}
-                  className="group shrink-0 w-[82vw] sm:w-[60vw] md:w-[48vw] lg:w-[36vw] xl:w-[30vw] border-t border-foreground pt-6 hover:bg-muted/40 transition-colors px-1"
-                >
-                  <div className="flex items-baseline justify-between mb-8">
-                    <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+            <h2 className="heading-section max-w-3xl mb-12 md:mb-16">{c.services.title[lang]}</h2>
+            <div className="grid gap-6">
+              {c.services.cards.map((rawCard, i) => {
+                const card = rawCard as typeof rawCard & { badge?: { en: string; zh: string } };
+                const dark = i % 2 === 1;
+                return (
+                  <Link
+                    key={i}
+                    to={card.href}
+                    style={{ top: `${110 + i * 24}px` }}
+                    className={`js-stack-card group lg:sticky origin-top grid grid-cols-12 gap-6 md:gap-10 p-8 md:p-12 min-h-[300px] border ${
+                      dark ? "bg-foreground text-background border-foreground" : "bg-background border-border"
+                    }`}
+                  >
+                    <span className={`col-span-12 md:col-span-2 font-display text-5xl md:text-6xl tracking-tight tabular-nums ${dark ? "text-background/40" : "text-[#5B7189]"}`}>
                       {String(i + 1).padStart(2, "0")}
-                      {card.badge ? ` · ${card.badge[lang]}` : ""}
                     </span>
-                    <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                  <h3 className="font-display text-3xl md:text-4xl leading-[1.05] tracking-tight mb-8 min-h-[2.2em]">
-                    {card.title[lang]}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-[1.7] mb-10 max-w-md">
-                    {card.body[lang]}
-                  </p>
-                  <span className="text-[12px] uppercase tracking-[0.22em] border-b border-foreground pb-1">
-                    {card.price[lang]}
-                  </span>
-                </Link>
-              );
-            })}
+                    <div className="col-span-12 md:col-span-6">
+                      {card.badge && (
+                        <span className="inline-block mb-4 px-3 py-1 text-[11px] uppercase tracking-[0.18em] bg-[#5B7189] text-white">{card.badge[lang]}</span>
+                      )}
+                      <h3 className="font-display text-3xl md:text-5xl leading-[1.05] tracking-tight mb-5">{card.title[lang]}</h3>
+                      <p className={`text-sm md:text-base leading-[1.7] max-w-lg ${dark ? "text-background/70" : "text-muted-foreground"}`}>{card.body[lang]}</p>
+                    </div>
+                    <div className={`col-span-12 md:col-span-4 flex flex-col justify-between gap-6 md:border-l md:pl-8 ${dark ? "border-background/20" : "border-border"}`}>
+                      <span className="font-display text-xl md:text-2xl leading-snug">{card.price[lang]}</span>
+                      <span className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em]">
+                        {card.link[lang]}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </section>
 
