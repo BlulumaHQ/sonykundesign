@@ -115,8 +115,8 @@ const Index = () => {
             <span className="eyebrow">{isZh ? "關於我" : "About me"}</span>
             <p className="font-display font-medium text-[30px] sm:text-[44px] md:text-[60px] lg:text-[72px] leading-[1.12] tracking-[-0.02em] max-w-6xl">
               {(isZh
-                ? "工具人人都有，眼光只有一個。AI 是我的工具，每個網站與品牌都由我親自主導、親自把關。二十年，五百多個網站，所有價格公開，每位客戶都一樣。"
-                : "Everyone has the same tools. Taste is the difference. AI is one of mine — every website and brand is directed and signed off by me. Twenty years. Five hundred websites. Every price public, the same for every client."
+                ? "二十年，五百多個網站。回你訊息的，就是設計師本人。沒有業務、沒有中間人，所有價格公開，每位客戶都一樣。"
+                : "Twenty years. Five hundred websites. The person who answers your message is the designer — no account managers, no middlemen. Every price public, the same for every client."
               )
                 .split(isZh ? /(?<=[，。])/ : /(\s+)/)
                 .map((w, i) => (/^\s+$/.test(w) ? w : <span key={i} className="js-ink opacity-[0.15] motion-reduce:opacity-100">{w}</span>))}
