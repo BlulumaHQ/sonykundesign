@@ -21,7 +21,7 @@ const Footer = () => {
       {/* Top: Oversized contact CTA */}
       <div className="container-wide pt-24 md:pt-32 pb-16 md:pb-20">
         <div className="grid grid-cols-12 gap-8 md:gap-12 items-end">
-          <div className="col-span-12 md:col-span-8">
+          <div className="col-span-12 lg:col-span-8">
             <p className="eyebrow !text-white/50 !mb-6">
               <span className="inline-block w-8 h-px bg-[#5B7189] align-middle mr-3" />
               {isZh ? "下一步 · 開始合作" : "Next · Let's collaborate"}
@@ -34,7 +34,7 @@ const Footer = () => {
               )}
             </h2>
           </div>
-          <div className="col-span-12 md:col-span-4 flex md:justify-end">
+          <div className="col-span-12 lg:col-span-4 flex lg:justify-end">
             <Link
               to="/contact"
               className="group inline-flex items-center gap-5 border border-white/30 px-7 py-5 text-[11px] uppercase tracking-[0.24em] hover:bg-white hover:text-charcoal transition-colors"
@@ -46,12 +46,40 @@ const Footer = () => {
         </div>
       </div>
 
+      {/* Message me: four QR codes, all the same size, big enough to scan from a screen */}
+      <div className="border-t border-white/10">
+        <div className="container-wide py-14 md:py-16 grid grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="col-span-12 lg:col-span-4">
+            <p className="text-[10px] uppercase tracking-[0.24em] text-white/40 mb-4">{isZh ? "直接找我" : "Talk to me"}</p>
+            <p className="font-display text-2xl md:text-3xl tracking-tight leading-tight">
+              {isZh ? "用你習慣的通訊軟體，直接傳訊息給我。" : "Message me on the app you already use."}
+            </p>
+            <p className="mt-3 text-sm text-white/55">{isZh ? "手機掃描，或直接點擊開啟。每則訊息都是我本人回覆。" : "Scan with your phone or tap to open. Every message is answered by me."}</p>
+          </div>
+          <div className="col-span-12 lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6">
+            {CHANNELS.map((c) => (
+              <a key={c.id} href={c.href} target="_blank" rel="noopener noreferrer" className="group">
+                <span className="block bg-white p-2.5 transition-transform group-hover:-translate-y-1">
+                  <img src={c.qr} alt={`${c.name} QR code — Sony Lin`} width={600} height={600} loading="lazy" className="w-full aspect-square [image-rendering:pixelated]" />
+                </span>
+                <span className="mt-3 flex items-center gap-2 text-sm text-white/80 group-hover:text-white transition">
+                  <span className="w-6 h-6 rounded-md flex items-center justify-center text-white" style={{ background: c.color }}>
+                    <ChannelIcon id={c.id} className="w-3.5 h-3.5" />
+                  </span>
+                  {isZh && "zh" in c ? c.zh : c.name}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Middle: directory grid */}
       <div className="border-t border-white/10">
         <div className="container-wide py-16 md:py-20">
           <div className="grid grid-cols-12 gap-10 md:gap-12">
             {/* Brand column */}
-            <div className="col-span-12 lg:col-span-4">
+            <div className="col-span-12 lg:col-span-6">
               <p className="text-[10px] uppercase tracking-[0.24em] text-white/40 mb-6">
                 {isZh ? "Sonykun Design 工作室" : "Sonykun Design Studio"}
               </p>
@@ -82,7 +110,7 @@ const Footer = () => {
               </div>
             </div>
 
-            <div className="col-span-6 sm:col-span-4 lg:col-span-2">
+            <div className="col-span-6 lg:col-span-3">
               <p className="text-[10px] uppercase tracking-[0.24em] text-white/40 mb-5">{isZh ? "工作室" : "Studio"}</p>
               <ul className="space-y-3 text-sm">
                 <li><Link to="/portfolio" className="text-white/80 hover:text-white transition">{t(translations.nav.workPortfolio, lang)}</Link></li>
@@ -93,7 +121,7 @@ const Footer = () => {
               </ul>
             </div>
 
-            <div className="col-span-6 sm:col-span-4 lg:col-span-2">
+            <div className="col-span-6 lg:col-span-3">
               <p className="text-[10px] uppercase tracking-[0.24em] text-white/40 mb-5">{isZh ? "服務" : "Services"}</p>
               <ul className="space-y-3 text-sm">
                 <li><Link to="/services" className="text-white/80 hover:text-white transition">{isZh ? "網站設計" : "Web design"}</Link></li>
@@ -104,24 +132,6 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Message me: four small QR codes, same size */}
-            <div className="col-span-12 sm:col-span-4 lg:col-span-4">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-white/40 mb-5">{isZh ? "直接傳訊息給我" : "Message me directly"}</p>
-              <div className="grid grid-cols-4 gap-2.5 max-w-[320px]">
-                {CHANNELS.map((c) => (
-                  <a key={c.id} href={c.href} target="_blank" rel="noopener noreferrer" className="group text-center" title={c.name}>
-                    <span className="block bg-white p-1.5 transition-transform group-hover:-translate-y-0.5">
-                      <img src={c.qr} alt={`${c.name} QR code — Sony Lin`} width={600} height={600} loading="lazy" className="w-full aspect-square" />
-                    </span>
-                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-white/65 group-hover:text-white transition">
-                      <ChannelIcon id={c.id} className="w-3 h-3" />
-                      {isZh && "zh" in c ? c.zh : c.name}
-                    </span>
-                  </a>
-                ))}
-              </div>
-              <p className="mt-4 text-xs text-white/45">{isZh ? "每則訊息都是我本人回覆。" : "Every message is answered by me."}</p>
-            </div>
           </div>
         </div>
       </div>

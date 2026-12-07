@@ -87,7 +87,7 @@ const Header = () => {
           <img src={logo} alt="Sonykun Design" className="h-14 md:h-16 w-auto" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden lg:flex items-center gap-7 xl:gap-10">
           {navLinks.map((link) =>
             link.children ? (
               <div
@@ -166,7 +166,7 @@ const Header = () => {
         </nav>
 
         {/* Mobile: language switcher + hamburger */}
-        <div className="md:hidden flex items-center gap-3">
+        <div className="lg:hidden flex items-center gap-3">
           <ChatMenu compact />
           <LangSwitch size="text-[12px] px-0.5 py-1" />
           <button
@@ -188,7 +188,7 @@ const Header = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="md:hidden bg-background border-t border-border overflow-hidden"
+            className="lg:hidden bg-background border-t border-border overflow-hidden"
           >
             <div className="container-wide py-8 flex flex-col gap-1">
               {navLinks.map((link) =>

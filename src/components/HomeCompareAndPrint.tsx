@@ -68,11 +68,11 @@ export const CompareSection = () => {
     <section className="py-24 md:py-32 border-t border-border">
       <div className="container-wide">
         <div className="grid grid-cols-12 gap-8 mb-12 md:mb-16 items-end">
-          <div className="col-span-12 md:col-span-7">
+          <div className="col-span-12 lg:col-span-7">
             <span className="eyebrow">{zh ? "為什麼找我" : "Why work with me"}</span>
             <h2 className="heading-section">{zh ? "人人都會煮飯，好餐廳還是有人排隊" : "Everyone can cook. Some meals are still worth a chef."}</h2>
           </div>
-          <p className="col-span-12 md:col-span-5 text-base text-foreground/70 leading-[1.7]">
+          <p className="col-span-12 lg:col-span-5 text-base text-foreground/70 leading-[1.7]">
             {zh
               ? "工具人人都有。差別在於誰來判斷什麼好看、什麼能幫你賺錢。"
               : "Everyone has the same tools now. The difference is who decides what looks right and what actually brings you customers."}
@@ -80,7 +80,7 @@ export const CompareSection = () => {
         </div>
 
         {/* Desktop table */}
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <div className="grid grid-cols-[1.1fr_1.4fr_1.2fr_1.2fr] border-b border-foreground">
             <div />
             {COLS.map((c, i) => (
@@ -104,7 +104,7 @@ export const CompareSection = () => {
         </div>
 
         {/* Mobile: one card per row, Sonykun highlighted */}
-        <div className="md:hidden space-y-4">
+        <div className="lg:hidden grid sm:grid-cols-2 gap-4">
           {ROWS.map((r, ri) => (
             <div key={ri} className="border border-border">
               <p className="px-4 pt-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{r.label[lang]}</p>
@@ -148,11 +148,11 @@ export const PrintSection = () => {
     <section className="py-24 md:py-32 border-t border-border">
       <div className="container-wide">
         <div className="grid grid-cols-12 gap-8 mb-12 md:mb-16 items-end">
-          <div className="col-span-12 md:col-span-7">
+          <div className="col-span-12 lg:col-span-7">
             <span className="eyebrow">{zh ? "設計 + 印刷" : "Design + Print"}</span>
             <h2 className="heading-section">{zh ? "設計好，直接幫你印" : "Designed, then printed for you"}</h2>
           </div>
-          <div className="col-span-12 md:col-span-5">
+          <div className="col-span-12 lg:col-span-5">
             <p className="text-base text-foreground/70 leading-[1.7]">
               {zh
                 ? "從名片到周邊商品，我設計、親自校對印刷檔、幫你下單。你只付一張單，等收貨就好。"

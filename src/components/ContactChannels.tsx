@@ -103,7 +103,7 @@ export const ChatMenu = ({ compact = false }: { compact?: boolean }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
-            className="fixed md:absolute left-3 right-3 md:left-auto md:right-0 top-[72px] md:top-[calc(100%+14px)] z-[60] md:w-[600px] bg-background border border-border shadow-2xl p-5 md:p-6"
+            className="fixed md:absolute left-3 right-3 md:left-auto md:right-0 top-[72px] md:top-[calc(100%+14px)] z-[60] md:w-[720px] bg-background border border-border shadow-2xl p-5 md:p-6"
           >
             <div className="flex items-start justify-between mb-5">
               <div>

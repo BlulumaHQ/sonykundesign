@@ -75,9 +75,9 @@ const HeroSlider = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.7, ease: EASE }}
-              className="relative min-h-[calc(100svh-76px)] md:min-h-[calc(100vh-96px)] flex flex-col md:block"
+              className="relative flex flex-col lg:block lg:h-[min(78vh,720px)] lg:min-h-[560px]"
             >
-              <div className="relative h-[46svh] md:absolute md:inset-0 md:h-auto overflow-hidden">
+              <div className="relative h-[46svh] sm:h-[52vw] max-h-[560px] lg:max-h-none lg:absolute lg:inset-0 lg:h-auto overflow-hidden">
                 <motion.img
                   src="/images/sony-lin-design-studio-hero.webp"
                   alt={zh ? "Sony Lin 在溫哥華設計工作室審閱品牌設計稿" : "Sony Lin reviewing brand work in his Vancouver design studio"}
@@ -87,17 +87,17 @@ const HeroSlider = () => {
                   initial={{ scale: 1.05 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 2.2, ease: EASE }}
-                  className="absolute inset-0 w-full h-full object-cover object-[72%_35%] md:object-[60%_40%]"
+                  className="absolute inset-0 w-full h-full object-cover object-[72%_22%] lg:object-[60%_14%]"
                 />
                 {/* Soft wash on the empty wall side so the headline reads cleanly */}
-                <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#f7f6f3] via-[#f7f6f3]/70 via-35% to-transparent to-60%" />
-                <div className="md:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background to-transparent" />
+                <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#f7f6f3] via-[#f7f6f3]/70 via-35% to-transparent to-60%" />
+                <div className="lg:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background to-transparent" />
               </div>
 
-              <div className="relative container-wide md:h-full md:min-h-[calc(100vh-96px)] flex flex-col justify-center py-8 md:py-0">
+              <div className="relative container-wide lg:h-full flex flex-col justify-center py-8 sm:py-12 lg:py-0">
                 <div className="max-w-[640px]">
                   <span className="eyebrow">{c.eyebrow[lang]}</span>
-                  <h1 className="font-display font-medium tracking-[-0.03em] leading-[1.04] text-[42px] sm:text-[58px] lg:text-[76px] xl:text-[88px]">
+                  <h1 className="font-display font-medium tracking-[-0.03em] leading-[1.04] text-[40px] sm:text-[56px] lg:text-[64px] xl:text-[80px]">
                     {zh ? (
                       <>每個設計，<br />由我親自定稿。</>
                     ) : (
@@ -127,12 +127,12 @@ const HeroSlider = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6, ease: EASE }}
-              className="bg-charcoal text-white flex flex-col min-h-[calc(100svh-76px)] md:min-h-[calc(100vh-96px)] pb-16"
+              className="bg-charcoal text-white flex flex-col min-h-[640px] lg:h-[min(78vh,720px)] lg:min-h-[560px] pb-16 lg:pb-0"
             >
               <div className="container-wide pt-10 md:pt-16 grid grid-cols-12 gap-6 items-end">
                 <div className="col-span-12 lg:col-span-7">
                   <span className="eyebrow !text-white/50">{zh ? "近期作品" : "Recent work"}</span>
-                  <h2 className="font-display font-medium tracking-[-0.03em] leading-[1.02] text-[40px] sm:text-[56px] lg:text-[72px] !text-white">
+                  <h2 className="font-display font-medium tracking-[-0.03em] leading-[1.02] text-[36px] sm:text-[52px] lg:text-[60px] xl:text-[68px] !text-white">
                     {zh ? (
                       <>500+ 個網站，<br /><span className="text-white/55">每一個都是真的生意。</span></>
                     ) : (
@@ -150,7 +150,7 @@ const HeroSlider = () => {
                   </Link>
                 </div>
               </div>
-              <div className="relative flex-1 min-h-[46svh] mt-10 md:mt-14 container-wide">
+              <div className="relative flex-1 min-h-[300px] sm:min-h-[380px] mt-10 lg:mt-12 container-wide">
                 <div className="absolute inset-x-6 sm:inset-x-8 md:inset-x-12 lg:inset-x-16 top-0 bottom-0 grid grid-cols-3 gap-4 md:gap-6">
                   {(work.length ? work : [null, null, null]).map((it, k) => (
                     <motion.div
@@ -181,7 +181,7 @@ const HeroSlider = () => {
       </div>
 
       {/* Controls */}
-      <div className={`z-10 flex items-center gap-4 px-6 py-5 md:p-0 md:absolute md:right-12 lg:right-16 md:bottom-6 ${i === 1 ? "bg-charcoal md:bg-transparent" : ""}`}>
+      <div className={`z-10 flex items-center gap-4 px-6 sm:px-8 py-5 lg:p-0 lg:absolute lg:right-16 lg:bottom-6 ${i === 1 ? "bg-charcoal lg:bg-transparent" : ""}`}>
         <span className={`text-[11px] tabular-nums tracking-[0.2em] ${i === 1 ? "text-white/70" : "text-foreground/60"}`}>
           0{i + 1} / 0{count}
         </span>
@@ -195,10 +195,10 @@ const HeroSlider = () => {
             className={`h-[3px] transition-all ${i === n ? "w-10" : "w-5 opacity-40"} ${i === 1 ? "bg-white" : "bg-foreground"}`}
           />
         ))}
-        <button type="button" onClick={() => go(-1)} aria-label={zh ? "上一張" : "Previous"} className={`hidden md:flex w-10 h-10 items-center justify-center border ${i === 1 ? "border-white/30 text-white" : "border-foreground/20 bg-background/70 backdrop-blur"}`}>
+        <button type="button" onClick={() => go(-1)} aria-label={zh ? "上一張" : "Previous"} className={`hidden sm:flex w-10 h-10 items-center justify-center border ${i === 1 ? "border-white/30 text-white" : "border-foreground/20 bg-background/70 backdrop-blur"}`}>
           <ArrowLeft className="w-4 h-4" />
         </button>
-        <button type="button" onClick={() => go(1)} aria-label={zh ? "下一張" : "Next"} className={`hidden md:flex w-10 h-10 items-center justify-center border ${i === 1 ? "border-white/30 text-white" : "border-foreground/20 bg-background/70 backdrop-blur"}`}>
+        <button type="button" onClick={() => go(1)} aria-label={zh ? "下一張" : "Next"} className={`hidden sm:flex w-10 h-10 items-center justify-center border ${i === 1 ? "border-white/30 text-white" : "border-foreground/20 bg-background/70 backdrop-blur"}`}>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
