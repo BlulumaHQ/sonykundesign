@@ -1,7 +1,6 @@
 import { motion, type Variants } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingContactButton from "@/components/FloatingContactButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -62,7 +61,6 @@ const LegalDoc = ({ title, updated, intro, sections }: { title: L; updated: L; i
         </section>
       </main>
       <Footer />
-      <FloatingContactButton />
       <ScrollToTop />
     </>
   );

@@ -4,7 +4,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingContactButton from "@/components/FloatingContactButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import HomeFeaturedWork from "@/components/HomeFeaturedWork";
 import GoogleRating from "@/components/GoogleRating";
@@ -18,6 +17,8 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { homeContent, pageMeta, pageMetaZh, localBusinessJsonLd } from "@/i18n/pageContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import FeaturedRotator from "@/components/FeaturedRotator";
+import { CompareSection, PrintSection } from "@/components/HomeCompareAndPrint";
+import HeroSlider from "@/components/HeroSlider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,70 +97,16 @@ const Index = () => {
     return () => ctx.revert();
   }, [lang]);
 
-  const heroLine1 = isZh ? "我親手設計" : "I design";
-  const heroLine2 = isZh ? "您的網站" : "websites & brands";
-  const heroLine3 = isZh ? "與品牌。" : "for small business.";
+  const heroLine1 = isZh ? "每個設計，" : "I design";
+  const heroLine2 = isZh ? "由我親自" : "websites & brands";
+  const heroLine3 = isZh ? "定稿。" : "for small business.";
 
   return (
     <div ref={root}>
       <Header />
       <main>
-        {/* ─────────── CINEMATIC HERO (shorter) ─────────── */}
-        <section className="relative pt-28 md:pt-36 pb-12 md:pb-16 min-h-[88vh] md:min-h-[92vh] flex flex-col justify-center">
-          <div className="container-wide w-full">
-            <div className="flex items-end justify-between mb-8 md:mb-12">
-              <span className="eyebrow !mb-0">{c.hero.eyebrow[lang]}</span>
-              <span className="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                {isZh ? "溫哥華 · 自 2005" : "Vancouver · Est. 2005"}
-              </span>
-            </div>
-
-            <h1 aria-label={c.hero.headline[lang].replace(/\n/g, " ")}>
-              <SplitTextReveal as="span" text={heroLine1} className="heading-hero block" />
-              <SplitTextReveal
-                as="span"
-                text={heroLine2}
-                className="heading-hero heading-accent block text-muted-foreground"
-                delay={0.15}
-              />
-              <SplitTextReveal as="span" text={heroLine3} className="heading-hero block" delay={0.3} />
-            </h1>
-
-            <div className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-end">
-              <div data-reveal className="max-w-xl">
-                <p className="text-subtitle text-foreground/70">{c.hero.subhead[lang]}</p>
-                <GoogleRating className="mt-5" />
-              </div>
-              <div data-reveal className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center justify-between gap-6 bg-foreground text-background px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
-                >
-                  {c.hero.ctaPrimary[lang]}
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-                <Link
-                  to="/pricing"
-                  className="group inline-flex items-center justify-between gap-6 border border-foreground/25 px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:border-foreground hover:bg-foreground hover:text-background transition-colors"
-                >
-                  {c.hero.ctaSecondary[lang]}
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Mouse scroll cue (bottom-centered) */}
-          <div className="container-wide w-full mt-12 md:mt-16">
-            <div className="pt-6 border-t border-border flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-              <span>{c.hero.trust[lang]}</span>
-              <div className="flex items-center gap-3">
-                <span className="hidden sm:inline">{isZh ? "向下捲動" : "Scroll"}</span>
-                <span className="scroll-cue-mouse text-foreground/60" aria-hidden />
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* ─────────── HERO SLIDER: Sony + the work ─────────── */}
+        <HeroSlider />
 
         {/* ─────────── MARQUEE STRIP (kept) ─────────── */}
         <ImageMarquee />
@@ -292,6 +239,9 @@ const Index = () => {
           <HomeFeaturedWork />
         </section>
 
+        {/* ─────────── COMPARISON: me vs agency vs DIY ─────────── */}
+        <CompareSection />
+
         {/* ─────────── BUNDLE (dark editorial) ─────────── */}
         <section className="bg-foreground text-background py-24 md:py-40">
           <div className="container-wide">
@@ -338,6 +288,9 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        {/* ─────────── DESIGN + PRINT ─────────── */}
+        <PrintSection />
 
         {/* ─────────── TESTIMONIALS (kept) ─────────── */}
         <TestimonialsSection />
@@ -402,7 +355,6 @@ const Index = () => {
         </section>
       </main>
       <Footer />
-      <FloatingContactButton />
       <ScrollToTop />
     </div>
   );

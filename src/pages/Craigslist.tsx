@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingContactButton from "@/components/FloatingContactButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import HomeFeaturedWork from "@/components/HomeFeaturedWork";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -187,7 +186,6 @@ const Craigslist = () => {
         </div>
       </main>
       <Footer />
-      <FloatingContactButton />
       <ScrollToTop />
     </>
   );

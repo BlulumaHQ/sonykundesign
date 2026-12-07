@@ -110,8 +110,9 @@ export default {
 
     // SPA fallback for client-side routes (e.g. /portfolio/<slug>, /portfolio/<cat>/page/2).
     if (res.status === 404 && (req.method === "GET" || req.method === "HEAD") && !/\.[a-z0-9]+$/i.test(url.pathname)) {
-      const zh = url.pathname === "/zh" || url.pathname.startsWith("/zh/");
-      const shell = await env.ASSETS.fetch(new Request(new URL(zh ? "/zh" : "/", url), req));
+      const under = (pre: string) => url.pathname === pre || url.pathname.startsWith(`${pre}/`);
+      const shellPath = under("/zh-cn") ? "/zh-cn" : under("/zh") ? "/zh" : "/";
+      const shell = await env.ASSETS.fetch(new Request(new URL(shellPath, url), req));
       res = new Response(shell.body, { status: 200, headers: shell.headers });
     }
 

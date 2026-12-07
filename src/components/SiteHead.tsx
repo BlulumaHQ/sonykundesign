@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { NOINDEX, ROUTE_META, SITE } from "@/lib/seoRoutes";
-import { HREFLANG, localizePath } from "@/lib/locale";
+import { HREFLANG, prefixFor, type UrlLocale } from "@/lib/locale";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const PLATFORM_HOST = /(^|\.)(lovable\.app|workers\.dev|pages\.dev|netlify\.app)$/i;
@@ -35,18 +35,20 @@ const isEnglishOnly = (p: string) => p.startsWith("/case-study/");
 /** Canonical, hreflang, og:url/locale and robots for every route, in both languages. */
 export default function SiteHead() {
   const { pathname } = useLocation(); // basename (/zh) already stripped
-  const { lang } = useLanguage();
+  const { lang, locale } = useLanguage();
   useEffect(() => {
     const clean = pathname !== "/" ? pathname.replace(/\/+$/, "") : "/";
-    const url = (l: "en" | "zh") => `${SITE}${localizePath(clean, l)}`;
+    const url = (l: UrlLocale) => `${SITE}${prefixFor(l) ? (clean === "/" ? prefixFor(l) : prefixFor(l) + clean) : clean}`;
     const enOnly = isEnglishOnly(clean);
-    link('link[rel="canonical"]', { rel: "canonical", href: url(enOnly ? "en" : lang) });
+    link('link[rel="canonical"]', { rel: "canonical", href: url(enOnly ? "en" : locale) });
     link('link[rel="alternate"][hreflang="en"]', { rel: "alternate", hreflang: HREFLANG.en, href: url("en") });
-    if (enOnly) document.head.querySelector(`link[rel="alternate"][hreflang="${HREFLANG.zh}"]`)?.remove();
-    else link(`link[rel="alternate"][hreflang="${HREFLANG.zh}"]`, { rel: "alternate", hreflang: HREFLANG.zh, href: url("zh") });
+    for (const l of ["zh", "zh-cn"] as const) {
+      if (enOnly) document.head.querySelector(`link[rel="alternate"][hreflang="${HREFLANG[l]}"]`)?.remove();
+      else link(`link[rel="alternate"][hreflang="${HREFLANG[l]}"]`, { rel: "alternate", hreflang: HREFLANG[l], href: url(l) });
+    }
     link('link[rel="alternate"][hreflang="x-default"]', { rel: "alternate", hreflang: "x-default", href: url("en") });
-    meta("property", "og:url", url(lang));
-    meta("property", "og:locale", lang === "zh" ? "zh_TW" : "en_CA");
+    meta("property", "og:url", url(enOnly ? "en" : locale));
+    meta("property", "og:locale", locale === "zh-cn" ? "zh_CN" : lang === "zh" ? "zh_TW" : "en_CA");
     if (!onPlatformHost()) meta("name", "robots", NOINDEX.has(clean) ? "noindex, follow" : "index, follow, max-image-preview:large");
     const m = ROUTE_META[clean]?.[lang];
     if (m) {
@@ -57,6 +59,6 @@ export default function SiteHead() {
       meta("name", "twitter:title", m.title);
       meta("name", "twitter:description", m.description);
     }
-  }, [pathname, lang]);
+  }, [pathname, lang, locale]);
   return null;
 }

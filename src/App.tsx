@@ -4,9 +4,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
 import { LanguageProvider } from "@/i18n/LanguageContext";
-import { ZH_PREFIX, langFromPath } from "@/lib/locale";
+import { localeFromPath, prefixFor } from "@/lib/locale";
 
-const basename = typeof window !== "undefined" && langFromPath(window.location.pathname) === "zh" ? ZH_PREFIX : undefined;
+const basename = typeof window !== "undefined" ? prefixFor(localeFromPath(window.location.pathname)) || undefined : undefined;
 import AnimatedRoutes from "@/components/AnimatedRoutes";
 import MobileBottomCTA from "@/components/MobileBottomCTA";
 

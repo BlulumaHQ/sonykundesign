@@ -7,7 +7,8 @@ import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import { NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
 import { pageMeta, pageMetaZh } from "../src/i18n/pageContent";
-import { HREFLANG, localizePath, type UrlLang as Lang } from "../src/lib/locale";
+import { HREFLANG, localizePath, type UrlLang as Lang, type UrlLocale } from "../src/lib/locale";
+import * as OpenCC from "opencc-js/t2cn";
 
 const CMS_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co";
 const CMS_KEY = "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi"; // public, read-only (RLS)
@@ -28,7 +29,7 @@ interface Page {
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const abs = (p: string, lang: Lang = "en") => `${SITE}${localizePath(p, lang)}`;
+const abs = (p: string, lang: UrlLocale = "en") => `${SITE}${localizePath(p, lang)}`;
 const catSlug = (name: string) =>
   name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const crumbs = (lang: Lang, items: { name: string; path: string }[]) => ({
@@ -57,7 +58,12 @@ function render(template: string, p: Page) {
   html = setTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${canonical}">`);
   const alternates = [
     `<link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}">`,
-    ...(p.enOnly ? [] : [`<link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}">`]),
+    ...(p.enOnly
+      ? []
+      : [
+          `<link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}">`,
+          `<link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}">`,
+        ]),
     `<link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}">`,
     `<meta property="og:locale" content="${p.lang === "zh" ? "zh_TW" : "en_CA"}">`,
   ].join("\n  ");
@@ -197,13 +203,33 @@ function portfolioPages(rows: FeedRow[]): Page[] {
   return pages;
 }
 
+// Simplified Chinese twin of a Traditional page: same HTML, converted with OpenCC (Taiwan -> Mainland),
+// canonical/og:url/lang switched to /zh-cn and in-page /zh links pointed at /zh-cn.
+const toCn = OpenCC.Converter({ from: "twp", to: "cn" });
+function renderCn(html: string, p: Page) {
+  const zhUrl = abs(p.path, "zh");
+  const cnUrl = abs(p.path, "zh-cn");
+  let out = html
+    .replace('<html lang="zh-Hant">', '<html lang="zh-Hans">')
+    .replace(`<link rel="canonical" href="${zhUrl}">`, `<link rel="canonical" href="${cnUrl}">`)
+    .replace(`<meta property="og:url" content="${zhUrl}">`, `<meta property="og:url" content="${cnUrl}">`)
+    .replace('<meta property="og:locale" content="zh_TW">', '<meta property="og:locale" content="zh_CN">');
+  const i = out.indexOf('<div id="root">');
+  if (i >= 0) out = out.slice(0, i) + out.slice(i).replace(/href="\/zh(?=[/"])/g, 'href="/zh-cn');
+  return toCn(out);
+}
+
 function sitemap(pages: Page[]) {
-  const urls = pages.map((p) =>
+  const all: (Page & { loc: UrlLocale })[] = pages.flatMap((p) =>
+    p.lang === "zh" && !p.enOnly ? [{ ...p, loc: "zh" as UrlLocale }, { ...p, loc: "zh-cn" as UrlLocale }] : [{ ...p, loc: p.lang as UrlLocale }],
+  );
+  const urls = all.map((p) =>
     [
       "  <url>",
-      `    <loc>${abs(p.path, p.lang)}</loc>`,
+      `    <loc>${abs(p.path, p.loc)}</loc>`,
       `    <xhtml:link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}"/>`,
       p.enOnly ? "" : `    <xhtml:link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}"/>`,
+      p.enOnly ? "" : `    <xhtml:link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}"/>`,
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}"/>`,
       p.lastmod ? `    <lastmod>${p.lastmod}</lastmod>` : "",
       `    <priority>${p.priority.toFixed(1)}</priority>`,
@@ -242,7 +268,14 @@ export default function prerenderPlugin(): Plugin {
         const rel = localizePath(p.path, p.lang);
         const file = rel === "/" ? indexFile : path.join(outDir, `${rel.slice(1)}.html`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, render(template, p));
+        const html = render(template, p);
+        fs.writeFileSync(file, html);
+        if (p.lang === "zh" && !p.enOnly) {
+          const cnRel = localizePath(p.path, "zh-cn");
+          const cnFile = path.join(outDir, `${cnRel.slice(1)}.html`);
+          fs.mkdirSync(path.dirname(cnFile), { recursive: true });
+          fs.writeFileSync(cnFile, renderCn(html, p));
+        }
       }
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(pages));
       config.logger.info(`sonykun-prerender: wrote ${pages.length} pages + sitemap.xml`);
