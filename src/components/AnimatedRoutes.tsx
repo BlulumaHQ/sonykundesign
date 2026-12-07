@@ -2,7 +2,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import PageTransition from "./PageTransition";
 import SiteHead from "./SiteHead";
-import Index from "@/pages/Index";
+import Index from "@/pages/IndexMotion";
 import Work, { LegacyPortfolioRedirect } from "@/pages/Work";
 import CaseStudyIndex from "@/pages/CaseStudyIndex";
 import CaseStudy from "@/pages/CaseStudy";
