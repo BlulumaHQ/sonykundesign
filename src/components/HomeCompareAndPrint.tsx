@@ -131,45 +131,70 @@ export const CompareSection = () => {
   );
 };
 
-const PRINT_ITEMS = {
-  en: ["Business cards", "Flyers & posters", "Brochures & booklets", "Menus", "Signs & banners", "Stickers & packaging"],
-  zh: ["名片", "傳單與海報", "摺頁與小冊子", "餐廳菜單", "招牌與布條", "貼紙與包裝"],
-};
+const PRINT_PRODUCTS = [
+  { id: "business-cards", en: "Business cards", zh: "名片", subEn: "Matte, letterpress, foil", subZh: "霧面、凸版、燙金" },
+  { id: "posters", en: "Posters & flyers", zh: "海報與傳單", subEn: "Promotions and events", subZh: "促銷與活動" },
+  { id: "brochures", en: "Brochures & menus", zh: "摺頁與菜單", subEn: "Folded, stapled, bound", subZh: "摺頁、騎馬釘、膠裝" },
+  { id: "t-shirts", en: "T-shirts", zh: "T 恤", subEn: "Team and merch", subZh: "團隊制服與周邊" },
+  { id: "caps", en: "Caps", zh: "帽子", subEn: "Embroidered logo", subZh: "刺繡 Logo" },
+  { id: "mugs", en: "Mugs", zh: "馬克杯", subEn: "Gifts and café merch", subZh: "禮品與店家周邊" },
+] as const;
 
-/** Design + print, one stop. */
+/** Design + print, MOO-style product grid with realistic product photos. */
 export const PrintSection = () => {
   const { lang } = useLanguage();
   const zh = lang === "zh";
   return (
     <section className="py-24 md:py-32 border-t border-border">
-      <div className="container-wide grid grid-cols-12 gap-8 md:gap-16">
-        <div className="col-span-12 md:col-span-5">
-          <span className="eyebrow">{zh ? "設計 + 印刷" : "Design + Print"}</span>
-          <h2 className="heading-section">{zh ? "設計好，直接幫你印" : "Designed, then printed for you"}</h2>
-          <p className="mt-6 text-base text-foreground/70 leading-[1.7] max-w-md">
-            {zh
-              ? "不用自己找印刷廠、不用自己檢查檔案。我設計完會親自校對印刷檔，直接幫你下單，你只要付一張單、等收貨。"
-              : "No hunting for a printer, no checking bleed and colour modes yourself. I prepare and proof the print files, place the order, and you get one invoice and a box at your door."}
+      <div className="container-wide">
+        <div className="grid grid-cols-12 gap-8 mb-12 md:mb-16 items-end">
+          <div className="col-span-12 md:col-span-7">
+            <span className="eyebrow">{zh ? "設計 + 印刷" : "Design + Print"}</span>
+            <h2 className="heading-section">{zh ? "設計好，直接幫你印" : "Designed, then printed for you"}</h2>
+          </div>
+          <div className="col-span-12 md:col-span-5">
+            <p className="text-base text-foreground/70 leading-[1.7]">
+              {zh
+                ? "從名片到周邊商品，我設計、親自校對印刷檔、幫你下單。你只付一張單，等收貨就好。"
+                : "From business cards to merch: I design it, proof the print files myself and place the order. One invoice, delivered to your door."}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 md:gap-x-6 md:gap-y-14">
+          {PRINT_PRODUCTS.map((p) => (
+            <Link key={p.id} to="/quote" className="group block">
+              <div className="relative overflow-hidden bg-muted aspect-square">
+                <img
+                  src={`/images/sonykun-print-${p.id}.webp`}
+                  alt={zh ? `${p.zh}設計與印刷` : `${p.en} design and printing`}
+                  width={1024}
+                  height={1024}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="mt-4 flex items-baseline justify-between gap-3">
+                <p className="font-display text-lg md:text-xl tracking-tight">{p[lang]}</p>
+                <ArrowUpRight className="w-4 h-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+              </div>
+              <p className="text-sm text-muted-foreground mt-1">{zh ? p.subZh : p.subEn}</p>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-14 pt-8 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <p className="text-sm text-muted-foreground max-w-xl">
+            {zh ? "印刷費依數量與材質另計，會跟設計一起報價。" : "Printing is quoted with your design, based on quantity and material."}
           </p>
           <Link
-            to="/contact"
-            className="mt-10 group inline-flex items-center gap-4 bg-foreground text-background px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+            to="/quote"
+            className="group inline-flex items-center gap-4 bg-foreground text-background px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors self-start"
           >
             {zh ? "詢問設計 + 印刷" : "Ask about design + print"}
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
-        <ul className="col-span-12 md:col-span-7 grid grid-cols-2 border-t border-foreground">
-          {PRINT_ITEMS[lang].map((item, i) => (
-            <li key={i} className={`py-6 md:py-8 border-b border-border flex items-baseline gap-4 ${i % 2 === 0 ? "pr-4" : "pl-4 border-l"}`}>
-              <span className="text-[11px] tabular-nums text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-              <span className="font-display text-xl md:text-2xl tracking-tight">{item}</span>
-            </li>
-          ))}
-          <li className="col-span-2 pt-6 text-sm text-muted-foreground">
-            {zh ? "印刷費用依數量與紙材另計，會跟設計一起報給你。" : "Printing is quoted with your design, based on quantity and paper."}
-          </li>
-        </ul>
       </div>
     </section>
   );

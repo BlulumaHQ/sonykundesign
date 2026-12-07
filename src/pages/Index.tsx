@@ -18,7 +18,7 @@ import { homeContent, pageMeta, pageMetaZh, localBusinessJsonLd } from "@/i18n/p
 import { usePageMeta } from "@/hooks/usePageMeta";
 import FeaturedRotator from "@/components/FeaturedRotator";
 import { CompareSection, PrintSection } from "@/components/HomeCompareAndPrint";
-import { ContactChannelsSection } from "@/components/ContactChannels";
+import HeroSlider from "@/components/HeroSlider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -105,91 +105,8 @@ const Index = () => {
     <div ref={root}>
       <Header />
       <main>
-        {/* ─────────── CINEMATIC HERO (shorter) ─────────── */}
-        <section className="relative pt-28 md:pt-36 pb-12 md:pb-16 min-h-[88vh] md:min-h-[92vh] flex flex-col justify-center">
-          <div className="container-wide w-full">
-            <div className="flex items-end justify-between mb-8 md:mb-12">
-              <span className="eyebrow !mb-0">{c.hero.eyebrow[lang]}</span>
-              <span className="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                {isZh ? "溫哥華 · 自 2005" : "Vancouver · Est. 2005"}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="col-span-12 lg:col-span-8">
-            <h1 aria-label={c.hero.headline[lang].replace(/\n/g, " ")}>
-              <SplitTextReveal as="span" text={heroLine1} className="heading-hero block" />
-              <SplitTextReveal
-                as="span"
-                text={heroLine2}
-                className="heading-hero heading-accent block text-muted-foreground"
-                delay={0.15}
-              />
-              <SplitTextReveal as="span" text={heroLine3} className="heading-hero block" delay={0.3} />
-            </h1>
-            </div>
-
-            {/* Sony's real portrait: the person behind every design */}
-            <figure data-reveal className="col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-4 lg:col-start-9 relative">
-              <div className="relative overflow-hidden bg-muted aspect-[4/5]">
-                <img
-                  src="/images/sony-lin-vancouver-web-designer.webp"
-                  alt={isZh ? "Sony Lin，溫哥華網站與品牌設計師" : "Sony Lin, Vancouver web and brand designer"}
-                  width={900}
-                  height={900}
-                  fetchPriority="high"
-                  className="absolute inset-0 w-full h-full object-cover object-[50%_30%]"
-                />
-              </div>
-              <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-foreground pt-3">
-                <span className="font-display text-base md:text-lg tracking-tight">Sony Lin</span>
-                <span className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground text-right">
-                  {isZh ? "設計總監 · 20 年經驗" : "Designer · 20+ years"}
-                </span>
-              </figcaption>
-              <p className="mt-3 text-sm text-foreground/70 leading-[1.6]">
-                {isZh
-                  ? "工具人人都有，眼光只有一個。AI 是我的工具，每個設計都由我親自主導、親自定稿。"
-                  : "Everyone has the tools. Taste is the difference. AI is one of my tools — every design is directed and signed off by me."}
-              </p>
-            </figure>
-            </div>
-
-            <div className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-end">
-              <div data-reveal className="max-w-xl">
-                <p className="text-subtitle text-foreground/70">{c.hero.subhead[lang]}</p>
-                <GoogleRating className="mt-5" />
-              </div>
-              <div data-reveal className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center justify-between gap-6 bg-foreground text-background px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
-                >
-                  {c.hero.ctaPrimary[lang]}
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-                <Link
-                  to="/quote"
-                  className="group inline-flex items-center justify-between gap-6 border border-foreground/25 px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:border-foreground hover:bg-foreground hover:text-background transition-colors"
-                >
-                  {c.hero.ctaSecondary[lang]}
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Mouse scroll cue (bottom-centered) */}
-          <div className="container-wide w-full mt-12 md:mt-16">
-            <div className="pt-6 border-t border-border flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-              <span>{c.hero.trust[lang]}</span>
-              <div className="flex items-center gap-3">
-                <span className="hidden sm:inline">{isZh ? "向下捲動" : "Scroll"}</span>
-                <span className="scroll-cue-mouse text-foreground/60" aria-hidden />
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* ─────────── HERO SLIDER: Sony + the work ─────────── */}
+        <HeroSlider />
 
         {/* ─────────── MARQUEE STRIP (kept) ─────────── */}
         <ImageMarquee />
@@ -395,9 +312,6 @@ const Index = () => {
             </div>
           </div>
         </section>
-
-        {/* ─────────── FOUR MESSAGING CHANNELS ─────────── */}
-        <ContactChannelsSection />
 
         {/* ─────────── FINAL OVERSIZED CTA (high contrast, editorial) ─────────── */}
         <section className="relative bg-muted border-t border-border py-24 md:py-36 overflow-hidden">
