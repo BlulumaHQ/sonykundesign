@@ -81,11 +81,12 @@ const IndexMotion = () => {
 
       mm.add("(min-width: 900px)", () => {
         // Hero: the photo window opens to full bleed while the two lines part.
-        const tl = gsap.timeline({ scrollTrigger: { trigger: ".pp-hero", start: "top top", end: "+=140%", scrub: 0.7, pin: true } });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: ".pp-hero", start: "top top", end: "+=140%", scrub: 0.7, pin: true, invalidateOnRefresh: true } });
         tl.fromTo(".pp-window", { clipPath: "inset(0% 0% 0% 0% round 200px)" }, { width: "100vw", height: "100vh", clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", immediateRender: false }, 0)
           .to(".pp-l1", { xPercent: -30, opacity: 0, ease: "none" }, 0)
           .to(".pp-l2", { xPercent: 30, opacity: 0, ease: "none" }, 0)
-          .to(".pp-hero-meta", { opacity: 0, y: -40, ease: "none", duration: 0.4 }, 0)
+          .to(".pp-h1", { y: () => { const m = el.querySelector<HTMLElement>(".pp-hero-meta"); return m ? (m.offsetHeight + 44) / 2 : 0; }, ease: "none" }, 0)
+          .to(".pp-hero-meta", { opacity: 0, y: 60, ease: "none", duration: 0.3 }, 0)
           .to(".pp-window img", { scale: 1, ease: "none" }, 0)
           .to(".pp-window-caption", { opacity: 1, y: 0, ease: "none", duration: 0.35 }, 0.65);
 
