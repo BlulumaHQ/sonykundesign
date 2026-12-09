@@ -19,6 +19,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import FeaturedRotator from "@/components/FeaturedRotator";
 import { CompareSection, PrintSection } from "@/components/HomeCompareAndPrint";
 import HeroSlider from "@/components/HeroSlider";
+import WhyDifferent from "@/components/WhyDifferent";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -251,6 +252,9 @@ const Index = () => {
           {/* CMS portfolio — 12 projects per visit, scrollable screenshot previews */}
           <HomeFeaturedWork />
         </section>
+
+        {/* ─────────── WHY AM I DIFFERENT + FREE WEBSITE CHECK ─────────── */}
+        <WhyDifferent />
 
         {/* ─────────── COMPARISON: me vs agency vs DIY ─────────── */}
         <CompareSection />
