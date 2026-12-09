@@ -69,7 +69,7 @@ export const CompareSection = () => {
       <div className="container-wide">
         <div className="grid grid-cols-12 gap-8 mb-12 md:mb-16 items-end">
           <div className="col-span-12 lg:col-span-7">
-            <span className="eyebrow">{zh ? "為什麼找我" : "Why work with me"}</span>
+            <span className="eyebrow">{zh ? "三種選擇比一比" : "Compare your options"}</span>
             <h2 className="heading-section">{zh ? "人人都會煮飯，好餐廳還是有人排隊" : "Everyone can cook. Some meals are still worth a chef."}</h2>
           </div>
           <p className="col-span-12 lg:col-span-5 text-base text-foreground/70 leading-[1.7]">
