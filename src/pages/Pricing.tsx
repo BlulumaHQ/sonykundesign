@@ -247,6 +247,23 @@ const Pricing = () => {
                 features={c.hosting.managed.features[lang]}
                 save={c.hosting.managed.note[lang]}
               />
+              <PriceRow
+                index={3}
+                title={isZh ? "網站快修 Quick Fix" : "Website Quick Fix"}
+                badge={isZh ? "任何平台" : "Any platform"}
+                price="$99"
+                note={isZh ? "CAD，一次性" : "CAD, one-time"}
+                description={
+                  isZh
+                    ? "不是我做的網站也可以修。WordPress、Wix、Squarespace、Shopify、GoDaddy 或自訂程式，只要能給我權限就能修。最多 5 項小修，拿到權限後 48 小時內完成，先確認修改清單才付款。"
+                    : "For websites I didn't build. WordPress, Wix, Squarespace, Shopify, GoDaddy or custom code: if you can give me access, I can fix it. Up to 5 small fixes, done within 48 hours of getting access. We confirm the list before you pay."
+                }
+                features={
+                  isZh
+                    ? ["壞掉的連結和按鈕", "按了沒反應的電話、email、地圖按鈕", "送不出去的聯絡表單", "留在網站上的範本假文字", "過期的營業時間、價格、照片", "手機版跑版", "不包含：重新設計、新頁面、新功能、外掛或佈景主題授權費"]
+                    : ["Broken links and buttons", "Phone, email and map buttons that don't work", "Contact form that doesn't send", "Leftover template text", "Outdated hours, prices or photos", "Layout glitches on phones", "Not included: redesigns, new pages, new features, plugin or theme licence fees"]
+                }
+              />
             </div>
             <p className="text-sm text-muted-foreground leading-[1.7] max-w-3xl mt-10">
               {c.hosting.managed.ownership[lang]}
