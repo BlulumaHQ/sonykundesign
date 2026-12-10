@@ -836,7 +836,10 @@ export const pageMetaZh: typeof pageMeta = {
 export const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://sonykundesign.com/#business",
   name: "Sonykun Design",
+  image: "https://sonykundesign.com/og/sonykun-og.jpg",
+  areaServed: ["Vancouver", "British Columbia", "Canada"],
   description: "Professional website and logo design for small businesses in Vancouver, BC",
   url: "https://sonykundesign.com",
   telephone: "(604) 262-1168",

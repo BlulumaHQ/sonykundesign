@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import { NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
-import { pageMeta, pageMetaZh } from "../src/i18n/pageContent";
+import { pageMeta, pageMetaZh, homeContent, servicesContent, pricingContent, localBusinessJsonLd } from "../src/i18n/pageContent";
 import { HREFLANG, localizePath, type UrlLang as Lang, type UrlLocale } from "../src/lib/locale";
 import * as OpenCC from "opencc-js/t2cn";
 
@@ -80,10 +80,20 @@ function staticPages(root: string): Page[] {
   const pages: Page[] = [];
   for (const lang of ["en", "zh"] as Lang[]) {
     const pm = lang === "zh" ? pageMetaZh : pageMeta;
+    // FAQPage built from the same Q&A the page shows (FaqAccordion), in the page language.
+    const faqLd = (items: readonly { q: Record<Lang, string>; a: Record<Lang, string> }[]) => ({
+      "@type": "FAQPage",
+      mainEntity: items.map((it) => ({
+        "@type": "Question",
+        name: it.q[lang],
+        acceptedAnswer: { "@type": "Answer", text: it.a[lang] },
+      })),
+    });
+    const { "@context": _ctx, ...business } = localBusinessJsonLd;
     pages.push(
-      { path: "/", lang, ...pm.home, priority: 1 },
-      { path: "/services", lang, ...pm.services, priority: 0.8 },
-      { path: "/pricing", lang, ...pm.pricing, priority: 0.8 },
+      { path: "/", lang, ...pm.home, priority: 1, jsonLd: [business, faqLd(homeContent.faq.items)] },
+      { path: "/services", lang, ...pm.services, priority: 0.8, jsonLd: [faqLd(servicesContent.faq.items)] },
+      { path: "/pricing", lang, ...pm.pricing, priority: 0.8, jsonLd: [faqLd(pricingContent.faq.items)] },
     );
     for (const [p, m] of Object.entries(ROUTE_META)) {
       if (NOINDEX.has(p)) continue;

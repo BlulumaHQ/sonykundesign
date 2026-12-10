@@ -14,7 +14,7 @@ import SplitTextReveal from "@/components/SplitTextReveal";
 import LinePattern from "@/components/LinePattern";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { homeContent, pageMeta, pageMetaZh, localBusinessJsonLd } from "@/i18n/pageContent";
+import { homeContent, pageMeta, pageMetaZh } from "@/i18n/pageContent";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import FeaturedRotator from "@/components/FeaturedRotator";
 import { CompareSection, PrintSection } from "@/components/HomeCompareAndPrint";
@@ -30,7 +30,7 @@ const Index = () => {
   usePageMeta({
     title: (isZh ? pageMetaZh : pageMeta).home.title,
     description: (isZh ? pageMetaZh : pageMeta).home.description,
-    jsonLd: localBusinessJsonLd,
+    // LocalBusiness + FAQPage JSON-LD are written into the prerendered HTML (scripts/prerenderPlugin.ts).
   });
 
   const c = homeContent;
