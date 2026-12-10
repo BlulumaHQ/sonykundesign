@@ -222,7 +222,7 @@ export const homeContent = {
 export const servicesContent = {
   hero: {
     eyebrow: { en: "What I Offer", zh: "服務項目" },
-    title: { en: "Services", zh: "服務內容" },
+    title: { en: "Vancouver Web Design Services", zh: "溫哥華網站設計服務" },
     subtext: {
       en: "Professional design services for small businesses — from first logo to full website launch.",
       zh: "為小型企業提供的專業設計服務 — 從第一個 Logo 到完整網站上線。",
@@ -460,7 +460,7 @@ export const servicesContent = {
 export const pricingContent = {
   header: {
     eyebrow: { en: "Transparent Pricing", zh: "透明定價" },
-    title: { en: "Full Pricing", zh: "完整價格" },
+    title: { en: "Vancouver Website Pricing", zh: "溫哥華網站設計價格" },
     subtext: {
       en: "All prices in CAD. Same price for every client — no hidden fees, no surprises. You see a preview of your website before you pay.",
       zh: "所有價格以加幣計算。每位客戶同一個價格 — 沒有隱藏費用、沒有意外。付款前先看到網站預覽。",
@@ -803,17 +803,17 @@ export const pageMeta = {
   home: {
     title: "Vancouver Web Designer for Small Businesses | Sonykun Design",
     description:
-      "Professional website and logo design starting at $375 CAD. See your website preview before you pay. Based in Vancouver, serving BC small businesses since 2005.",
+      "Vancouver web designer for small businesses: website and logo design from $375 CAD. See your website preview before you pay. Serving BC since 2005.",
   },
   services: {
-    title: "Web Design & Brand Identity Services | Sonykun Design Vancouver",
+    title: "Small Business Website & Logo Design Vancouver | Sonykun Design",
     description:
-      "Website design, logo design, brand identity, and bundle packages for small businesses. Transparent pricing from $375 CAD. Free preview before you pay.",
+      "Small business website design and logo design in Vancouver, plus brand identity and bundles from $375 CAD. Free preview before you pay.",
   },
   pricing: {
-    title: "Web Design Pricing Vancouver | Sonykun Design",
+    title: "Affordable Website Design Pricing Vancouver | Sonykun Design",
     description:
-      "Transparent web design and logo pricing in CAD. Websites from $375, logos from $375, bundles from $800. No hidden fees. Free preview before you pay.",
+      "Affordable website design in Vancouver with public CAD prices: websites from $375, logos from $375, bundles from $800. Free preview before you pay.",
   },
 };
 
@@ -821,15 +821,15 @@ export const pageMeta = {
 export const pageMetaZh: typeof pageMeta = {
   home: {
     title: "溫哥華網站設計｜中小企業網站與 Logo 設計｜Sonykun Design",
-    description: "專業網站與 Logo 設計，$375 加幣起。付款前先看網站預覽。位於溫哥華，自 2005 年起服務 BC 中小企業。",
+    description: "溫哥華網站設計師，為中小企業做網站與 Logo 設計，$375 加幣起。付款前先看網站預覽，自 2005 年起服務 BC。",
   },
   services: {
-    title: "網站設計與品牌識別服務｜Sonykun Design 溫哥華",
-    description: "為中小企業提供網站設計、Logo 設計、品牌識別與套裝方案。價格透明，$375 加幣起，付款前免費預覽。",
+    title: "溫哥華中小企業網站與 Logo 設計服務｜Sonykun Design",
+    description: "溫哥華中小企業網站設計與 Logo 設計，另有品牌識別與套裝方案，$375 加幣起，付款前免費預覽。",
   },
   pricing: {
-    title: "溫哥華網站設計價格｜Sonykun Design",
-    description: "以加幣標示的透明價格：網站 $375 起、Logo $375 起、套裝 $800 起。沒有隱藏費用，付款前免費預覽。",
+    title: "溫哥華平價網站設計價格｜Sonykun Design",
+    description: "溫哥華平價網站設計，公開加幣價格：網站 $375 起、Logo $375 起、套裝 $800 起。沒有隱藏費用，付款前免費預覽。",
   },
 };
 

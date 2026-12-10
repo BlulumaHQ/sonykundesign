@@ -112,14 +112,16 @@ const HeroSlider = () => {
 
               <div className="relative container-wide lg:h-full flex flex-col justify-center py-8 sm:py-12 lg:py-0">
                 <motion.div className="max-w-[640px]" variants={copyStagger} initial={calm ? false : "hidden"} animate="show">
-                  <motion.span variants={rise} className="eyebrow">{c.eyebrow[lang]}</motion.span>
-                  <motion.h1 variants={rise} className="font-display font-medium tracking-[-0.03em] leading-[1.04] text-[40px] sm:text-[56px] lg:text-[64px] xl:text-[80px]">
+                  <h1 className="contents">
+                  <motion.span variants={rise} className={zh ? "eyebrow" : "eyebrow font-body"}>{c.eyebrow[lang]}</motion.span>
+                  <motion.span variants={rise} className="block font-display font-medium tracking-[-0.03em] leading-[1.04] text-[40px] sm:text-[56px] lg:text-[64px] xl:text-[80px]">
                     {zh ? (
                       <>每個設計，<br />由我親自定稿。</>
                     ) : (
                       <>Every design,<br />signed off by me.</>
                     )}
-                  </motion.h1>
+                  </motion.span>
+                  </h1>
                   <motion.p variants={rise} className="mt-6 md:mt-8 text-base md:text-lg text-foreground/75 leading-[1.7] max-w-[30rem]">
                     {zh
                       ? "工具人人都有，眼光只有一個。AI 是我的工具，每個網站與品牌都由我親自主導、親自把關。"
