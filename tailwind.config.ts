@@ -53,9 +53,10 @@ export default {
         slate: "hsl(var(--slate))",
         "warm-white": "hsl(var(--warm-white))",
         charcoal: "hsl(var(--charcoal))",
+        cta: { DEFAULT: "hsl(var(--cta))", foreground: "hsl(var(--cta-foreground))", hover: "hsl(var(--cta-hover))" },
       },
       fontFamily: {
-        display: ['Bricolage Grotesque', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Unbounded', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         body: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         accent: ['Instrument Serif', 'Georgia', 'serif'],
       },

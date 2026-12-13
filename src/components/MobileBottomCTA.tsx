@@ -34,7 +34,7 @@ const MobileBottomCTA = () => {
         </a>
         <Link
           to="/quote"
-          className="flex-[1.4] flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground text-sm font-semibold px-5 py-3 shadow-md hover:bg-primary-hover active:scale-[0.98] transition-all"
+          className="flex-[1.4] flex items-center justify-center gap-2 rounded-full bg-cta text-cta-foreground text-sm font-semibold px-5 py-3 shadow-md hover:bg-primary-hover active:scale-[0.98] transition-all"
         >
           <span>{isZh ? "即時報價" : "Instant Quote"}</span>
           <ArrowRight className="w-4 h-4" strokeWidth={2.2} />

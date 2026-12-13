@@ -4,19 +4,19 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 7%;
+    --background: 210 17% 95%;
+    --foreground: 213 26% 23%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
+    --card-foreground: 213 26% 23%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
+    --popover-foreground: 213 26% 23%;
 
     /* Editorial: neutral charcoal palette with subtle brand accent */
-    --primary: 0 0% 9%;
+    --primary: 213 26% 23%;
     --primary-foreground: 0 0% 98%;
-    --primary-hover: 0 0% 18%;
+    --primary-hover: 213 26% 16%;
 
     /* Brand muted blue (#5B7189) — used sparingly as an accent */
     --secondary: 211 20% 45%;
@@ -24,10 +24,10 @@
     --secondary-hover: 211 22% 38%;
 
     /* "米色" → now light grey #ECECEC */
-    --muted: 0 0% 92.5%;
-    --muted-foreground: 0 0% 42%;
+    --muted: 213 19% 91%;
+    --muted-foreground: 212 13% 42%;
 
-    --charcoal: 0 0% 8%;
+    --charcoal: 213 26% 23%;
 
     --accent: 211 20% 45%;
     --accent-foreground: 0 0% 98%;
@@ -35,17 +35,22 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
+    --border: 212 18% 86%;
+    --input: 212 18% 86%;
     --ring: 211 20% 45%;
 
     --radius: 0px;
 
-    --navy: 215 47% 18%;
+    --navy: 213 26% 23%;
     --slate: 213 21% 45%;
-    --warm-white: 0 0% 99%;
+    --warm-white: 210 17% 95%;
 
-    --font-display: 'Bricolage Grotesque', 'Inter', system-ui, -apple-system, sans-serif;
+    /* 10% accent — butter yellow, used only for CTAs and highlights */
+    --cta: 46 100% 64%;
+    --cta-foreground: 0 0% 7%;
+    --cta-hover: 47 92% 53%;
+
+    --font-display: 'Unbounded', 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
     --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
@@ -152,20 +157,19 @@
 
   .heading-hero {
     font-family: var(--font-display);
-    @apply text-[44px] sm:text-[64px] md:text-[96px] lg:text-[140px] leading-[0.95];
+    @apply text-[34px] sm:text-[52px] md:text-[76px] lg:text-[108px] leading-[1.0];
     color: hsl(var(--foreground));
-    letter-spacing: -0.04em;
-    font-weight: 700;
-    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.03em;
+    font-weight: 800;
     white-space: pre-line;
   }
 
   /* Italic serif accent line (EN only) — e.g. "websites & brands" in the hero */
-  html:not([lang^="zh"]) .heading-accent {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+  /* Accent words get a butter-yellow marker underline (Sonykun's 10% accent) */
+  .heading-accent {
+    background-image: linear-gradient(transparent 62%, hsl(var(--cta)) 62%, hsl(var(--cta)) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   html[lang^="zh"] .heading-hero {
@@ -174,10 +178,10 @@
 
   .heading-section {
     font-family: var(--font-display);
-    @apply text-[32px] sm:text-[44px] md:text-[60px] lg:text-[72px] leading-[1.02];
-    font-weight: 600;
+    @apply text-[26px] sm:text-[36px] md:text-[48px] lg:text-[58px] leading-[1.08];
+    font-weight: 700;
     color: hsl(var(--foreground));
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     white-space: pre-line;
   }
 
@@ -323,13 +327,13 @@
 
   /* Button utility for the site-wide CTA color */
   .btn-cta {
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background-color: hsl(var(--cta));
+    color: hsl(var(--cta-foreground));
     transition: background-color 0.2s ease;
   }
 
   .btn-cta:hover {
-    background-color: hsl(var(--primary-hover));
+    background-color: hsl(var(--cta-hover));
   }
 
   .magnetic-btn {

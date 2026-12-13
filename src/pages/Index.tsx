@@ -354,7 +354,7 @@ const Index = () => {
               <div className="col-span-12 md:col-span-6 flex flex-col sm:flex-row md:justify-end gap-3">
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center justify-between gap-6 bg-foreground text-background px-7 py-5 text-[12px] uppercase tracking-[0.22em] hover:bg-[#5B7189] transition-colors"
+                  className="group inline-flex items-center justify-between gap-6 bg-cta text-cta-foreground px-7 py-5 text-[12px] uppercase tracking-[0.22em] hover:bg-cta-hover transition-colors"
                 >
                   {c.finalCta.cta[lang]}
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

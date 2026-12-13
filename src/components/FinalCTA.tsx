@@ -60,7 +60,7 @@ const FinalCTA = () => {
             <Button
               size="lg"
               onClick={scrollToContact}
-              className="h-12 px-7 text-sm font-medium tracking-wide bg-white text-foreground hover:bg-white/90 rounded-full"
+              className="h-12 px-7 text-sm font-medium tracking-wide bg-cta text-cta-foreground hover:bg-cta-hover rounded-full"
             >
               <Eye className="w-4 h-4 mr-2" />
               {isZh ? "獲取免費網站預覽" : "Get a Free Preview"}
