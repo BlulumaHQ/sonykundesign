@@ -159,7 +159,7 @@ const Header = () => {
           <LangSwitch size="text-[12px] tracking-[0.08em]" />
           <Link
             to="/contact"
-            className="text-[11px] uppercase tracking-[0.22em] border border-foreground px-4 py-2.5 hover:bg-foreground hover:text-background transition-colors"
+            className="text-[11px] uppercase tracking-[0.22em] border border-foreground px-4 py-2.5 hover:bg-cta hover:border-cta hover:text-cta-foreground transition-colors"
           >
             {lang === "zh" ? "取得免費預覽" : "Free preview"}
           </Link>
