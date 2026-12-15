@@ -9,10 +9,12 @@ import { homeContent } from "@/i18n/pageContent";
  * Homepage hero — Hero工廠 H03 Kinetic Statement.
  * One giant statement per slide, letter-by-letter entrances.
  * 01 designed (navy + dot field) · 02 Sony in the studio · 03 brand work · 04 free preview offer.
- * Header is fixed (76px mobile / 96px desktop); the section pads below it.
+ * Header is fixed (81px mobile / 97px from md, incl. its border); the section pads below it.
+ * Sizes (Hero工廠 round 2): phone max(440, min(560, 100svh − header − 120)),
+ * tablet portrait min(70svh, 640), laptop/desktop min(80svh, 750, 100svh − header − 64) ≥ 460.
  */
 const HERO_H =
-  "h-[max(460px,min(560px,calc(100svh-196px)))] md:h-[min(70svh,640px)] lg:h-[max(480px,min(80svh,750px,calc(100svh-96px)))]";
+  "h-[max(440px,min(560px,calc(100svh-201px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-161px)))]";
 
 type L = "en" | "zh";
 
@@ -21,14 +23,14 @@ function Ctas({ primary, secondary }: { primary: { to: string; label: string }; 
     <div data-hero-in className="flex flex-col gap-3 sm:flex-row">
       <Link
         to={primary.to}
-        className="group inline-flex items-center justify-between gap-6 bg-cta px-6 py-4 text-[12px] uppercase tracking-[0.22em] text-cta-foreground transition-colors hover:bg-cta-hover"
+        className="group inline-flex items-center justify-between gap-6 bg-cta px-6 py-3.5 md:py-4 text-[12px] uppercase tracking-[0.22em] text-cta-foreground transition-colors hover:bg-cta-hover"
       >
         {primary.label}
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </Link>
       <Link
         to={secondary.to}
-        className="group inline-flex items-center justify-between gap-6 border border-white/40 px-6 py-4 text-[12px] uppercase tracking-[0.22em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#1d2836]"
+        className="group inline-flex items-center justify-between gap-6 border border-white/40 px-6 py-3.5 md:py-4 text-[12px] uppercase tracking-[0.22em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#1d2836]"
       >
         {secondary.label}
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -55,19 +57,19 @@ function Statement({
   const H = main ? "h1" : "h2";
   return (
     <div className="container-wide flex h-full flex-col justify-center pb-14">
-      <p data-hero-in className="mb-5 text-[11px] font-medium uppercase tracking-[0.28em] text-[#FFD147] md:mb-7">
+      <p data-hero-in className="mb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[#FFD147] md:mb-7">
         {eyebrow}
       </p>
       <H
         data-hero-title
-        className="max-w-[1100px] font-display text-[clamp(40px,7vw,108px)] font-medium leading-[0.98] tracking-[-0.035em] !text-white"
+        className="max-w-[1100px] font-display text-[clamp(40px,min(7vw,11svh),108px)] font-medium leading-[0.98] tracking-[-0.035em] !text-white"
       >
         {title}
       </H>
-      <p data-hero-in className="mt-6 max-w-[34rem] text-base leading-[1.7] text-white/80 md:mt-8 md:text-lg">
+      <p data-hero-in className="mt-5 max-w-[34rem] text-[15px] leading-[1.6] text-white/80 max-md:[@media(max-height:700px)]:hidden md:mt-8 md:text-lg md:leading-[1.7]">
         {body}
       </p>
-      <div className="mt-7 md:mt-10">{ctas}</div>
+      <div className="mt-6 md:mt-10">{ctas}</div>
       {meta}
     </div>
   );
@@ -98,7 +100,7 @@ function buildSlides(lang: L): HeroSlide[] {
           }
           ctas={<Ctas primary={preview} secondary={quote} />}
           meta={
-            <div data-hero-in className="mt-8 flex items-center gap-5 text-[11px] uppercase tracking-[0.2em] text-white/60">
+            <div data-hero-in className="mt-8 hidden items-center gap-5 md:flex [@media(max-height:760px)]:!hidden text-[11px] uppercase tracking-[0.2em] text-white/60">
               <span>Sony Lin</span>
               <span className="h-px w-6 bg-white/30" />
               <span>{zh ? "20 年 · 500+ 網站" : "20 years · 500+ websites"}</span>
@@ -171,7 +173,7 @@ const HeroSlider = () => {
   const { lang } = useLanguage();
   const l: L = lang === "zh" ? "zh" : "en";
   return (
-    <div className="relative pt-[76px] md:pt-[96px]">
+    <div className="relative pt-[81px] md:pt-[97px]">
       <HeroStage
         key={l}
         slides={buildSlides(l)}
