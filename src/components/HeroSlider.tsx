@@ -130,8 +130,27 @@ function buildSlides(lang: L): HeroSlide[] {
     },
     {
       kind: "photo",
-      src: "/images/sonykun-print-business-cards.webp",
-      alt: zh ? "Fern & Field 名片設計作品" : "Fern & Field business card design",
+      src: "/images/sonykun-website-design-ttop-laptop-phone.webp",
+      alt: zh ? "Sonykun 設計的 TTOP 餐廳網站，顯示在筆電和手機上" : "TTOP restaurant website designed by Sonykun on a laptop and phone",
+      reveal: "slices",
+      textFx: "words",
+      content: (
+        <Statement
+          eyebrow={zh ? "網站設計 · 500+ 個作品" : "Website design · 500+ built"}
+          title={zh ? <>網站，<br />{y("要能帶來生意。")}</> : <>Sites that<br />{y("bring in business.")}</>}
+          body={
+            zh
+              ? "餐廳、診所、髮廊、工程行。速度快、中英雙語、好更新，讓訪客變成電話和預約。"
+              : "Restaurants, clinics, salons and trades. Fast, bilingual and easy to update, built to turn visitors into calls and bookings."
+          }
+          ctas={<Ctas primary={{ to: "/portfolio", label: zh ? "看所有作品" : "See all work" }} secondary={quote} />}
+        />
+      ),
+    },
+    {
+      kind: "photo",
+      src: "/images/sonykun-website-design-dental-desktop-tablet.webp",
+      alt: zh ? "Sonykun 設計的牙醫診所網站，顯示在桌機螢幕和平板上" : "Dental clinic website designed by Sonykun on a desktop monitor and tablet",
       reveal: "circle",
       textFx: "chars",
       content: (
@@ -149,8 +168,8 @@ function buildSlides(lang: L): HeroSlide[] {
     },
     {
       kind: "photo",
-      src: "/images/sonykun-print-posters.webp",
-      alt: zh ? "Harbour Sessions 爵士之夜海報設計" : "Harbour Sessions jazz night poster design",
+      src: "/images/sonykun-website-design-salon-devices.webp",
+      alt: zh ? "Sonykun 設計的髮廊和狗狗訓練網站，顯示在筆電、平板和手機上" : "Hair salon and dog training websites designed by Sonykun on a laptop, tablet and phone",
       reveal: "shutters",
       textFx: "blur",
       content: (
@@ -178,7 +197,7 @@ const HeroSlider = () => {
         key={l}
         slides={buildSlides(l)}
         className={`bg-[#1d2836] ${HERO_H}`}
-        overlay="linear-gradient(90deg, rgba(20,28,40,0.9) 0%, rgba(20,28,40,0.7) 45%, rgba(20,28,40,0.35) 100%)"
+        overlay="linear-gradient(90deg, rgba(20,28,40,0.94) 0%, rgba(20,28,40,0.88) 52%, rgba(20,28,40,0.42) 74%, rgba(20,28,40,0.15) 100%)"
         designedBg="radial-gradient(120% 100% at 85% 30%, #34465e 0%, #243245 45%, #18212d 100%)"
         canvasColor="#FFD147"
         accent="#FFD147"
