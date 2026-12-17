@@ -125,6 +125,7 @@ const Footer = () => {
               <p className="text-[10px] uppercase tracking-[0.24em] text-white/40 mb-5">{isZh ? "服務" : "Services"}</p>
               <ul className="space-y-3 text-sm">
                 <li><Link to="/services" className="text-white/80 hover:text-white transition">{isZh ? "網站設計" : "Web design"}</Link></li>
+                <li><Link to="/portfolio/restaurant-food-beverage" className="text-white/80 hover:text-white transition">{isZh ? "餐廳網站設計" : "Restaurant websites"}</Link></li>
                 <li><Link to="/services" className="text-white/80 hover:text-white transition">{isZh ? "Logo 與品牌" : "Logo & branding"}</Link></li>
                 <li><Link to="/quote" className="text-white/80 hover:text-white transition">{isZh ? "設計 + 印刷" : "Design + print"}</Link></li>
                 <li><Link to="/quote" className="text-white/80 hover:text-white transition">{isZh ? "名片與周邊商品" : "Cards & merch"}</Link></li>

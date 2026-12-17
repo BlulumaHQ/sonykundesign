@@ -83,12 +83,20 @@ const ServiceChapter = ({ index, block, lang }: ServiceBlockProps) => (
                 <p className="font-display text-2xl md:text-3xl tracking-tight">
                   {block.price[lang]}
                 </p>
-                <Link
-                  to="/pricing"
-                  className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70"
-                >
-                  {block.link[lang]}
-                </Link>
+                <div className="flex flex-wrap justify-end gap-x-6 gap-y-3">
+                  <Link
+                    to="/portfolio"
+                    className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70"
+                  >
+                    {lang === "zh" ? "看作品集 →" : "See our work →"}
+                  </Link>
+                  <Link
+                    to="/pricing"
+                    className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70"
+                  >
+                    {block.link[lang]}
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

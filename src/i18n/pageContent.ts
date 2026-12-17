@@ -808,7 +808,7 @@ export const pageMeta = {
   services: {
     title: "Small Business Website & Logo Design Vancouver | Sonykun Design",
     description:
-      "Small business website design and logo design in Vancouver, plus brand identity and bundles from $375 CAD. Free preview before you pay.",
+      "Small business website design and logo design in Vancouver, plus brand identity and bundles from $375 CAD. See our work, then get a free preview.",
   },
   pricing: {
     title: "Affordable Website Design Pricing Vancouver | Sonykun Design",
@@ -825,7 +825,7 @@ export const pageMetaZh: typeof pageMeta = {
   },
   services: {
     title: "溫哥華中小企業網站與 Logo 設計服務｜Sonykun Design",
-    description: "溫哥華中小企業網站設計與 Logo 設計，另有品牌識別與套裝方案，$375 加幣起，付款前免費預覽。",
+    description: "溫哥華中小企業網站設計與 Logo 設計，另有品牌識別與套裝方案，$375 加幣起。先看作品集，付款前免費預覽。",
   },
   pricing: {
     title: "溫哥華平價網站設計價格｜Sonykun Design",
