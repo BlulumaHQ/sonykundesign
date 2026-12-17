@@ -130,6 +130,7 @@ const Footer = () => {
                 <li><Link to="/quote" className="text-white/80 hover:text-white transition">{isZh ? "設計 + 印刷" : "Design + print"}</Link></li>
                 <li><Link to="/quote" className="text-white/80 hover:text-white transition">{isZh ? "名片與周邊商品" : "Cards & merch"}</Link></li>
                 <li><Link to="/pricing" className="text-white/80 hover:text-white transition">{isZh ? "主機代管" : "Hosting"}</Link></li>
+                <li><Link to="/website-design-richmond-bc" className="text-white/80 hover:text-white transition">{isZh ? "列治文網站設計" : "Web design Richmond BC"}</Link></li>
               </ul>
             </div>
 

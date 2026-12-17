@@ -9,6 +9,7 @@ import { NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
 import { pageMeta, pageMetaZh, homeContent, servicesContent, pricingContent, localBusinessJsonLd } from "../src/i18n/pageContent";
 import { HREFLANG, localizePath, type UrlLang as Lang, type UrlLocale } from "../src/lib/locale";
 import * as OpenCC from "opencc-js/t2cn";
+import { richmondContent, richmondMeta } from "../src/data/richmondPage";
 
 const CMS_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co";
 const CMS_KEY = "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi"; // public, read-only (RLS)
@@ -94,6 +95,17 @@ function staticPages(root: string): Page[] {
       { path: "/", lang, ...pm.home, priority: 1, jsonLd: [business, faqLd(homeContent.faq.items)] },
       { path: "/services", lang, ...pm.services, priority: 0.8, jsonLd: [faqLd(servicesContent.faq.items)] },
       { path: "/pricing", lang, ...pm.pricing, priority: 0.8, jsonLd: [faqLd(pricingContent.faq.items)] },
+      {
+        path: "/website-design-richmond-bc",
+        lang,
+        ...richmondMeta[lang],
+        priority: 0.7,
+        jsonLd: [
+          faqLd(richmondContent.faq),
+          crumbs(lang, [{ name: lang === "zh" ? "首頁" : "Home", path: "/" }, { name: richmondContent.h1[lang], path: "/website-design-richmond-bc" }]),
+        ],
+        body: `<main><h1>${esc(richmondContent.h1[lang])}</h1><p>${esc(richmondContent.answer[lang])}</p></main>`,
+      },
     );
     for (const [p, m] of Object.entries(ROUTE_META)) {
       if (NOINDEX.has(p)) continue;

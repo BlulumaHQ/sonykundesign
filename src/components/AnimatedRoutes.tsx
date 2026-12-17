@@ -15,6 +15,7 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import NotFound from "@/pages/NotFound";
 import ThankYou from "@/pages/ThankYou";
+import RichmondWebDesign from "@/pages/RichmondWebDesign";
 
 const wrap = (el: JSX.Element) => <PageTransition>{el}</PageTransition>;
 
@@ -38,6 +39,7 @@ const AnimatedRoutes = () => {
         <Route path="/contact" element={wrap(<Contact />)} />
         <Route path="/quote" element={wrap(<Quote />)} />
         <Route path="/pricing" element={wrap(<Pricing />)} />
+        <Route path="/website-design-richmond-bc" element={wrap(<RichmondWebDesign />)} />
         <Route path="/craigslist" element={wrap(<Craigslist />)} />
         <Route path="/privacy" element={wrap(<Privacy />)} />
         <Route path="/terms" element={wrap(<Terms />)} />
