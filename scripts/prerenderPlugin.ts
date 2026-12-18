@@ -5,11 +5,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
-import { NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
+import { GUIDE_LIVE, NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
 import { pageMeta, pageMetaZh, homeContent, servicesContent, pricingContent, localBusinessJsonLd } from "../src/i18n/pageContent";
 import { HREFLANG, localizePath, type UrlLang as Lang, type UrlLocale } from "../src/lib/locale";
 import * as OpenCC from "opencc-js/t2cn";
 import { richmondContent, richmondMeta } from "../src/data/richmondPage";
+import { GUIDE_BASE, guideHub, guideIndustries, plainHeading } from "../src/data/websiteGuide";
 
 const CMS_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co";
 const CMS_KEY = "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi"; // public, read-only (RLS)
@@ -19,6 +20,8 @@ interface Page {
   path: string; // language-neutral
   lang: Lang;
   enOnly?: boolean; // English-only content: canonical to EN, no zh alternate
+  zhOnly?: boolean; // Chinese-only content: no EN alternate, x-default = zh
+  noindex?: boolean; // written to dist with a noindex tag, left out of the sitemap
   title: string;
   description: string;
   image?: string;
@@ -57,15 +60,16 @@ function render(template: string, p: Page) {
   html = setTag(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${img}">`);
   html = setTag(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${canonical}">`);
   html = setTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${canonical}">`);
+  if (p.noindex) html = setTag(html, /<meta name="robots"[^>]*>/, `<meta name="robots" content="noindex, follow">`);
   const alternates = [
-    `<link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}">`,
+    ...(p.zhOnly ? [] : [`<link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}">`]),
     ...(p.enOnly
       ? []
       : [
           `<link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}">`,
           `<link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}">`,
         ]),
-    `<link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}">`,
+    `<link rel="alternate" hreflang="x-default" href="${abs(p.path, p.zhOnly ? "zh" : "en")}">`,
     `<meta property="og:locale" content="${p.lang === "zh" ? "zh_TW" : "en_CA"}">`,
   ].join("\n  ");
   html = html.replace("</head>", `  ${alternates}\n</head>`);
@@ -75,6 +79,37 @@ function render(template: string, p: Page) {
   }
   if (p.body) html = html.replace('<div id="root"></div>', `<div id="root">${p.body}</div>`);
   return html;
+}
+
+/** 行業網站指南: Chinese only. Plain-text version of the page for crawlers; the SPA boots on top. */
+function guidePages(): Page[] {
+  const common = { lang: "zh" as Lang, zhOnly: true, noindex: !GUIDE_LIVE };
+  const href = (slug: string) => localizePath(`${GUIDE_BASE}/${slug}`, "zh");
+  const list = (items: { t: string; d: string }[]) => `<ul>${items.map((i) => `<li><strong>${esc(i.t)}</strong>：${esc(i.d)}</li>`).join("")}</ul>`;
+  return [
+    {
+      ...common,
+      path: GUIDE_BASE,
+      ...guideHub.meta,
+      priority: 0.6,
+      body: `<main><h1>${esc(plainHeading(guideHub.h1))}</h1><p>${esc(guideHub.answer)}</p><h2>${esc(guideHub.listTitle)}</h2><ul>${guideIndustries
+        .map((g) => `<li><a href="${href(g.slug)}">${esc(g.name)}</a>：${esc(g.teaser)}</li>`)
+        .join("")}</ul><h2>${esc(guideHub.basicsTitle)}</h2>${list(guideHub.basics)}</main>`,
+      jsonLd: [crumbs("zh", [{ name: "首頁", path: "/" }, { name: "各行業網站指南", path: GUIDE_BASE }])],
+    },
+    ...guideIndustries.map((g) => ({
+      ...common,
+      path: `${GUIDE_BASE}/${g.slug}`,
+      ...g.meta,
+      priority: 0.6,
+      body: `<main><h1>${esc(plainHeading(g.h1))}</h1><p>${esc(g.answer)}</p><h2>${esc(g.pagesTitle)}</h2>${list(
+        g.pages.map((p) => ({ t: p.name, d: `${p.why}${p.prep}` })),
+      )}<h2>${esc(g.wireTitle)}</h2>${list(g.wireNotes)}<h2>${esc(plainHeading(g.special.title))}</h2><p>${esc(g.special.intro)}</p>${list(
+        g.special.rows.map(([a, b, c]) => ({ t: a, d: `${b}${c}` })),
+      )}<h2>${esc(g.pitfallsTitle)}</h2>${list(g.pitfalls)}</main>`,
+      jsonLd: [crumbs("zh", [{ name: "首頁", path: "/" }, { name: "各行業網站指南", path: GUIDE_BASE }, { name: g.name, path: `${GUIDE_BASE}/${g.slug}` }])],
+    })),
+  ];
 }
 
 function staticPages(root: string): Page[] {
@@ -112,6 +147,7 @@ function staticPages(root: string): Page[] {
       pages.push({ path: p, lang, ...m[lang], priority: p === "/portfolio" ? 0.9 : p === "/contact" ? 0.8 : 0.4 });
     }
   }
+  pages.push(...guidePages());
   // Case studies (English-only content): read slug/name/subtitle/overview from the data file.
   const src = fs.readFileSync(path.join(root, "src/data/caseStudies.ts"), "utf8");
   const re = /slug:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*subtitle:\s*"([^"]+)",[\s\S]*?overview:\s*\n?\s*"([^"]+)"/g;
@@ -242,17 +278,17 @@ function renderCn(html: string, p: Page) {
 }
 
 function sitemap(pages: Page[]) {
-  const all: (Page & { loc: UrlLocale })[] = pages.flatMap((p) =>
+  const all: (Page & { loc: UrlLocale })[] = pages.filter((p) => !p.noindex).flatMap((p) =>
     p.lang === "zh" && !p.enOnly ? [{ ...p, loc: "zh" as UrlLocale }, { ...p, loc: "zh-cn" as UrlLocale }] : [{ ...p, loc: p.lang as UrlLocale }],
   );
   const urls = all.map((p) =>
     [
       "  <url>",
       `    <loc>${abs(p.path, p.loc)}</loc>`,
-      `    <xhtml:link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}"/>`,
+      p.zhOnly ? "" : `    <xhtml:link rel="alternate" hreflang="${HREFLANG.en}" href="${abs(p.path, "en")}"/>`,
       p.enOnly ? "" : `    <xhtml:link rel="alternate" hreflang="${HREFLANG.zh}" href="${abs(p.path, "zh")}"/>`,
       p.enOnly ? "" : `    <xhtml:link rel="alternate" hreflang="${HREFLANG["zh-cn"]}" href="${abs(p.path, "zh-cn")}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.path, "en")}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.path, p.zhOnly ? "zh" : "en")}"/>`,
       p.lastmod ? `    <lastmod>${p.lastmod}</lastmod>` : "",
       `    <priority>${p.priority.toFixed(1)}</priority>`,
       p.image && /^https?:/.test(p.image) ? `    <image:image><image:loc>${esc(p.image)}</image:loc></image:image>` : "",

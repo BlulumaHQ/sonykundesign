@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { NOINDEX, ROUTE_META, SITE } from "@/lib/seoRoutes";
+import { isChineseOnly, isNoindex, ROUTE_META, SITE } from "@/lib/seoRoutes";
 import { HREFLANG, prefixFor, type UrlLocale } from "@/lib/locale";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -40,16 +40,19 @@ export default function SiteHead() {
     const clean = pathname !== "/" ? pathname.replace(/\/+$/, "") : "/";
     const url = (l: UrlLocale) => `${SITE}${prefixFor(l) ? (clean === "/" ? prefixFor(l) : prefixFor(l) + clean) : clean}`;
     const enOnly = isEnglishOnly(clean);
-    link('link[rel="canonical"]', { rel: "canonical", href: url(enOnly ? "en" : locale) });
-    link('link[rel="alternate"][hreflang="en"]', { rel: "alternate", hreflang: HREFLANG.en, href: url("en") });
+    const zhOnly = isChineseOnly(clean);
+    const self: UrlLocale = enOnly ? "en" : zhOnly && locale === "en" ? "zh" : locale;
+    link('link[rel="canonical"]', { rel: "canonical", href: url(self) });
+    if (zhOnly) document.head.querySelector('link[rel="alternate"][hreflang="en"]')?.remove();
+    else link('link[rel="alternate"][hreflang="en"]', { rel: "alternate", hreflang: HREFLANG.en, href: url("en") });
     for (const l of ["zh", "zh-cn"] as const) {
       if (enOnly) document.head.querySelector(`link[rel="alternate"][hreflang="${HREFLANG[l]}"]`)?.remove();
       else link(`link[rel="alternate"][hreflang="${HREFLANG[l]}"]`, { rel: "alternate", hreflang: HREFLANG[l], href: url(l) });
     }
-    link('link[rel="alternate"][hreflang="x-default"]', { rel: "alternate", hreflang: "x-default", href: url("en") });
-    meta("property", "og:url", url(enOnly ? "en" : locale));
+    link('link[rel="alternate"][hreflang="x-default"]', { rel: "alternate", hreflang: "x-default", href: url(zhOnly ? "zh" : "en") });
+    meta("property", "og:url", url(self));
     meta("property", "og:locale", locale === "zh-cn" ? "zh_CN" : lang === "zh" ? "zh_TW" : "en_CA");
-    if (!onPlatformHost()) meta("name", "robots", NOINDEX.has(clean) ? "noindex, follow" : "index, follow, max-image-preview:large");
+    if (!onPlatformHost()) meta("name", "robots", isNoindex(clean) ? "noindex, follow" : "index, follow, max-image-preview:large");
     const m = ROUTE_META[clean]?.[lang];
     if (m) {
       document.title = m.title;

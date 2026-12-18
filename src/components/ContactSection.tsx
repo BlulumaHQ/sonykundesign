@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations, t } from "@/i18n/translations";
+import { guideBySlug, guideHub } from "@/data/websiteGuide";
+
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
 
 interface ContactSectionProps {
   source?: string;
@@ -20,6 +23,10 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
   const navigate = useNavigate();
   const { lang } = useLanguage();
   const ct = translations.contact;
+  // Campaign tags from the link go into the enquiry email, so Sony can see which page it came from.
+  const [params] = useSearchParams();
+  const fromGuide = lang === "zh" && params.get("utm_source") === "library";
+  const guideOpening = fromGuide ? `${(guideBySlug(params.get("utm_campaign") ?? "") ?? guideHub).prefill}\n網址：` : undefined;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -74,6 +81,10 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
           <ScrollReveal delay={0.15}>
             <form onSubmit={handleSubmit} className="space-y-4">
               <input type="hidden" name="source" value={source} />
+              {UTM_KEYS.map((k) => {
+                const v = params.get(k);
+                return v ? <input key={k} type="hidden" name={k} value={v.slice(0, 100)} /> : null;
+              })}
               <input type="hidden" name="_t" value={formLoadedAt} />
               <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
                 <label htmlFor="website_hp">Leave this field empty</label>
@@ -156,6 +167,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
                 <textarea
                   id="message"
                   name="message"
+                  defaultValue={guideOpening}
                   required
                   maxLength={1000}
                   rows={3}
