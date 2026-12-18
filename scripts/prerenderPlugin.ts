@@ -2,9 +2,13 @@
 // (home, services, pricing, contact, case studies, portfolio projects and
 // categories from the central CMS) with its own title, description, canonical and
 // structured data, plus a complete sitemap.xml. The SPA still boots on top.
+// Page text (Dec 18 2026): the real React pages are rendered through Vite SSR
+// (src/prerender.tsx) and reduced to plain headings/paragraphs/links (cleanHtml.ts),
+// so crawlers that don't run JavaScript read the same words visitors see.
 import fs from "node:fs";
 import path from "node:path";
-import type { Plugin, ResolvedConfig } from "vite";
+import { createServer, type Plugin, type ResolvedConfig } from "vite";
+import { cleanHtml } from "./cleanHtml";
 import { NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
 import { pageMeta, pageMetaZh, homeContent, servicesContent, pricingContent, localBusinessJsonLd } from "../src/i18n/pageContent";
 import { HREFLANG, localizePath, type UrlLang as Lang, type UrlLocale } from "../src/lib/locale";
@@ -73,7 +77,14 @@ function render(template: string, p: Page) {
     const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": p.jsonLd }).replace(/</g, "\\u003c");
     html = html.replace("</head>", `  <script type="application/ld+json">${ld}</script>\n</head>`);
   }
-  if (p.body) html = html.replace('<div id="root"></div>', `<div id="root">${p.body}</div>`);
+  // Invisible until React replaces it (no flash of unstyled text); shown when JavaScript is off.
+  if (p.body) {
+    const hide = "position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none";
+    const show = `<noscript><style>[data-prerender]{position:static!important;overflow:visible!important;opacity:1!important;pointer-events:auto!important;max-width:760px;margin:0 auto;padding:24px;line-height:1.6}</style></noscript>`;
+    html = html
+      .replace("</head>", () => `  ${show}\n</head>`)
+      .replace('<div id="root"></div>', () => `<div id="root"><div data-prerender style="${hide}">${p.body}</div></div>`);
+  }
   return html;
 }
 
@@ -225,6 +236,42 @@ function portfolioPages(rows: FeedRow[]): Page[] {
   return pages;
 }
 
+/** Fill in `body` for every page that has its own React route, from the real components. */
+async function addPageText(pages: Page[], config: ResolvedConfig, rows: FeedRow[]) {
+  // The dev server compiles JSX for React's development runtime, which is empty under NODE_ENV=production.
+  const env = process.env.NODE_ENV;
+  process.env.NODE_ENV = "development";
+  const server = await createServer({
+    root: config.root,
+    configFile: config.configFile || undefined,
+    server: { middlewareMode: true, hmr: false, watch: null },
+    appType: "custom",
+    logLevel: "error",
+    optimizeDeps: { noDiscovery: true, include: [] },
+  });
+  try {
+    const { renderRoute } = (await server.ssrLoadModule("/src/prerender.tsx")) as { renderRoute: (p: string, l: Lang) => string };
+    for (const p of pages) {
+      if (p.path.startsWith("/portfolio/")) continue; // text comes from the CMS feed
+      try {
+        let text = cleanHtml(renderRoute(p.path, p.lang));
+        if (p.path === "/portfolio" && rows.length) {
+          // The list loads from the CMS in the browser, so add it here.
+          const items = rows.filter((r) => r.slug).map((r) => `<li><a href="${localizePath(`/portfolio/${r.slug}`, p.lang)}">${esc(r.title)}</a></li>`).join("");
+          text = text.replace(/<nav>(?:(?!<\/nav>)[\s\S])*<\/nav>(?=<footer>)/, "").replace("<footer>", `<ul>${items}</ul><footer>`);
+        }
+        const i = text.indexOf("<footer>");
+        p.body = i < 0 ? `<main>${text}</main>` : `<main>${text.slice(0, i)}</main>${text.slice(i)}`;
+      } catch (e) {
+        config.logger.warn(`sonykun-prerender: no text for ${p.lang} ${p.path} (${(e as Error).message})`);
+      }
+    }
+  } finally {
+    await server.close();
+    process.env.NODE_ENV = env;
+  }
+}
+
 // Simplified Chinese twin of a Traditional page: same HTML, converted with OpenCC (Taiwan -> Mainland),
 // canonical/og:url/lang switched to /zh-cn and in-page /zh links pointed at /zh-cn.
 const toCn = OpenCC.Converter({ from: "twp", to: "cn" });
@@ -278,12 +325,18 @@ export default function prerenderPlugin(): Plugin {
       if (!fs.existsSync(indexFile)) return;
       const template = fs.readFileSync(indexFile, "utf8");
       const pages = staticPages(config.root);
+      let rows: FeedRow[] = [];
       try {
-        const rows = await fetchPortfolio();
+        rows = await fetchPortfolio();
         pages.push(...portfolioPages(rows));
         config.logger.info(`sonykun-prerender: ${rows.length} portfolio projects from CMS`);
       } catch (e) {
         config.logger.warn(`sonykun-prerender: portfolio skipped (${(e as Error).message})`);
+      }
+      try {
+        await addPageText(pages, config, rows);
+      } catch (e) {
+        config.logger.warn(`sonykun-prerender: page text skipped (${(e as Error).message})`);
       }
       for (const p of pages) {
         // /contact -> contact.html: served at /contact on Netlify and Cloudflare Pages without a trailing-slash redirect.

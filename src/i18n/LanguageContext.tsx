@@ -21,14 +21,15 @@ const LanguageContext = createContext<LanguageContextType>({
 
 export const useLanguage = () => useContext(LanguageContext);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+/** `initialLocale` is only for the build-time pre-render, where there is no URL to read. */
+export const LanguageProvider = ({ children, initialLocale = "en" }: { children: ReactNode; initialLocale?: UrlLocale }) => {
   // Language comes from the URL (/zh/... = Chinese); switching navigates to the counterpart URL.
   const [lang] = useState<Lang>(() =>
-    typeof window !== "undefined" ? langFromPath(window.location.pathname) : "en",
+    typeof window !== "undefined" ? langFromPath(window.location.pathname) : initialLocale === "en" ? "en" : "zh",
   );
 
   const [locale] = useState<UrlLocale>(() =>
-    typeof window !== "undefined" ? localeFromPath(window.location.pathname) : "en",
+    typeof window !== "undefined" ? localeFromPath(window.location.pathname) : initialLocale,
   );
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 # STATUS — sonykundesign
 
-最後更新：2026-12-16
+最後更新：2026-12-18
 
 ## 一句話
 Sonykun Design 的官方網站：網站設計、設計＋印刷、品牌、託管與電商的接案網站，提供即時報價與免費網站檢查。
@@ -17,6 +17,7 @@ Sonykun Design 的官方網站：網站設計、設計＋印刷、品牌、託�
 - 品牌更新（2026-12-13）：slate + butter yellow（60:30:10）、Unbounded 展示字型。
 - 價格：Custom Build（$2,880 起）為第一個網站選項；託管 $20/$200（每月 2 次修改）；免費託管每次修改 $50；額外修改輪 $75；電商 $1,680（含 20 個商品，超出另計）；揭露 Shopify 費用；$99 Website Quick Fix。
 - SEO：首頁、服務、價格頁在標題、H1、meta 加關鍵字與城市；FAQPage JSON-LD（來自可見 FAQ）與 LocalBusiness（含 @id、image、areaServed）預先渲染；IndexNow。
+- 每一頁的靜態 HTML 都帶完整內文（2026-12-18）：build 時用真正的 React 頁面產生純文字（`src/prerender.tsx` + `scripts/cleanHtml.ts`），不跑 JavaScript 的 AI 爬蟲也讀得到；改頁面文字不用另外維護。
 - 條款與隱私重寫（固定日期、託管續費、網域所有權、AI 接待員揭露）。
 - 頁尾社群連結：Facebook、Instagram、LinkedIn。
 

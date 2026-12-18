@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：wrangler.jsonc、netlify.toml、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-18：靜態 HTML 補上每頁內文，由真正的頁面元件產生，不手寫第二份（避免兩邊內容不一致）；畫面不變，React 載入後取代。index.html 舊價 $349 改 $375。
 - 2026-12-14：首頁 hero 改用 Hero工廠 H03 重做，換成真實照片，依裝置調整大小。
 - 2026-12-13：品牌更新為 slate + butter yellow（60:30:10），展示字型 Unbounded（PR #4）。
 - 2026-12-10：SEO：首頁、服務、價格頁的標題、H1、meta 加關鍵字與城市（EN + ZH）。
