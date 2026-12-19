@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createServer, type Plugin, type ResolvedConfig } from "vite";
 import { cleanHtml } from "./cleanHtml";
-import { NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
+import { NOINDEX, ROUTE_META, SITE, UNLISTED } from "../src/lib/seoRoutes";
 import { pageMeta, pageMetaZh, homeContent, servicesContent, pricingContent, localBusinessJsonLd } from "../src/i18n/pageContent";
 import { HREFLANG, localizePath, type UrlLang as Lang, type UrlLocale } from "../src/lib/locale";
 import * as OpenCC from "opencc-js/t2cn";
@@ -27,6 +27,7 @@ interface Page {
   description: string;
   image?: string;
   priority: number;
+  noindex?: boolean; // static file with <meta robots noindex>, left out of the sitemap
   lastmod?: string;
   jsonLd?: object[];
   body?: string;
@@ -73,6 +74,7 @@ function render(template: string, p: Page) {
     `<meta property="og:locale" content="${p.lang === "zh" ? "zh_TW" : "en_CA"}">`,
   ].join("\n  ");
   html = html.replace("</head>", `  ${alternates}\n</head>`);
+  if (p.noindex) html = html.replace("</head>", `  <meta name="robots" content="noindex, follow">\n</head>`);
   if (p.jsonLd?.length) {
     const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": p.jsonLd }).replace(/</g, "\\u003c");
     html = html.replace("</head>", `  <script type="application/ld+json">${ld}</script>\n</head>`);
@@ -119,8 +121,8 @@ function staticPages(root: string): Page[] {
       },
     );
     for (const [p, m] of Object.entries(ROUTE_META)) {
-      if (NOINDEX.has(p)) continue;
-      pages.push({ path: p, lang, ...m[lang], priority: p === "/portfolio" ? 0.9 : p === "/contact" ? 0.8 : 0.4 });
+      if (NOINDEX.has(p) && !UNLISTED.has(p)) continue;
+      pages.push({ path: p, lang, ...m[lang], priority: p === "/portfolio" ? 0.9 : p === "/contact" ? 0.8 : 0.4, noindex: UNLISTED.has(p) });
     }
   }
   // Case studies (English-only content): read slug/name/subtitle/overview from the data file.
@@ -288,7 +290,8 @@ function renderCn(html: string, p: Page) {
   return toCn(out);
 }
 
-function sitemap(pages: Page[]) {
+function sitemap(allPages: Page[]) {
+  const pages = allPages.filter((p) => !p.noindex);
   const all: (Page & { loc: UrlLocale })[] = pages.flatMap((p) =>
     p.lang === "zh" && !p.enOnly ? [{ ...p, loc: "zh" as UrlLocale }, { ...p, loc: "zh-cn" as UrlLocale }] : [{ ...p, loc: p.lang as UrlLocale }],
   );

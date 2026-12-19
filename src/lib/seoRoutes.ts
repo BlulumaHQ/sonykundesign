@@ -58,6 +58,16 @@ export const ROUTE_META: Record<string, { en: Meta; zh: Meta }> = {
     en: { title: "Thank You | Sonykun Design", description: "We received your message." },
     zh: { title: "謝謝你｜Sonykun Design", description: "我們已收到你的訊息。" },
   },
+  "/design-subscription": {
+    en: {
+      title: "Design Subscription | Sonykun Design",
+      description: "Social graphics, posters and ad graphics for one flat monthly fee, in English and Chinese. Three plans from CA$388 a month, 6-month minimum.",
+    },
+    zh: {
+      title: "包月設計｜Sonykun Design",
+      description: "社群圖、海報、廣告圖，每月固定費用，中英文都包含。三個方案每月 CA$388 起，最少 6 個月。",
+    },
+  },
   "/craigslist": {
     en: {
       title: "Small Business Websites from $375 | Sonykun Design",
@@ -71,4 +81,7 @@ export const ROUTE_META: Record<string, { en: Meta; zh: Meta }> = {
 };
 
 /** Pages that should stay out of search results. */
-export const NOINDEX = new Set(["/thank-you", "/craigslist"]);
+export const NOINDEX = new Set(["/thank-you", "/craigslist", "/design-subscription"]);
+
+/** NOINDEX pages that still get a static HTML file (with a noindex tag) but stay out of sitemap.xml. */
+export const UNLISTED = new Set(["/design-subscription"]);

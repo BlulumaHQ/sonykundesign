@@ -13,7 +13,7 @@ const MobileBottomCTA = () => {
   const { pathname } = useLocation();
 
   // Hide on the contact page itself to avoid duplicating the form CTA.
-  if (pathname.startsWith("/contact") || pathname.startsWith("/quote") || pathname.startsWith("/thank-you")) {
+  if (pathname.startsWith("/contact") || pathname.startsWith("/quote") || pathname.startsWith("/thank-you") || pathname.startsWith("/design-subscription")) {
     return null;
   }
 
