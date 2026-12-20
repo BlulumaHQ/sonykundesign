@@ -1,4 +1,15 @@
 {
   "domain": "sonykundesign.com",
-  "ignore": []
+  "ignore": [
+    {
+      "id": "mixed-lang",
+      "match": "頤珈國際教育",
+      "why": "客戶的正式中文名稱，英文頁保留"
+    },
+    {
+      "id": "color-contrast",
+      "match": "#dbdde0 配底色 #fafafa",
+      "why": "服務頁的裝飾用大號碼 01–04，旁邊有標題，不帶資訊"
+    }
+  ]
 }

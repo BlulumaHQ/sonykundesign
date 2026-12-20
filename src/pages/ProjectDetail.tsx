@@ -143,7 +143,7 @@ export const PortfolioProjectContent = ({ item }: { item: FeedItem }) => {
       {mobiles.length > 0 && (
         <section className="py-20 md:py-32 bg-foreground text-background">
           <div className="container-wide">
-            <span className="eyebrow !text-background/45">{zh ? "手機版" : "Mobile"}</span>
+            <span className="eyebrow !text-background/65">{zh ? "手機版" : "Mobile"}</span>
             <h2 className="font-display font-medium text-[36px] md:text-[64px] leading-[1.02] tracking-[-0.025em] mb-12">
               {zh ? "手機上一樣好用。" : "Built for the phone, too."}
             </h2>

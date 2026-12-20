@@ -42,7 +42,7 @@ export const ROUTE_META: Record<string, { en: Meta; zh: Meta }> = {
       description: "How Sonykun Design rebuilt websites and brands for Vancouver small businesses: the problem, the approach and the result.",
     },
     zh: {
-      title: "案例研究｜Sonykun Design",
+      title: "網站與品牌設計案例｜Sonykun Design",
       description: "Sonykun Design 如何為溫哥華中小企業重新打造網站與品牌：問題、做法與成果。",
     },
   },

@@ -116,7 +116,7 @@ const Quote = () => {
               <span className="font-medium">{o[lang]}</span>
               {o.price > 0 && <span className={`text-sm tabular-nums ${on ? "text-background/70" : "text-muted-foreground"}`}>{money(o.price)}</span>}
             </span>
-            {(zh ? o.noteZh : o.noteEn) && <span className={`block text-xs mt-1 ${on ? "text-background/60" : "text-muted-foreground"}`}>{zh ? o.noteZh : o.noteEn}</span>}
+            {(zh ? o.noteZh : o.noteEn) && <span className={`block text-xs mt-1 ${on ? "text-background/65" : "text-muted-foreground"}`}>{zh ? o.noteZh : o.noteEn}</span>}
           </button>
         );
       })}

@@ -144,10 +144,10 @@ const Index = () => {
 
           <div className="container-wide py-24 relative z-10">
             <div className="flex items-end justify-between mb-10">
-              <span className="eyebrow !text-background/45 !mb-0">
+              <span className="eyebrow !text-background/65 !mb-0">
                 {c.process.eyebrow[lang]}
               </span>
-              <span className="js-phil-counter text-[11px] uppercase tracking-[0.22em] text-background/45 tabular-nums">
+              <span className="js-phil-counter text-[11px] uppercase tracking-[0.22em] text-background/65 tabular-nums">
                 01 / 03
               </span>
             </div>
@@ -167,10 +167,10 @@ const Index = () => {
               {c.process.steps.map((step, i) => (
                 <div key={i} className="js-phil-card border-t border-white/15 pt-5">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] uppercase tracking-[0.22em] text-background/45">
+                    <span className="text-[11px] uppercase tracking-[0.22em] text-background/65">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-[11px] uppercase tracking-[0.22em] text-[#5B7189]">
+                    <span className="text-[11px] uppercase tracking-[0.22em] text-[#4F647A]">
                       {isZh ? "步驟" : "Step"}
                     </span>
                   </div>
@@ -185,7 +185,7 @@ const Index = () => {
             </div>
 
             {/* Mouse scroll cue */}
-            <div className="mt-16 flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-background/55">
+            <div className="mt-16 flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-background/65">
               <span className="scroll-cue-mouse text-white/70" aria-hidden />
               <span>{isZh ? "繼續向下捲動" : "Keep scrolling"}</span>
             </div>
@@ -210,7 +210,7 @@ const Index = () => {
                       dark ? "bg-foreground text-background border-foreground" : "bg-background border-border"
                     }`}
                   >
-                    <span className={`col-span-12 md:col-span-2 font-display text-5xl md:text-6xl tracking-tight tabular-nums ${dark ? "text-background/40" : "text-[#5B7189]"}`}>
+                    <span className={`col-span-12 md:col-span-2 font-display text-5xl md:text-6xl tracking-tight tabular-nums ${dark ? "text-background/65" : "text-[#4F647A]"}`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div className="col-span-12 md:col-span-6">
@@ -264,7 +264,7 @@ const Index = () => {
           <div className="container-wide">
             <div className="grid grid-cols-12 gap-8 md:gap-16">
               <div className="col-span-12 md:col-span-5">
-                <span className="eyebrow !text-background/45">
+                <span className="eyebrow !text-background/65">
                   {c.bundle.eyebrow[lang]}
                 </span>
                 <h2
@@ -287,7 +287,7 @@ const Index = () => {
                       key={i}
                       className="flex items-baseline gap-3 text-background/85 text-sm"
                     >
-                      <span className="text-background/40 tabular-nums text-[11px]">
+                      <span className="text-background/65 tabular-nums text-[11px]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {item}
@@ -338,7 +338,7 @@ const Index = () => {
                 <span className="inline-block w-8 h-px bg-[#5B7189] align-middle mr-3" />
                 {isZh ? "下一步" : "Next step"}
               </span>
-              <span className="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-foreground/55">
+              <span className="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-foreground/80">
                 {isZh ? "01 — 索取免費預覽" : "01 — Request a free preview"}
               </span>
             </div>

@@ -69,7 +69,7 @@ const WhyDifferent = () => {
   };
 
   const field =
-    "w-full bg-transparent border-0 border-b border-background/30 focus:border-background rounded-none px-0 py-3 text-base text-background placeholder:text-background/40 outline-none transition-colors";
+    "w-full bg-transparent border-0 border-b border-background/30 focus:border-background rounded-none px-0 py-3 text-base text-background placeholder:text-background/65 outline-none transition-colors";
 
   return (
     <section id="why-different" className="py-24 md:py-32 border-t border-border">
@@ -100,7 +100,7 @@ const WhyDifferent = () => {
           {ROWS.map((r, i) => (
             <div key={i} className="grid grid-cols-[0.8fr_1.2fr_1.5fr] border-b border-border">
               <div className="py-5 pr-4 font-display text-xl tracking-tight">{r.label[lang]}</div>
-              <div className="px-5 py-5 text-sm leading-[1.6] text-foreground/65 flex gap-2.5 items-start">
+              <div className="px-5 py-5 text-sm leading-[1.6] text-foreground/70 flex gap-2.5 items-start">
                 <Minus className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" />
                 <span>{r.ai[lang]}</span>
               </div>
@@ -117,7 +117,7 @@ const WhyDifferent = () => {
           {ROWS.map((r, i) => (
             <div key={i} className="border border-border p-4">
               <p className="font-display text-xl tracking-tight mb-3">{r.label[lang]}</p>
-              <p className="text-[14px] text-foreground/60 flex gap-2 items-start mb-3">
+              <p className="text-[14px] text-foreground/70 flex gap-2 items-start mb-3">
                 <Minus className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>{r.ai[lang]}</span>
               </p>
@@ -132,7 +132,7 @@ const WhyDifferent = () => {
         {/* Lead magnet: free website check */}
         <div className="mt-16 md:mt-20 bg-foreground text-background p-8 md:p-14 grid grid-cols-12 gap-8 md:gap-12">
           <div className="col-span-12 lg:col-span-5">
-            <span className="eyebrow !text-background/50">{zh ? "免費網站健檢" : "Free website check"}</span>
+            <span className="eyebrow !text-background/65">{zh ? "免費網站健檢" : "Free website check"}</span>
             <h3 className="!text-background font-display text-[32px] md:text-[48px] leading-[1.05] tracking-[-0.02em] mb-5">
               {zh ? <>把網址給我，<br />我親自看。</> : "Send me your link. I'll look at it myself."}
             </h3>

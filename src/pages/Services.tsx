@@ -222,7 +222,7 @@ const Services = () => {
                       <p className="font-display text-2xl 2xl:text-3xl tracking-tight">
                         {card.price}
                       </p>
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-secondary mt-1">
+                      <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mt-1">
                         {card.tagline[lang]}
                       </p>
                     </div>
@@ -238,7 +238,7 @@ const Services = () => {
           <div className="container-wide">
             <div className="grid grid-cols-12 gap-6 md:gap-12 mb-16">
               <div className="col-span-12 md:col-span-3">
-                <span className="eyebrow !text-background/45">
+                <span className="eyebrow !text-background/65">
                   {isZh ? "章節 / 04" : "Chapter / 04"}
                 </span>
               </div>
@@ -254,7 +254,7 @@ const Services = () => {
 
             <div className="grid md:grid-cols-2 gap-12 md:gap-20">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-background/45 mb-6">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-background/65 mb-6">
                   {c.hosting.handle.title[lang]}
                 </p>
                 <ul className="divide-y divide-background/15 border-y border-background/15">
@@ -263,7 +263,7 @@ const Services = () => {
                       key={i}
                       className="py-4 flex items-baseline gap-5 text-background/90"
                     >
-                      <span className="text-[11px] text-background/45 tabular-nums w-6">
+                      <span className="text-[11px] text-background/65 tabular-nums w-6">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="leading-[1.6]">{item}</span>
@@ -272,7 +272,7 @@ const Services = () => {
                 </ul>
               </div>
               <div className="space-y-8">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-background/45">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-background/65">
                   {c.hosting.options.title[lang]}
                 </p>
                 <div className="border-t border-background/20 pt-6">
@@ -291,7 +291,7 @@ const Services = () => {
                     {c.hosting.options.managed.body[lang]}
                   </p>
                 </div>
-                <p className="text-sm text-background/55 italic leading-[1.7] border-t border-background/20 pt-6">
+                <p className="text-sm text-background/65 italic leading-[1.7] border-t border-background/20 pt-6">
                   {c.hosting.note[lang]}
                 </p>
               </div>

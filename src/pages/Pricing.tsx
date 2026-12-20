@@ -60,7 +60,7 @@ const PriceRow = ({
     <div className="col-span-12 md:col-start-2 md:col-span-11 xl:col-span-2 xl:col-start-auto xl:text-right">
       <p className="font-display text-3xl xl:text-2xl 2xl:text-3xl tracking-tight">{price}</p>
       {save && (
-        <p className="text-[11px] uppercase tracking-[0.18em] text-secondary mt-1">
+        <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mt-1">
           {save}
         </p>
       )}
@@ -216,7 +216,7 @@ const Pricing = () => {
                 );
               })}
             </div>
-            <p className="text-base md:text-xl text-foreground/55 italic max-w-3xl mt-16 leading-[1.55]">
+            <p className="text-base md:text-xl text-foreground/70 italic max-w-3xl mt-16 leading-[1.55]">
               "{c.branding.closingLine[lang]}"
             </p>
           </div>

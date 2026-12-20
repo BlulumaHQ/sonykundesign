@@ -90,6 +90,35 @@ async function handleContact(req: Request, env: Env): Promise<Response> {
 
 const APEX = "sonykundesign.com";
 
+/** Mia AI receptionist: short link for the post-call details form, proxied to n8n (was in netlify.toml). */
+const DETAILS: Record<string, string> = {
+  "/details": "https://n8n-production-69d1bdd4.up.railway.app/webhook/sonykun-details",
+  "/details/submit": "https://n8n-production-69d1bdd4.up.railway.app/webhook/sonykun-details-submit",
+};
+
+async function proxyDetails(req: Request, url: URL, target: string): Promise<Response> {
+  const hasBody = req.method !== "GET" && req.method !== "HEAD";
+  const headers = new Headers();
+  for (const h of ["content-type", "accept", "accept-language"]) {
+    const v = req.headers.get(h);
+    if (v) headers.set(h, v);
+  }
+  try {
+    const res = await fetch(target + url.search, {
+      method: req.method,
+      headers,
+      body: hasBody ? await req.arrayBuffer() : undefined,
+      redirect: "manual",
+    });
+    const out = new Headers(res.headers);
+    out.set("X-Robots-Tag", "noindex, nofollow");
+    out.set("Cache-Control", "no-store");
+    return new Response(res.body, { status: res.status, headers: out });
+  } catch {
+    return new Response("The form is temporarily unavailable. Please call or text 604-262-1168.", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
+}
+
 /** One address only (https, no www), plus the old WordPress URLs that netlify.toml used to redirect. */
 function redirectTo(req: Request, url: URL): string | null {
   if (req.method !== "GET" && req.method !== "HEAD") return null;
@@ -124,6 +153,9 @@ export default {
 
     const to = redirectTo(req, url);
     if (to) return new Response(null, { status: 301, headers: { Location: to } });
+
+    const details = DETAILS[url.pathname.replace(/\/$/, "")];
+    if (details) return proxyDetails(req, url, details);
 
     // Static files and pre-rendered pages (/pricing -> pricing.html, /zh/pricing -> zh/pricing.html).
     let res = await env.ASSETS.fetch(req);

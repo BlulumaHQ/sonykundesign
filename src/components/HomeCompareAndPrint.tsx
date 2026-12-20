@@ -86,7 +86,7 @@ export const CompareSection = () => {
             {COLS.map((c, i) => (
               <div key={i} className={`px-5 py-5 ${i === 0 ? "bg-foreground text-background" : ""}`}>
                 <p className="font-display text-xl tracking-tight">{c[lang]}</p>
-                <p className={`text-[11px] uppercase tracking-[0.18em] mt-1 ${i === 0 ? "text-background/60" : "text-muted-foreground"}`}>{c.sub[lang]}</p>
+                <p className={`text-[11px] uppercase tracking-[0.18em] mt-1 ${i === 0 ? "text-background/65" : "text-muted-foreground"}`}>{c.sub[lang]}</p>
               </div>
             ))}
           </div>
@@ -111,11 +111,11 @@ export const CompareSection = () => {
               <div className="mx-4 mt-3 bg-foreground text-background px-4 py-3 text-sm flex gap-2 items-start">
                 <Check className="w-4 h-4 mt-0.5 shrink-0" strokeWidth={2.4} />
                 <span>
-                  <span className="block text-[10px] uppercase tracking-[0.18em] text-background/60 mb-0.5">Sonykun Design</span>
+                  <span className="block text-[10px] uppercase tracking-[0.18em] text-background/65 mb-0.5">Sonykun Design</span>
                   {r.cells[0][lang]}
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-3 p-4 text-[13px] text-foreground/65">
+              <div className="grid grid-cols-2 gap-3 p-4 text-[13px] text-foreground/70">
                 {[1, 2].map((ci) => (
                   <div key={ci}>
                     <span className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground mb-0.5">{COLS[ci][lang]}</span>
