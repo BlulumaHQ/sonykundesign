@@ -50,15 +50,15 @@ const PriceRow = ({
         </p>
       )}
     </div>
-    <div className="col-span-12 md:col-span-5 space-y-2">
+    <div className="col-span-12 md:col-span-7 xl:col-span-5 space-y-2">
       {features?.map((f, j) => (
         <p key={j} className="text-sm text-muted-foreground leading-[1.7]">
           — {f}
         </p>
       ))}
     </div>
-    <div className="col-span-12 md:col-span-2 md:text-right">
-      <p className="font-display text-3xl md:text-4xl tracking-tight">{price}</p>
+    <div className="col-span-12 md:col-start-2 md:col-span-11 xl:col-span-2 xl:col-start-auto xl:text-right">
+      <p className="font-display text-3xl xl:text-2xl 2xl:text-3xl tracking-tight">{price}</p>
       {save && (
         <p className="text-[11px] uppercase tracking-[0.18em] text-secondary mt-1">
           {save}
