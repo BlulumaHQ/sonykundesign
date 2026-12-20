@@ -88,12 +88,29 @@ async function handleContact(req: Request, env: Env): Promise<Response> {
   return json(200, { ok: true });
 }
 
+const APEX = "sonykundesign.com";
+
+/** One address only (https, no www), plus the old WordPress URLs that netlify.toml used to redirect. */
+function redirectTo(req: Request, url: URL): string | null {
+  if (req.method !== "GET" && req.method !== "HEAD") return null;
+  if (url.hostname === `www.${APEX}` || (url.hostname === APEX && url.protocol === "http:"))
+    return `https://${APEX}${url.pathname}${url.search}`;
+  if (/^\/(portfolio_page|category|tag)(\/|$)/.test(url.pathname)) return `${url.origin}/portfolio`;
+  if (/^\/20(1\d|2[0-5])(\/|$)/.test(url.pathname)) return `${url.origin}/`;
+  return null;
+}
+
+/** Client-side routes without their own HTML file (see AnimatedRoutes.tsx). Anything else is a real 404. */
+const CLIENT_ROUTE = /^(\/zh|\/zh-cn)?(\/(work|portfolio|case-study)(\/.*)?|\/craigslist|\/thank-you)?\/?$/;
+
 /** Temporary *.workers.dev host: keep it out of Google. Custom domain stays indexable. */
-function withNoindex(req: Request, res: Response): Response {
+function withHeaders(req: Request, res: Response): Response {
   const host = new URL(req.url).hostname.replace(/\.$/, "");
-  if (!PLATFORM_HOST.test(host)) return res;
   const headers = new Headers(res.headers);
-  headers.set("X-Robots-Tag", "noindex, nofollow");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+  if (PLATFORM_HOST.test(host)) headers.set("X-Robots-Tag", "noindex, nofollow");
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
@@ -105,6 +122,9 @@ export default {
       return handleContact(req, env);
     }
 
+    const to = redirectTo(req, url);
+    if (to) return new Response(null, { status: 301, headers: { Location: to } });
+
     // Static files and pre-rendered pages (/pricing -> pricing.html, /zh/pricing -> zh/pricing.html).
     let res = await env.ASSETS.fetch(req);
 
@@ -113,9 +133,9 @@ export default {
       const under = (pre: string) => url.pathname === pre || url.pathname.startsWith(`${pre}/`);
       const shellPath = under("/zh-cn") ? "/zh-cn" : under("/zh") ? "/zh" : "/";
       const shell = await env.ASSETS.fetch(new Request(new URL(shellPath, url), req));
-      res = new Response(shell.body, { status: 200, headers: shell.headers });
+      res = new Response(shell.body, { status: CLIENT_ROUTE.test(url.pathname) ? 200 : 404, headers: shell.headers });
     }
 
-    return withNoindex(req, res);
+    return withHeaders(req, res);
   },
 };

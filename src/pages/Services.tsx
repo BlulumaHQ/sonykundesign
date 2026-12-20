@@ -208,7 +208,7 @@ const Services = () => {
                         {card.subtitle[lang]}
                       </p>
                     </div>
-                    <div className="col-span-12 md:col-span-5 space-y-2">
+                    <div className="col-span-12 md:col-span-7 xl:col-span-5 space-y-2">
                       {card.items[lang].map((it, j) => (
                         <p
                           key={j}
@@ -218,8 +218,8 @@ const Services = () => {
                         </p>
                       ))}
                     </div>
-                    <div className="col-span-12 md:col-span-2 md:text-right">
-                      <p className="font-display text-2xl md:text-3xl tracking-tight">
+                    <div className="col-span-12 md:col-start-2 md:col-span-11 xl:col-span-2 xl:col-start-auto xl:text-right">
+                      <p className="font-display text-2xl 2xl:text-3xl tracking-tight">
                         {card.price}
                       </p>
                       <p className="text-[11px] uppercase tracking-[0.18em] text-secondary mt-1">
