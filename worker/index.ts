@@ -1,5 +1,6 @@
 // Cloudflare Worker for sonykundesign.com
-// - POST /api/contact: emails the contact form to Sony via Resend (spam-filtered)
+// - POST /api/contact: sends the form to the n8n lead workflow (lead sheet, notice to Sony, auto-reply);
+//   if n8n fails, emails every field to Sony via Resend instead (spam-filtered)
 // - Everything else: static assets from dist/ (pre-rendered pages + SPA fallback)
 // Secrets: RESEND_API_KEY (Resend, sending domain send.sonykundesign.com)
 
@@ -11,6 +12,8 @@ interface Env {
 const TO = "sony@bluluma.com";
 const FROM = "Sonykun Design Website <noreply@send.sonykundesign.com>";
 const SITE = "Sonykun Design";
+const N8N_LEAD_WEBHOOK = "https://n8n-production-69d1bdd4.up.railway.app/webhook/lead?brand=Sonykun";
+const N8N_TIMEOUT_MS = 8000;
 const PLATFORM_HOST = /(^|\.)(lovable\.app|workers\.dev|pages\.dev|netlify\.app)$/i;
 
 const esc = (s: string) =>
@@ -42,9 +45,30 @@ function spamReason(f: Record<string, string>): string | null {
   return null;
 }
 
+/** True only when n8n accepted the lead. Never throws, so the caller can fall back to email. */
+async function sendToN8n(req: Request, fields: Record<string, string>, name: string, email: string): Promise<boolean> {
+  const core = new Set(["name", "firstName", "lastName", "email", "phone", "message", "source", "website_hp", "bot-field"]);
+  const extras = Object.entries(fields)
+    .filter(([k, v]) => v && !core.has(k) && !k.startsWith("_"))
+    .map(([k, v]) => `${k}: ${v}`);
+  const message = [...extras, fields.message].filter(Boolean).join("\n").slice(0, 10000);
+  try {
+    const res = await fetch(N8N_LEAD_WEBHOOK, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, phone: fields.phone || "", message, page: fields.source || req.headers.get("referer") || "" }),
+      signal: AbortSignal.timeout(N8N_TIMEOUT_MS),
+    });
+    if (!res.ok) console.error("n8n lead webhook failed", res.status);
+    return res.ok;
+  } catch (err) {
+    console.error("n8n lead webhook error", err);
+    return false;
+  }
+}
+
 async function handleContact(req: Request, env: Env): Promise<Response> {
   if (req.method !== "POST") return json(405, { ok: false });
-  if (!env.RESEND_API_KEY) return json(500, { ok: false, error: "not_configured" });
 
   const fields: Record<string, string> = {};
   try {
@@ -65,6 +89,11 @@ async function handleContact(req: Request, env: Env): Promise<Response> {
 
   const email = (fields.email || "").trim();
   const name = (fields.name || [fields.firstName, fields.lastName].filter(Boolean).join(" ") || "Website visitor").trim();
+  // Primary path, same as netlify/functions/contact.mts and bluluma.com. The n8n step was missed
+  // when the site moved from Netlify to this Worker.
+  if (await sendToN8n(req, fields, name, email)) return json(200, { ok: true });
+
+  if (!env.RESEND_API_KEY) return json(500, { ok: false, error: "not_configured" });
   const rows = Object.entries(fields)
     .filter(([k, v]) => v && !k.startsWith("_") && k !== "website_hp")
     .map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;font-weight:bold;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v.slice(0, 5000))}</td></tr>`)

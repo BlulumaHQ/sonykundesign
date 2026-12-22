@@ -2,10 +2,13 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：wrangler.jsonc、netlify.toml、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-20：`/api/contact` 補回「先送 n8n，失敗才用 Resend 寄信」，搬到 Cloudflare Worker 時漏掉，所以表單沒有進 Leads 表，也沒有自動回覆（分支 bolt-2026-12-20，未上線）。
 - 2026-12-20：恢復 `/details`（Mia 電話後的資料表單，轉到 n8n），搬到 Cloudflare 時漏掉；淡灰小字調深、加 apple-touch-icon。
 - 2026-12-19：Worker 補上 http→https、www→無 www、舊 WordPress 網址轉址（原本只寫在 netlify.toml，搬到 Cloudflare 後失效）、安全標頭、真正的 404。
 - 2026-12-19：加入「每次 deploy 自動檢查」（`.github/site-check`），先只警告不擋上線；價格頁在平板改成價格換行顯示，修掉左右晃動 53px。
 - 2026-12-18：靜態 HTML 補上每頁內文，由真正的頁面元件產生，不手寫第二份（避免兩邊內容不一致）；畫面不變，React 載入後取代。index.html 舊價 $349 改 $375。
+- 2026-12-18：行業網站指南先以 noindex 上分支，不放客戶作品和外部連結（還沒有客戶書面同意、連結無法驗證）；案例位置改放自己畫的線框示意。Sony 12/13 批准 5 個行業一次做。
+- 2026-12-18：聯絡表單會把網址上的 utm_* 一起寄出，看得出詢問從哪一頁來（Claude 決定）。
 - 2026-12-14：首頁 hero 改用 Hero工廠 H03 重做，換成真實照片，依裝置調整大小。
 - 2026-12-13：品牌更新為 slate + butter yellow（60:30:10），展示字型 Unbounded（PR #4）。
 - 2026-12-10：SEO：首頁、服務、價格頁的標題、H1、meta 加關鍵字與城市（EN + ZH）。

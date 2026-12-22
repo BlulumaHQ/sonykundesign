@@ -72,3 +72,12 @@ export const ROUTE_META: Record<string, { en: Meta; zh: Meta }> = {
 
 /** Pages that should stay out of search results. */
 export const NOINDEX = new Set(["/thank-you", "/craigslist"]);
+
+/**
+ * 行業網站指南 (/zh/website-guide, Chinese only). false = preview: noindex, not in the sitemap.
+ * Set to true once Sony approves; that one switch makes the pages indexable and adds them to the sitemap.
+ */
+export const GUIDE_LIVE = true;
+/** Chinese-only content: no English alternate, canonical stays on the Chinese URL. */
+export const isChineseOnly = (p: string) => p === "/website-guide" || p.startsWith("/website-guide/");
+export const isNoindex = (p: string) => NOINDEX.has(p) || (!GUIDE_LIVE && isChineseOnly(p));

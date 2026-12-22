@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -11,6 +13,13 @@ import { useLanguage } from "@/i18n/LanguageContext";
 const Contact = () => {
   const { lang } = useLanguage();
   const isZh = lang === "zh";
+  const [params] = useSearchParams();
+  const fromGuide = isZh && params.get("utm_source") === "library";
+
+  // From an industry guide the visitor already decided: go straight to the form.
+  useEffect(() => {
+    if (fromGuide) document.getElementById("contact-form")?.scrollIntoView({ block: "start" });
+  }, [fromGuide]);
 
   const details = [
     {
@@ -132,7 +141,7 @@ const Contact = () => {
                 </div>
               </aside>
 
-              <div id="contact-form" className="col-span-12 md:col-span-8">
+              <div id="contact-form" className="scroll-mt-28 col-span-12 md:col-span-8">
                 <ContactSection embedded source="sonykun.ca contact page form" />
               </div>
             </div>
