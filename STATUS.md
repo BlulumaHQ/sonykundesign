@@ -22,7 +22,7 @@ Sonykun Design 的官方網站：網站設計、設計＋印刷、品牌、託�
 - 頁尾社群連結：Facebook、Instagram、LinkedIn。
 
 ## 已知問題 / 未完成
-- repo 內文件沒有列出。
+- 各行業網站指南 `/zh/website-guide`（入口頁＋餐廳、美容美髮、地產、診所、裝修，只有中文）做好了，等 Sony 看預覽。目前 noindex、不在 sitemap、沒有任何導覽連過去。內容在 `src/data/websiteGuide.ts`；核准後把 `src/lib/seoRoutes.ts` 的 `GUIDE_LIVE` 改成 true，再自己加導覽／頁尾連結。
 
 ## 下一步
 - repo 內文件沒有記載下一步。
