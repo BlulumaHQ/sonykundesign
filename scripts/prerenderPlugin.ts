@@ -196,7 +196,7 @@ interface FeedRow {
 async function fetchPortfolio(): Promise<FeedRow[]> {
   const file = process.env.PRERENDER_PORTFOLIO_FILE; // local testing hook
   if (file) return JSON.parse(fs.readFileSync(file, "utf8")) as FeedRow[];
-  const cols = "title,slug,excerpt,featured_image_url,homepage_full_url,services,categories,categories_zh,category,publish_date";
+  const cols = "id,live_url,project_year,gallery,title,slug,excerpt,featured_image_url,homepage_full_url,services,categories,categories_zh,category,publish_date";
   const url = `${CMS_URL}/rest/v1/portfolio_feed?select=${cols}&show_on=cs.%7Bsonykun%7D&order=sort_order.asc.nullslast,publish_date.desc.nullslast`;
   const res = await fetch(url, { headers: { apikey: CMS_KEY, Authorization: `Bearer ${CMS_KEY}` }, signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`portfolio_feed ${res.status}`);
@@ -286,11 +286,28 @@ async function addPageText(pages: Page[], config: ResolvedConfig, rows: FeedRow[
     optimizeDeps: { noDiscovery: true, include: [] },
   });
   try {
-    const { renderRoute } = (await server.ssrLoadModule("/src/prerender.tsx")) as { renderRoute: (p: string, l: Lang) => string };
+    const { renderRoute } = (await server.ssrLoadModule("/src/prerender.tsx")) as { renderRoute: (p: string, l: Lang, feed?: FeedRow[]) => string };
     for (const p of pages) {
-      if (p.path.startsWith("/portfolio/")) continue; // text comes from the CMS feed
+      // Project and category pages load the CMS feed in the browser, so hand it to the render.
+      // If that fails they keep the short text built from the feed in portfolioPages.
+      const isFeedPage = p.path.startsWith("/portfolio/");
       try {
-        let text = cleanHtml(renderRoute(p.path, p.lang));
+        let text = cleanHtml(renderRoute(p.path, p.lang, isFeedPage ? rows : undefined));
+        if (isFeedPage) {
+          const slug = p.path.slice("/portfolio/".length);
+          if (rows.some((r) => r.slug === slug)) {
+            // Keep the page description (Chinese on /zh; the CMS excerpt is English only).
+            const d = `<p>${esc(p.description)}</p>`;
+            if (!text.includes(d)) text = text.replace("</h1>", () => `</h1>${d}`);
+          } else {
+            // Category: the page shows 20 per screen; keep a link to every project.
+            const rest = [...(p.body ?? "").matchAll(/<li><a href="([^"]+)">[\s\S]*?<\/a><\/li>/g)]
+              .filter((m) => !text.includes(`href="${m[1]}"`))
+              .map((m) => m[0])
+              .join("");
+            if (rest) text = text.replace("<footer>", () => `<ul>${rest}</ul><footer>`);
+          }
+        }
         if (p.path === "/portfolio" && rows.length) {
           // The list loads from the CMS in the browser, so add it here.
           const items = rows.filter((r) => r.slug).map((r) => `<li><a href="${localizePath(`/portfolio/${r.slug}`, p.lang)}">${esc(r.title)}</a></li>`).join("");

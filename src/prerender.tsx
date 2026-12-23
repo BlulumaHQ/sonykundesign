@@ -6,8 +6,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import AnimatedRoutes from "@/components/AnimatedRoutes";
+import { seedFeed, type FeedItem } from "@/lib/portfolioFeed";
 
-export function renderRoute(path: string, lang: "en" | "zh") {
+export function renderRoute(path: string, lang: "en" | "zh", feed?: FeedItem[]) {
+  seedFeed(feed);
   const prefix = lang === "zh" ? "/zh" : "";
   return renderToStaticMarkup(
     <QueryClientProvider client={new QueryClient()}>

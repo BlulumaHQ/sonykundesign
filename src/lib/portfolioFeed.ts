@@ -52,9 +52,16 @@ export function fetchFeed(): Promise<FeedItem[]> {
   return feedPromise;
 }
 
+// Build-time pre-render only (src/prerender.tsx): effects don't run there, so the feed is handed in.
+// Never set in the browser.
+let seeded: FeedItem[] | undefined;
+export function seedFeed(items: FeedItem[] | undefined) {
+  seeded = items;
+}
+
 export function usePortfolioFeed() {
-  const [items, setItems] = useState<FeedItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [items, setItems] = useState<FeedItem[]>(seeded ?? []);
+  const [loading, setLoading] = useState(!seeded);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
