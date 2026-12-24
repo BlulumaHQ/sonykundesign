@@ -125,6 +125,26 @@ const Index = () => {
           </div>
         </section>
 
+        {/* ─────────── KEY FACTS (answer-first, same markup as the Richmond page) ─────────── */}
+        <section className="py-24 md:py-32 border-t border-border">
+          <div className="container-wide grid grid-cols-12 gap-8 md:gap-16">
+            <div className="col-span-12 md:col-span-4">
+              <span className="eyebrow">{c.facts.eyebrow[lang]}</span>
+              <h2 className="heading-section">{c.facts.title[lang]}</h2>
+            </div>
+            <div className="col-span-12 md:col-span-8">
+              <ul className="divide-y divide-border border-y border-border">
+                {c.facts.items[lang].map((f, i) => (
+                  <li key={i} className="py-4 flex items-baseline gap-5 text-foreground">
+                    <span className="text-[11px] tabular-nums text-muted-foreground w-6">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="leading-[1.6]">{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* ─────────── FEATURED PROJECTS (rotating, hover scrolls the full page) ─────────── */}
 
           <section className="py-20 md:py-32 border-t border-border">

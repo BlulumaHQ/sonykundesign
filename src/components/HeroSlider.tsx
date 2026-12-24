@@ -93,11 +93,7 @@ function buildSlides(lang: L): HeroSlide[] {
           main
           eyebrow={c.eyebrow[lang]}
           title={zh ? <>每個設計，<br />{y("由我親自定稿。")}</> : <>Every design,<br />{y("signed off by me.")}</>}
-          body={
-            zh
-              ? "工具人人都有，眼光只有一個。AI 是我的工具，每個網站與品牌都由我親自主導、親自把關。"
-              : "Everyone has the same tools. Taste is the difference. AI is one of mine — every website and brand is directed and signed off by me."
-          }
+          body={c.answer[lang]}
           ctas={<Ctas primary={preview} secondary={quote} />}
           meta={
             <div data-hero-in className="mt-8 hidden items-center gap-5 md:flex [@media(max-height:760px)]:!hidden text-[11px] uppercase tracking-[0.2em] text-white/60">

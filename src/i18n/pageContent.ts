@@ -47,6 +47,33 @@ export const homeContent = {
       en: "500+ websites built · Since 2005 · Vancouver, BC · Free preview before you pay",
       zh: "500+ 網站完成 · 自 2005 年起 · 溫哥華 BC · 付款前先看預覽",
     },
+    /** Answer-first paragraph under the H1 (first hero slide). */
+    answer: {
+      en: "Sonykun Design is Sony Lin's Vancouver, BC design studio, building websites and logos for small businesses in Vancouver, Richmond and across Canada since 2005. You work directly with me, in English or Chinese.",
+      zh: "Sonykun Design 是 Sony Lin 在溫哥華 BC 的設計工作室，自 2005 年起為溫哥華、列治文與全加拿大的中小企業設計網站與 Logo。您直接與我本人溝通，中文或英文都可以。",
+    },
+  },
+  facts: {
+    eyebrow: { en: "About", zh: "關於" },
+    title: { en: "Key facts", zh: "重點資訊" },
+    items: {
+      en: [
+        "Based in Vancouver, BC — working with small businesses in Vancouver, Richmond and across Canada",
+        "Since 2005 · 20+ years · 500+ websites built",
+        "Websites, logos and brand identity, design + print, hosting and maintenance",
+        "English and Chinese — websites can have a Chinese version too",
+        "Public prices: one-page websites from $375 CAD, multi-page from $750 CAD · free preview before you pay",
+        "(604) 262-1168 · support@sonykundesign.com",
+      ],
+      zh: [
+        "位於溫哥華 BC，服務溫哥華、列治文與全加拿大的中小企業",
+        "自 2005 年起 · 20 多年經驗 · 已完成 500+ 個網站",
+        "網站、Logo 與品牌識別、設計 + 印刷、主機與維護",
+        "中文、英文都可以溝通，網站也可加做中文版",
+        "價格公開：單頁網站 $375 加幣起、多頁 $750 加幣起 · 付款前免費預覽",
+        "(604) 262-1168 · support@sonykundesign.com",
+      ],
+    },
   },
   process: {
     eyebrow: { en: "The Process", zh: "工作流程" },
@@ -159,10 +186,45 @@ export const homeContent = {
     title: { en: "Common Questions", zh: "常見問題" },
     items: [
       {
-        q: { en: "How does the website preview work?", zh: "網站預覽是怎麼運作的？" },
+        q: { en: "Who is a good web designer in Vancouver for a small business?", zh: "溫哥華有推薦的中小企業網站設計師嗎？" },
         a: {
-          en: "Before you pay anything, I build a real working preview of your website based on your brief. You review it, request any direction changes, and once you're happy with where it's going, you pay and I finalize it. You always see what you're getting before committing.",
-          zh: "付款前，我會根據您提供的需求打造一個真實可運作的網站預覽。您審閱後可提出方向調整，滿意後再付款，我完成最終版本。您永遠在確定方案前就能看到成果。",
+          en: "Sonykun Design is a Vancouver, BC web designer for small businesses, run by Sony Lin since 2005 with 500+ websites built. You work directly with the designer — no account managers, no middlemen — and you see a free working preview of your site before you pay.",
+          zh: "Sonykun Design 是溫哥華 BC 的中小企業網站設計師，由 Sony Lin 自 2005 年起經營，已完成 500+ 個網站。您直接與設計師本人溝通，沒有業務、沒有中間人；付款前會先看到可運作的免費網站預覽。",
+        },
+      },
+      {
+        q: { en: "How much does a small business website cost in Vancouver?", zh: "在溫哥華做一個中小企業網站要多少錢？" },
+        a: {
+          en: "At Sonykun Design, a One-Page Website is $375 CAD, a Business Website (up to 7 pages) is $750, a Premium Website (up to 10 pages) is $1,250, and Custom Builds start at $2,880. Prices are public and the same for every client, and hosting can be free or managed for $20/month.",
+          zh: "在 Sonykun Design，單頁網站 $375 加幣、商業網站（最多 7 頁）$750、進階網站（最多 10 頁）$1,250，客製網站 $2,880 起。價格公開、每位客戶都一樣；主機可選免費，或代管 $20/月。",
+        },
+      },
+      {
+        q: { en: "How long does a website take?", zh: "做一個網站要多久？" },
+        a: {
+          en: "Sonykun Design typically delivers a completed website within 3 business days of receiving your content and payment. Complex or larger projects may take slightly longer — I'll always let you know upfront.",
+          zh: "Sonykun Design 通常在收到內容與付款後 3 個工作天內完成網站。較大或較複雜的專案可能稍微長一些 — 我會事先告知。",
+        },
+      },
+      {
+        q: { en: "Can I see my website before I pay?", zh: "付款前可以先看到網站嗎？" },
+        a: {
+          en: "Yes — Sonykun Design builds a real working preview of your website based on your brief before you pay anything. You review it and request any direction changes, and once you're happy with where it's going, you pay and I finalize it.",
+          zh: "可以。Sonykun Design 會在您付款前，根據您的需求打造真實可運作的網站預覽。您審閱後可提出方向調整，滿意後再付款，我完成最終版本。",
+        },
+      },
+      {
+        q: { en: "Can my website be in both English and Chinese?", zh: "我的網站可以同時有中文和英文嗎？" },
+        a: {
+          en: "Yes. Sonykun Design can add a Chinese version of your website, either with on-site language switching or on its own SEO-friendly URLs so your Chinese pages can rank on Google.",
+          zh: "可以。Sonykun Design 可以加做網站內切換的中文版，或放在獨立 SEO 網址的中文版，讓中文頁面也能在 Google 上排名。",
+        },
+      },
+      {
+        q: { en: "Do I have to pay monthly for my website?", zh: "網站需要每個月付費嗎？" },
+        a: {
+          en: "No — Sonykun Design offers free hosting with no monthly charge, where each change is $50. If you want me to manage your site, Managed Hosting is $20/month or $200/year and includes up to 2 small edits every month.",
+          zh: "不需要。Sonykun Design 提供免費主機，沒有月費，每次修改 $50。若希望由我代管網站，代管主機 $20/月 或 $200/年，每月包含最多 2 次小幅修改。",
         },
       },
       {
@@ -170,13 +232,6 @@ export const homeContent = {
         a: {
           en: "Not necessarily. If you prefer to keep your current hosting, I can work with it. If you'd like to move to my hosting platform, I handle the entire transfer for you — domain setup, DNS configuration, everything. You just provide your login credentials and I do the rest. Most transfers take less than 24 hours.",
           zh: "不一定。若您想保留現有主機，我可以配合。若您希望轉到我的平台，整個轉移流程由我處理 — 網域設定、DNS 設定，全部包辦。您只需提供登入資訊，其餘交給我。多數轉移在 24 小時內完成。",
-        },
-      },
-      {
-        q: { en: "How long does it take to build a website?", zh: "建一個網站需要多久？" },
-        a: {
-          en: "I typically deliver the completed website within 3 business days of receiving your content and payment. Complex or larger projects may take slightly longer — I'll always let you know upfront.",
-          zh: "收到內容與付款後，通常 3 個工作天內完成網站。較大或較複雜的專案可能稍微長一些 — 我會事先告知。",
         },
       },
       {
@@ -224,8 +279,29 @@ export const servicesContent = {
     eyebrow: { en: "What I Offer", zh: "服務項目" },
     title: { en: "Vancouver Web Design Services", zh: "溫哥華網站設計服務" },
     subtext: {
-      en: "Professional design services for small businesses — from first logo to full website launch.",
-      zh: "為小型企業提供的專業設計服務 — 從第一個 Logo 到完整網站上線。",
+      en: "Sonykun Design offers website design, logo and brand identity, website + brand bundles and hosting for small businesses in Vancouver, BC and across Canada. Every project is designed by me, Sony Lin — 20+ years and 500+ websites — and you see a free preview of your website before you pay.",
+      zh: "Sonykun Design 為溫哥華 BC 與全加拿大的中小企業提供網站設計、Logo 與品牌識別、網站 + 品牌套裝與主機代管。每個專案都由我 Sony Lin 親自設計（20 多年經驗、500+ 個網站），付款前您會先看到免費網站預覽。",
+    },
+  },
+  facts: {
+    title: { en: "Key facts", zh: "重點資訊" },
+    items: {
+      en: [
+        "Based in Vancouver, BC — working remotely with small businesses across Canada",
+        "Since 2005 · 20+ years · 500+ websites built",
+        "Website design, logo and brand identity, website + brand bundles, hosting and maintenance",
+        "English and Chinese — websites can have a Chinese version too",
+        "Websites from $375 CAD · logos from $375 · bundles from $800 · managed hosting $20/month",
+        "(604) 262-1168 · support@sonykundesign.com",
+      ],
+      zh: [
+        "位於溫哥華 BC，全程遠端服務全加拿大的中小企業",
+        "自 2005 年起 · 20 多年經驗 · 已完成 500+ 個網站",
+        "網站設計、Logo 與品牌識別、網站 + 品牌套裝、主機與維護",
+        "中文、英文都可以溝通，網站也可加做中文版",
+        "網站 $375 加幣起 · Logo $375 起 · 套裝 $800 起 · 代管主機 $20/月",
+        "(604) 262-1168 · support@sonykundesign.com",
+      ],
     },
   },
   website: {
@@ -803,12 +879,12 @@ export const pageMeta = {
   home: {
     title: "Vancouver Web Designer for Small Businesses | Sonykun Design",
     description:
-      "Vancouver web designer for small businesses: website and logo design from $375 CAD. See your website preview before you pay. Serving BC since 2005.",
+      "Sonykun Design: Vancouver web designer for small businesses since 2005. Websites and logos from $375 CAD, English or Chinese, free preview before you pay.",
   },
   services: {
     title: "Small Business Website & Logo Design Vancouver | Sonykun Design",
     description:
-      "Small business website design and logo design in Vancouver, plus brand identity and bundles from $375 CAD. See our work, then get a free preview.",
+      "Small business website and logo design in Vancouver by Sonykun Design: brand identity, bundles and hosting from $375 CAD. Free preview before you pay.",
   },
   pricing: {
     title: "Affordable Website Design Pricing Vancouver | Sonykun Design",
@@ -821,11 +897,11 @@ export const pageMeta = {
 export const pageMetaZh: typeof pageMeta = {
   home: {
     title: "溫哥華網站設計｜中小企業網站與 Logo 設計｜Sonykun Design",
-    description: "溫哥華網站設計師，為中小企業做網站與 Logo 設計，$375 加幣起。付款前先看網站預覽，自 2005 年起服務 BC。",
+    description: "Sonykun Design：溫哥華中小企業網站設計師，自 2005 年起。網站與 Logo $375 加幣起，中英文都可溝通，付款前免費預覽。",
   },
   services: {
     title: "溫哥華中小企業網站與 Logo 設計服務｜Sonykun Design",
-    description: "溫哥華中小企業網站設計與 Logo 設計，另有品牌識別與套裝方案，$375 加幣起。先看作品集，付款前免費預覽。",
+    description: "Sonykun Design 溫哥華中小企業網站與 Logo 設計服務：品牌識別、套裝與主機代管，$375 加幣起。中英文都可溝通，付款前免費預覽。",
   },
   pricing: {
     title: "溫哥華平價網站設計價格｜Sonykun Design",
