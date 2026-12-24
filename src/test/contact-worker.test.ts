@@ -46,6 +46,49 @@ describe("/api/contact", () => {
     fake("down");
     expect((await post({}, { ...env, RESEND_API_KEY: "" })).status).toBe(500);
   });
+  describe("doubtful submissions: marked email to Sony, never n8n (no auto-reply)", () => {
+    const secret = { ...env, TURNSTILE_SECRET_KEY: "s" } as typeof env;
+    function turnstile(answer: unknown) {
+      calls.length = 0;
+      vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+        calls.push({ url, body: JSON.parse(String(init.body)) });
+        if (url.includes("siteverify") && answer === "down") throw new Error("down");
+        return new Response(JSON.stringify(url.includes("siteverify") ? answer : {}));
+      });
+    }
+    const marked = () => {
+      expect(calls.some((c) => c.url.includes("/webhook/lead"))).toBe(false);
+      expect(String(calls.at(-1)!.body.subject)).toMatch(/^疑似垃圾/);
+    };
+    it.each(["ciminatio", "hello world", "n/a", "1.5"])("website %s", async (website_url) => {
+      fake(200);
+      expect((await post({ website_url })).status).toBe(200);
+      marked();
+    });
+    it("form older than a day, no token, rejected token", async () => {
+      fake(200);
+      await post({ _t: String(Date.now() - 25 * 3600e3) });
+      marked();
+      turnstile({ success: true });
+      await post({}, secret);
+      marked();
+      turnstile({ success: false, "error-codes": ["invalid-input-response"] });
+      await post({ "cf-turnstile-response": "bad" }, secret);
+      marked();
+    });
+    it.each([{ success: true }, "down", { success: false, "error-codes": ["invalid-input-secret"] }])("lets the lead through: %j", async (answer) => {
+      turnstile(answer);
+      await post({ "cf-turnstile-response": "tok", website_url: "abc.com" }, secret);
+      expect(calls.at(-1)!.url).toContain("/webhook/lead");
+      expect(JSON.stringify(calls.at(-1)!.body)).not.toContain("tok\"");
+      expect(JSON.stringify(calls.at(-1)!.body)).not.toContain("turnstile");
+    });
+    it.each(["abc.com", " www.abc.ca/page?x=1", "https://facebook.com/my.page", "HTTP://Abc.co.uk:8080/", "例子.中国", "my-shop.myshopify.com"])("accepts %s", async (website_url) => {
+      fake(200);
+      await post({ website_url });
+      expect(calls[0].url).toContain("/webhook/lead");
+    });
+  });
   it("drops spam before calling anything", async () => {
     fake(200);
     expect((await post({ website_hp: "x" })).status).toBe(200);

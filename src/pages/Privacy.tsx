@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
   },
   {
     title: { en: "Who we share it with", zh: "與誰分享" },
-    body: [{ en: "Only the service providers we need to run our business: Stripe (payments), Cloudflare (hosting), Resend (form emails), Vapi and Twilio (phone receptionist), Google (analytics and email) and Supabase (secure data storage). They may only use your information to provide their service to us.", zh: "僅限營運所需的服務供應商：Stripe（付款）、Cloudflare（主機）、Resend（表單郵件）、Vapi 與 Twilio（電話接待）、Google（分析與電子郵件）及 Supabase（資料安全儲存）。他們只能為了向我們提供服務而使用您的資料。" }],
+    body: [{ en: "Only the service providers we need to run our business: Stripe (payments), Cloudflare (hosting and form spam protection), Resend (form emails), Vapi and Twilio (phone receptionist), Google (analytics and email) and Supabase (secure data storage). They may only use your information to provide their service to us.", zh: "僅限營運所需的服務供應商：Stripe（付款）、Cloudflare（主機與表單防垃圾）、Resend（表單郵件）、Vapi 與 Twilio（電話接待）、Google（分析與電子郵件）及 Supabase（資料安全儲存）。他們只能為了向我們提供服務而使用您的資料。" }],
   },
   {
     title: { en: "Cookies", zh: "Cookie" },
@@ -41,7 +41,7 @@ const sections: LegalSection[] = [
 const Privacy = () => (
   <LegalDoc
     title={{ en: "Privacy Policy", zh: "隱私權政策" }}
-    updated={{ en: "Last updated: November 19, 2026", zh: "最後更新：2026年11月19日" }}
+    updated={{ en: "Last updated: December 24, 2026", zh: "最後更新：2026年12月24日" }}
     intro={{ en: "Sonykun Design (\"we\", \"us\") respects your privacy. This policy explains what we collect, why, and how we look after it.", zh: "Sonykun Design（以下稱「我們」）重視您的隱私。本政策說明我們收集哪些資訊、為何收集，以及如何保護這些資訊。" }}
     sections={sections}
   />

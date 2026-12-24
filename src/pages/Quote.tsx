@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import { CHANNELS, ChannelIcon } from "@/components/ContactChannels";
+import Turnstile from "@/components/Turnstile";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 /**
@@ -222,6 +223,7 @@ const Quote = () => {
                   <input name="email" type="email" required placeholder="Email" className={input} />
                   <input name="phone" placeholder={zh ? "電話（選填）" : "Phone (optional)"} className={input} />
                   <input name="business" placeholder={zh ? "公司 / 行業（選填）" : "Business / industry (optional)"} className={input} />
+                  <Turnstile error={error} />
                   {error && <p className="text-sm text-destructive pt-2">{error}</p>}
                   <button
                     type="submit"

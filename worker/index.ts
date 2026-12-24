@@ -2,11 +2,16 @@
 // - POST /api/contact: sends the form to the n8n lead workflow (lead sheet, notice to Sony, auto-reply);
 //   if n8n fails, emails every field to Sony via Resend instead (spam-filtered)
 // - Everything else: static assets from dist/ (pre-rendered pages + SPA fallback)
-// Secrets: RESEND_API_KEY (Resend, sending domain send.sonykundesign.com)
+// - Doubtful submissions (no valid Turnstile token, website that isn't an address, very old form) skip n8n,
+//   so no auto-reply goes out: Sony gets an email marked 疑似垃圾 instead, in case it is a real person
+// Secrets: RESEND_API_KEY (Resend, sending domain send.sonykundesign.com), TURNSTILE_SECRET_KEY
+
+import { isWebsiteUrl } from "../src/lib/websiteUrl";
 
 interface Env {
   ASSETS: { fetch: (req: Request | string) => Promise<Response> };
   RESEND_API_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 const TO = "sony@bluluma.com";
@@ -37,12 +42,36 @@ function spamReason(f: Record<string, string>): string | null {
   if (f._gotcha || f["bot-field"] || f.website_hp) return "honeypot";
   const t = Number(f._t);
   if (!t) return "no_timestamp";
-  const age = Date.now() - t;
-  if (age < MIN_FILL_MS) return "too_fast";
-  if (age > MAX_FORM_AGE_MS) return "stale_form";
+  if (Date.now() - t < MIN_FILL_MS) return "too_fast";
   const name = f.name || [f.firstName, f.lastName].filter(Boolean).join(" ");
   if (looksLikeGibberish(name)) return "gibberish_name";
   return null;
+}
+
+/** Possibly a bot, possibly a person: why, in Chinese, for the email to Sony. */
+async function doubtReason(req: Request, env: Env, f: Record<string, string>, token: string): Promise<string | null> {
+  if (f.website_url && !isWebsiteUrl(f.website_url)) return "網站欄位不是網址";
+  if (Date.now() - Number(f._t) > MAX_FORM_AGE_MS) return "表單開了超過 24 小時才送出";
+  if (!env.TURNSTILE_SECRET_KEY) return null;
+  if (!token) return "沒有通過機器人檢查（沒有驗證碼）";
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token, remoteip: req.headers.get("cf-connecting-ip") || undefined }),
+      signal: AbortSignal.timeout(5000),
+    });
+    const out = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
+    if (out.success) return null;
+    const codes = out["error-codes"] ?? [];
+    console.error("Turnstile rejected", codes.join(","));
+    // Our own setup or Cloudflare is at fault, not the visitor: let the lead through.
+    if (codes.some((c) => c === "internal-error" || c.endsWith("-input-secret"))) return null;
+    return "沒有通過機器人檢查";
+  } catch (err) {
+    console.error("Turnstile unavailable", err);
+    return null;
+  }
 }
 
 /** True only when n8n accepted the lead. Never throws, so the caller can fall back to email. */
@@ -87,11 +116,16 @@ async function handleContact(req: Request, env: Env): Promise<Response> {
     return json(200, { ok: true });
   }
 
+  const token = fields["cf-turnstile-response"] || "";
+  delete fields["cf-turnstile-response"];
+  const doubt = await doubtReason(req, env, fields, token);
+  if (doubt) console.log("Doubtful submission:", doubt);
+
   const email = (fields.email || "").trim();
   const name = (fields.name || [fields.firstName, fields.lastName].filter(Boolean).join(" ") || "Website visitor").trim();
   // Primary path, same as netlify/functions/contact.mts and bluluma.com. The n8n step was missed
   // when the site moved from Netlify to this Worker.
-  if (await sendToN8n(req, fields, name, email)) return json(200, { ok: true });
+  if (!doubt && await sendToN8n(req, fields, name, email)) return json(200, { ok: true });
 
   if (!env.RESEND_API_KEY) return json(500, { ok: false, error: "not_configured" });
   const rows = Object.entries(fields)
@@ -106,8 +140,8 @@ async function handleContact(req: Request, env: Env): Promise<Response> {
       from: FROM,
       to: [TO],
       ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? { reply_to: email } : {}),
-      subject: `New inquiry from ${name.slice(0, 80)} — ${SITE}`,
-      html: `<div style="font-family:Arial,sans-serif;color:#222"><h2>New website inquiry — ${SITE}</h2><table>${rows}</table></div>`,
+      subject: doubt ? `疑似垃圾｜Sonykun｜${name.slice(0, 80)}` : `New inquiry from ${name.slice(0, 80)} — ${SITE}`,
+      html: `<div style="font-family:Arial,sans-serif;color:#222"><h2>New website inquiry — ${SITE}</h2>${doubt ? `<p><b>疑似垃圾：${doubt}。</b>系統沒有自動回信。如果看起來是真客人，直接回這封信就會寄給對方。</p>` : ""}<table>${rows}</table></div>`,
     }),
   });
   if (!res.ok) {

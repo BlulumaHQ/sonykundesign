@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
+import Turnstile from "./Turnstile";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { guideBySlug, guideHub } from "@/data/websiteGuide";
@@ -178,6 +179,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
                 />
               </div>
 
+              <Turnstile error={error} />
               {error && (
                 <p className="text-sm text-destructive">{error}</p>
               )}

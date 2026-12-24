@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, Check, Minus } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { isWebsiteUrl } from "@/lib/websiteUrl";
+import Turnstile from "./Turnstile";
 
 type T = { en: string; zh: string };
 
@@ -49,9 +51,15 @@ const WhyDifferent = () => {
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const site = form.elements.namedItem("website_url") as HTMLInputElement;
+    if (!isWebsiteUrl(site.value)) {
+      site.setCustomValidity(zh ? "請填網站網址，例如 yourbusiness.com" : "Please enter a website address, like yourbusiness.com");
+      site.reportValidity();
+      return;
+    }
     setSubmitting(true);
     setError(null);
-    const form = e.currentTarget;
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -151,7 +159,7 @@ const WhyDifferent = () => {
             </div>
             <label className="block">
               <span className="sr-only">{zh ? "你的網站網址" : "Your website URL"}</span>
-              <input name="website_url" type="text" inputMode="url" required placeholder={zh ? "你的網站網址" : "Your website URL"} className={field} />
+              <input name="website_url" type="text" inputMode="url" autoCapitalize="none" required onInput={(e) => e.currentTarget.setCustomValidity("")} placeholder={zh ? "你的網站網址" : "Your website URL"} className={field} />
             </label>
             <div className="grid sm:grid-cols-2 gap-5">
               <label className="block">
@@ -163,6 +171,7 @@ const WhyDifferent = () => {
                 <input name="email" type="email" required placeholder="Email" className={field} />
               </label>
             </div>
+            <Turnstile error={error} />
             {error && <p className="text-sm text-red-300">{error}</p>}
             <button
               type="submit"
