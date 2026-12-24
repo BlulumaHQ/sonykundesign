@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：wrangler.jsonc、netlify.toml、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-24：Turnstile 改為送出時等驗證完成；需要勾選時提醒訪客先勾。
 - 2026-12-24：表單加 Turnstile（只驗證送出，不擋 Google 與 AI 爬蟲）；可疑的送出不自動回信，改寄「疑似垃圾」信給 Sony，避免誤殺真客人。
 - 2026-12-23：上線檢查加「爬蟲讀得到正文」：看原始 HTML，不看跑完 JavaScript 的畫面，沒有主標題或正文就是紅燈。（正文本身 12/18 已修好）
 - 2026-12-20：`/api/contact` 補回「先送 n8n，失敗才用 Resend 寄信」，搬到 Cloudflare Worker 時漏掉，所以表單沒有進 Leads 表，也沒有自動回覆（分支 bolt-2026-12-20，未上線）。
