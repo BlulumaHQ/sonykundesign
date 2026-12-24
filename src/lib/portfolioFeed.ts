@@ -108,7 +108,19 @@ export function paginatePortfolio(items: FeedItem[], pageParam?: string) {
 /** Screenshots for one CMS project (used by the case studies, which have no images of their own). */
 export function useProjectShots(slug: string | undefined) {
   const { items, loading } = usePortfolioFeed();
-  const item = slug ? items.find((entry) => entry.slug === slug) : undefined;
+  const inFeed = slug ? items.find((entry) => entry.slug === slug) : undefined;
+  // Some case-study projects (e.g. BTN) are not listed in Sonykun's portfolio, so read them by slug.
+  const [direct, setDirect] = useState<FeedItem | undefined>();
+  const missing = !loading && slug && !inFeed ? slug : undefined;
+  useEffect(() => {
+    if (!missing) return;
+    let active = true;
+    cms.from("portfolio_feed").select(COLS).eq("slug", missing).limit(1).then(({ data }) => {
+      if (active) setDirect((data?.[0] as FeedItem | undefined) ?? undefined);
+    });
+    return () => { active = false; };
+  }, [missing]);
+  const item = inFeed ?? (direct?.slug === slug ? direct : undefined);
   const gallery = item?.gallery ?? [];
   return {
     loading,
