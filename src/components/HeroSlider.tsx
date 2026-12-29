@@ -113,7 +113,7 @@ function buildSlides(lang: L): HeroSlide[] {
       alt: zh ? "Sony Lin 在溫哥華設計工作室審閱品牌設計稿" : "Sony Lin reviewing brand work in his Vancouver design studio",
       pos: "65% 4%",
       posM: "82% 0%",
-      topM: "max(30%, calc(100% - 382px))",
+      stackM: true,
       reveal: "diagonal",
       textFx: "lines",
       content: (

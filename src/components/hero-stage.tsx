@@ -15,7 +15,7 @@ export type HeroSlide = {
   alt?: string;
   pos?: string; // photo focus (object-position) from md up
   posM?: string; // photo focus on phones
-  topM?: string; // phones only: photo fills this much of the hero from the top, copy sits below it
+  stackM?: boolean; // phones only: photo sits above the copy instead of behind it (align the copy to the bottom)
   reveal: Reveal;
   textFx: TextFx;
   canvas?: Canvas;
@@ -31,7 +31,7 @@ type Props = {
   accent?: string;
   aside?: ReactNode; // optional fixed layer (e.g. a form) shown over every slide on desktop
   intervalMs?: number;
-  stackBg?: string; // solid colour under the photo when a slide uses topM
+  stackBg?: string; // solid colour under the photo on stackM slides
   track?: string; // progress-bar track colour (use a dark rgba on light designed slides)
 };
 
@@ -227,6 +227,25 @@ export function HeroStage({
     return () => { if (timer.current) clearTimeout(timer.current); ctx.revert(); };
   }, [cur, slides, intervalMs, go]);
 
+  // stackM slides on phones: the photo ends right where that slide's copy begins, whatever the language or text length
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const fit = () =>
+      layers.current.forEach((l, i) => {
+        const box = l?.querySelector<HTMLElement>("[data-stack]"), tx = texts.current[i];
+        if (!box || !tx) return;
+        let n = tx.querySelector<HTMLElement>("[data-hero-in],[data-hero-title]"), y = 0;
+        while (n && n !== el) { y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
+        box.style.height = window.innerWidth < 768 ? `${Math.max(120, y - 4)}px` : "";
+      });
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, [slides]);
+
   // gentle mouse parallax on the text layer (desktop only)
   useEffect(() => {
     const el = root.current, p = parallax.current;
@@ -249,14 +268,15 @@ export function HeroStage({
           {s.kind === "designed" ? (
             <DesignedBg mode={s.canvas ?? "none"} color={canvasColor} bg={designedBg} active={i === cur} />
           ) : (
-            <div className="absolute inset-0" style={s.topM ? { background: stackBg } : undefined}>
+            <div className="absolute inset-0" style={s.stackM ? { background: stackBg } : undefined}>
               <div
-                className="absolute inset-x-0 top-0 h-[var(--top-m)] overflow-hidden md:h-full"
-                style={{ "--top-m": s.topM ?? "100%", "--pos": s.pos ?? "65% center", "--pos-m": s.posM ?? s.pos ?? "65% center" } as CSSProperties}
+                className="absolute inset-x-0 top-0 h-full overflow-hidden md:!h-full"
+                data-stack={s.stackM ? "" : undefined}
+                style={{ "--pos": s.pos ?? "65% center", "--pos-m": s.posM ?? s.pos ?? "65% center" } as CSSProperties}
               >
                 <PhotoLayer slide={s} strips={s.reveal === "shutters" ? 8 : s.reveal === "slices" ? 6 : 1} dir={s.reveal === "slices" ? "h" : "v"} />
-                <div className={`pointer-events-none absolute inset-0 ${s.topM ? "max-md:hidden" : ""}`} style={{ background: overlay }} />
-                {s.topM && <div className="pointer-events-none absolute inset-0 md:hidden" style={{ background: `linear-gradient(180deg, transparent 78%, ${stackBg} 100%)` }} />}
+                <div className={`pointer-events-none absolute inset-0 ${s.stackM ? "max-md:hidden" : ""}`} style={{ background: overlay }} />
+                {s.stackM && <div className="pointer-events-none absolute inset-0 md:hidden" style={{ background: `linear-gradient(180deg, transparent 78%, ${stackBg} 100%)` }} />}
               </div>
             </div>
           )}
