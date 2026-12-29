@@ -1,7 +1,7 @@
 // Hero 工廠 engine — Revolution-Slider-style hero for React + GSAP.
 // Each slide has its own text, its own text entrance and its own reveal transition.
 // Slide kinds: "designed" (generic, typographic + interactive canvas) and "photo".
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 
@@ -13,6 +13,9 @@ export type HeroSlide = {
   kind: "designed" | "photo";
   src?: string;
   alt?: string;
+  pos?: string; // photo focus (object-position) from md up
+  posM?: string; // photo focus on phones
+  topM?: string; // phones only: photo fills this much of the hero from the top, copy sits below it
   reveal: Reveal;
   textFx: TextFx;
   canvas?: Canvas;
@@ -28,6 +31,7 @@ type Props = {
   accent?: string;
   aside?: ReactNode; // optional fixed layer (e.g. a form) shown over every slide on desktop
   intervalMs?: number;
+  stackBg?: string; // solid colour under the photo when a slide uses topM
   track?: string; // progress-bar track colour (use a dark rgba on light designed slides)
 };
 
@@ -119,7 +123,7 @@ function DesignedBg({ mode, color, bg, active }: { mode: Canvas; color: string; 
 /* ---------- photo layer, split into strips for shutter/slice reveals ---------- */
 function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; dir: "v" | "h" }) {
   if (strips <= 1)
-    return <img data-photo src={slide.src} alt={slide.alt ?? ""} className="absolute inset-0 h-full w-full object-cover object-[65%_center]" />;
+    return <img data-photo src={slide.src} alt={slide.alt ?? ""} className="absolute inset-0 h-full w-full object-cover object-[var(--pos-m)] md:object-[var(--pos)]" />;
   return (
     <div className="absolute inset-0">
       {Array.from({ length: strips }).map((_, i) => (
@@ -137,7 +141,7 @@ function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; 
             data-photo
             src={slide.src}
             alt={i === 0 ? (slide.alt ?? "") : ""}
-            className="absolute max-w-none object-cover object-[65%_center]"
+            className="absolute max-w-none object-cover object-[var(--pos-m)] md:object-[var(--pos)]"
             style={
               dir === "v"
                 ? { width: `${strips * 100}%`, height: "100%", left: `${-i * 100}%`, top: 0 }
@@ -152,7 +156,7 @@ function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; 
 
 export function HeroStage({
   slides, className = "", overlay = "rgba(0,0,0,.5)", designedBg = "#111", canvasColor = "#fff",
-  accent = "#fff", aside, intervalMs = 7000, track = "rgba(255,255,255,.35)",
+  accent = "#fff", aside, intervalMs = 7000, track = "rgba(255,255,255,.35)", stackBg = "#111",
 }: Props) {
   const [cur, setCur] = useState(0);
   const root = useRef<HTMLElement>(null);
@@ -245,10 +249,16 @@ export function HeroStage({
           {s.kind === "designed" ? (
             <DesignedBg mode={s.canvas ?? "none"} color={canvasColor} bg={designedBg} active={i === cur} />
           ) : (
-            <>
-              <PhotoLayer slide={s} strips={s.reveal === "shutters" ? 8 : s.reveal === "slices" ? 6 : 1} dir={s.reveal === "slices" ? "h" : "v"} />
-              <div className="pointer-events-none absolute inset-0" style={{ background: overlay }} />
-            </>
+            <div className="absolute inset-0" style={s.topM ? { background: stackBg } : undefined}>
+              <div
+                className="absolute inset-x-0 top-0 h-[var(--top-m)] overflow-hidden md:h-full"
+                style={{ "--top-m": s.topM ?? "100%", "--pos": s.pos ?? "65% center", "--pos-m": s.posM ?? s.pos ?? "65% center" } as CSSProperties}
+              >
+                <PhotoLayer slide={s} strips={s.reveal === "shutters" ? 8 : s.reveal === "slices" ? 6 : 1} dir={s.reveal === "slices" ? "h" : "v"} />
+                <div className={`pointer-events-none absolute inset-0 ${s.topM ? "max-md:hidden" : ""}`} style={{ background: overlay }} />
+                {s.topM && <div className="pointer-events-none absolute inset-0 md:hidden" style={{ background: `linear-gradient(180deg, transparent 78%, ${stackBg} 100%)` }} />}
+              </div>
+            </div>
           )}
         </div>
       ))}

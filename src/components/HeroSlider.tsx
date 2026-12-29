@@ -45,6 +45,7 @@ function Statement({
   body,
   ctas,
   main = false,
+  stacked = false,
   meta,
 }: {
   eyebrow: string;
@@ -52,11 +53,12 @@ function Statement({
   body: string;
   ctas: ReactNode;
   main?: boolean;
+  stacked?: boolean; // phones: copy sits under the photo
   meta?: ReactNode;
 }) {
   const H = main ? "h1" : "h2";
   return (
-    <div className="container-wide flex h-full flex-col justify-center pb-14">
+    <div className={`container-wide flex h-full flex-col justify-center pb-14 ${stacked ? "max-md:justify-end" : ""}`}>
       <p data-hero-in className="mb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[#FFD147] md:mb-7">
         {eyebrow}
       </p>
@@ -109,10 +111,14 @@ function buildSlides(lang: L): HeroSlide[] {
       kind: "photo",
       src: "/images/sony-lin-design-studio-hero.webp",
       alt: zh ? "Sony Lin 在溫哥華設計工作室審閱品牌設計稿" : "Sony Lin reviewing brand work in his Vancouver design studio",
+      pos: "65% 4%",
+      posM: "82% 0%",
+      topM: "max(30%, calc(100% - 382px))",
       reveal: "diagonal",
       textFx: "lines",
       content: (
         <Statement
+          stacked
           eyebrow={zh ? "直接與我合作" : "You work with me"}
           title={zh ? <>沒有中間人。<br />{y("直接找我。")}</> : <>No middlemen.<br />{y("Just me.")}</>}
           body={
@@ -197,6 +203,7 @@ const HeroSlider = () => {
         designedBg="radial-gradient(120% 100% at 85% 30%, #34465e 0%, #243245 45%, #18212d 100%)"
         canvasColor="#FFD147"
         accent="#FFD147"
+        stackBg="#1d2836"
         intervalMs={7500}
       />
     </div>
