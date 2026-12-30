@@ -70,7 +70,7 @@ export const PrintShowcase = () => {
   const [open, setOpen] = useState<{ src: string; name: string } | null>(null);
   return (
     <>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 md:gap-y-14 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 md:gap-y-14 lg:grid-cols-5">
         {PRINTS.map((p) => (
           <figure key={p.slug} id={p.slug} className={`scroll-mt-32 ${p.wide ? "col-span-2" : ""}`}>
             <button

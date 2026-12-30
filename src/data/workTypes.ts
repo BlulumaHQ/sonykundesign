@@ -27,8 +27,8 @@ export const WORK_TYPES: { id: WorkTypeId; label: Txt; title: Txt; intro: Txt }[
     label: { en: "Print", zh: "印刷品" },
     title: { en: "Print.", zh: "印刷品。" },
     intro: {
-      en: "Brochures, posters, business cards and site signage, shown on mockups. Click any piece to see it larger.",
-      zh: "型錄、海報、名片、工地圍板，以示意圖呈現。點一下可以放大看。",
+      en: "Brochures, posters and business cards, shown on mockups. Click any piece to see it larger.",
+      zh: "型錄、海報、名片，以示意圖呈現。點一下可以放大看。",
     },
   },
   {
@@ -87,44 +87,15 @@ export const BRANDS: BrandWork[] = [
     line: { en: "The K is cut open to hold 權, from the firm's Chinese name.", zh: "K 字切開一塊，裡面放公司中文名的「權」。" },
     images: [1, 2, 3].map((n) => img(`kchen-branding-${n}`)),
   },
-  {
-    slug: "headwater", name: "Headwater",
-    what: { en: "Logo · Pattern · Brochure", zh: "Logo・底紋・型錄" },
-    line: { en: "Leaves woven into a flower, then repeated as the brand pattern.", zh: "葉子編成一朵花，再延伸成整個品牌的底紋。" },
-    images: [1, 2, 3].map((n) => img(`headwater-branding-${n}`)),
-  },
-  {
-    slug: "harmony", name: "Harmony",
-    what: { en: "Logo · Brochure", zh: "Logo・型錄" },
-    line: { en: "Four leaves meet in the middle to make an H.", zh: "四片葉子在中間交會，剛好是一個 H。" },
-    images: [1, 2, 3].map((n) => img(`harmony-branding-${n}`)),
-  },
-  {
-    slug: "ezpz-living", name: "EZPZ Living",
-    what: { en: "Logo", zh: "Logo" },
-    line: { en: "One small bird sits on the circle and leaves it open.", zh: "一隻小鳥停在圓圈上，圓就不用畫滿。" },
-    images: [1, 2, 3].map((n) => img(`ezpz-living-branding-${n}`)),
-  },
-  {
-    slug: "glenmore", name: "The Rise on the Glenmore",
-    what: { en: "Logo direction", zh: "Logo 提案方向" },
-    line: { en: "Six Gs, turned and linked into one emblem.", zh: "六個 G 轉向相連，變成一枚徽章。" },
-    tag: { en: "Concept", zh: "概念設計" },
-    images: [1, 2, 3].map((n) => img(`glenmore-branding-${n}`)),
-  },
 ];
 
-/** wide = 3:2 scene (two per row); the rest are 4:5 (four per row). */
+/** wide = 3:2 scene (two columns); the rest are 4:5 (one column). Five columns on desktop. */
 export interface PrintWork { slug: string; name: string; what: Txt; src: string; wide?: boolean }
 export const PRINTS: PrintWork[] = [
-  { slug: "headwater-brochure", name: "Headwater", what: { en: "Townhome brochure", zh: "建案型錄" }, src: img("headwater-brochure"), wide: true },
-  { slug: "harmony-brochure", name: "Harmony", what: { en: "Townhome brochure", zh: "建案型錄" }, src: img("harmony-brochure"), wide: true },
-  { slug: "presotea-remax-posters", name: "RE/MAX Team Michelle Yu, Presotea", what: { en: "Posters", zh: "海報" }, src: img("presotea-remax-posters") },
+  { slug: "gae-homes-brochure", name: "G.A.E Homes", what: { en: "Real estate brochure", zh: "地產型錄" }, src: img("gae-homes-brochure"), wide: true },
   { slug: "vancouver-wine-school-poster", name: "Vancouver Wine School", what: { en: "Bilingual poster", zh: "雙語海報" }, src: img("vancouver-wine-school-poster") },
   { slug: "carrie-travel-business-card", name: "Carrie Travel", what: { en: "Business card", zh: "名片" }, src: img("carrie-travel-business-card") },
   { slug: "pacificwest-dental-business-card", name: "Pacificwest Dental Group", what: { en: "Business card", zh: "名片" }, src: img("pacificwest-dental-business-card") },
-  { slug: "gae-homes-brochure", name: "G.A.E Homes", what: { en: "Real estate brochure", zh: "地產型錄" }, src: img("gae-homes-brochure"), wide: true },
-  { slug: "total-reliance-hoarding", name: "Total Reliance Development", what: { en: "Site hoarding", zh: "工地圍板" }, src: img("total-reliance-hoarding"), wide: true },
 ];
 
 export interface VideoWork { slug: string; name: string; what: Txt; src: string; poster: string }
