@@ -8,12 +8,62 @@ type Meta = { title: string; description: string };
 export const ROUTE_META: Record<string, { en: Meta; zh: Meta }> = {
   "/portfolio": {
     en: {
+      title: "Portfolio: Websites, Logos, Print & Apps | Sonykun Design",
+      description: "Websites, logos and branding, print, video and apps designed by Sony Lin of Sonykun Design in Vancouver, BC.",
+    },
+    zh: {
+      title: "作品集：網站、Logo、印刷與 App｜Sonykun Design 溫哥華",
+      description: "溫哥華設計師 Sony Lin 的作品：網站、Logo 與品牌、印刷品、影片和 App。",
+    },
+  },
+  "/portfolio/websites": {
+    en: {
       title: "Website Design Portfolio | Sonykun Design Vancouver",
       description: "Browse small business websites designed and built by Sonykun Design in Vancouver, BC.",
     },
     zh: {
       title: "網站設計作品集｜Sonykun Design 溫哥華",
       description: "瀏覽 Sonykun Design 在溫哥華為中小企業設計並建置的網站作品。",
+    },
+  },
+  "/portfolio/branding": {
+    en: {
+      title: "Logo & Branding Portfolio | Sonykun Design Vancouver",
+      description: "Logos and brand identities for clinics, restaurants, builders and real estate companies, designed by Sonykun Design in Vancouver.",
+    },
+    zh: {
+      title: "Logo 與品牌設計作品｜Sonykun Design 溫哥華",
+      description: "Sonykun Design 為診所、餐飲、營建和地產公司設計的 Logo 與品牌識別。",
+    },
+  },
+  "/portfolio/print": {
+    en: {
+      title: "Print Design Portfolio: Brochures, Posters, Cards | Sonykun Design",
+      description: "Brochures, posters and business cards designed by Sonykun Design in Vancouver, in English and Chinese.",
+    },
+    zh: {
+      title: "印刷設計作品：型錄、海報、名片｜Sonykun Design",
+      description: "Sonykun Design 在溫哥華設計的型錄、海報與名片，中英文都做。",
+    },
+  },
+  "/portfolio/video": {
+    en: {
+      title: "Website Video Portfolio | Sonykun Design Vancouver",
+      description: "Short vertical videos that show small business websites in motion, made by Sonykun Design in Vancouver.",
+    },
+    zh: {
+      title: "網站短影片作品｜Sonykun Design 溫哥華",
+      description: "Sonykun Design 把小商家網站做成直式短影片。",
+    },
+  },
+  "/portfolio/apps": {
+    en: {
+      title: "App Design Portfolio | Sonykun Design Vancouver",
+      description: "Apps designed and built by Sony Lin, from the icon to every screen: homework, dinner planning, travel and more.",
+    },
+    zh: {
+      title: "App 設計作品｜Sonykun Design 溫哥華",
+      description: "Sony Lin 自己設計和開發的 App：功課、晚餐規劃、旅行等。",
     },
   },
   "/quote": {

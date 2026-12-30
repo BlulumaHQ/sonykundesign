@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：wrangler.jsonc、netlify.toml、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-30：作品集改成依類型分頁（網站、Logo 與品牌、印刷品、影片、App），`/portfolio` 變總覽，網站清單搬到 `/portfolio/websites`；非網站作品放 `src/data/workTypes.ts`（Sony：「把以前的 branding logo、名片、海報、影片、apps 都要想辦法加進去」）。不連到 bluluma.com；Carrie Travel 名片的個人聯絡資料已抹掉。分支 portfolio-by-type，等 Sony 看過再上線。
 - 2026-12-24：Turnstile 改為送出時等驗證完成；需要勾選時提醒訪客先勾。
 - 2026-12-24：表單加 Turnstile（只驗證送出，不擋 Google 與 AI 爬蟲）；可疑的送出不自動回信，改寄「疑似垃圾」信給 Sony，避免誤殺真客人。
 - 2026-12-23：上線檢查加「爬蟲讀得到正文」：看原始 HTML，不看跑完 JavaScript 的畫面，沒有主標題或正文就是紅燈。（正文本身 12/18 已修好）

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,9 +12,18 @@ import { PortfolioProjectContent } from "@/pages/ProjectDetail";
 import { feedCategories, feedItemCategories, paginatePortfolio, resolvePortfolioPath, usePortfolioFeed } from "@/lib/portfolioFeed";
 import { categoryZhLookup } from "@/lib/feedLabels";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { WorkTypeBody, WorkTypeIndex } from "@/components/WorkShowcase";
+import { WORK_TYPES, workType } from "@/data/workTypes";
+import { ROUTE_META } from "@/lib/seoRoutes";
+import { selectHomepageProjects } from "@/lib/homepagePortfolio";
 
 const Work = () => {
-  const { category: segment, page: pageParam } = useParams();
+  const { category: rawSegment, page: pageParam } = useParams();
+  // Kinds of work (/portfolio/branding, /print …) are resolved before CMS categories and projects.
+  const type = workType(rawSegment);
+  const craft = type && type.id !== "websites" ? type : null;
+  const overview = !rawSegment && pageParam === undefined;
+  const segment = type ? undefined : rawSegment;
   const navigate = useNavigate();
   const { items, loading, error } = usePortfolioFeed();
   const { lang } = useLanguage();
@@ -25,15 +34,26 @@ const Work = () => {
   const category = resolved.kind === "list" ? resolved.category : null;
   const filtered = category ? items.filter((item) => feedItemCategories(item).includes(category.name)) : items;
   const pagination = paginatePortfolio(filtered, pageParam);
-  const base = category ? `/portfolio/${category.slug}` : "/portfolio";
+  const base = category ? `/portfolio/${category.slug}` : "/portfolio/websites";
+  const samples = useMemo(() => selectHomepageProjects(items, 6, () => 0.5), [items]);
   const pageUrl = (page: number) => (page === 1 ? base : `${base}/page/${page}`);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [segment, pageParam]);
+    // Homepage cards link to one project on a type page (#slug).
+    const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [rawSegment, pageParam]);
 
   const listTitle = resolved.kind === "list" ? (category ? catLabel(category.name, lang) : "") : null;
   useEffect(() => {
+    if ((type || overview) && pagination.page === 1) {
+      // Same source as the pre-rendered HTML.
+      const m = ROUTE_META[type ? `/portfolio/${type.id}` : "/portfolio"][lang];
+      document.title = m.title;
+      document.head.querySelector('meta[name="description"]')?.setAttribute("content", m.description);
+      return;
+    }
     if (listTitle === null || loading) return;
     const pageSuffix = pagination.page > 1 ? (zh ? `（第 ${pagination.page} 頁）` : ` — Page ${pagination.page}`) : "";
     // Keep in sync with scripts/prerenderPlugin.ts (portfolioPages).
@@ -55,9 +75,9 @@ const Work = () => {
     document.head.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.head.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
     document.head.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
-  }, [listTitle, loading, pagination.page, filtered.length, items.length, zh]);
+  }, [listTitle, loading, pagination.page, filtered.length, items.length, zh, lang, type, overview]);
 
-  const invalid =
+  const invalid = craft ? pageParam !== undefined :
     !loading &&
     !error &&
     (resolved.kind === "not-found" || (resolved.kind === "detail" && pageParam !== undefined) || !pagination.valid);
@@ -77,7 +97,7 @@ const Work = () => {
     );
   }
 
-  const heroTitle = category ? `${catLabel(category.name, lang)}${zh ? "" : "."}` : zh ? "作品集。" : "Portfolio.";
+  const heroTitle = type ? type.title[lang] : category ? `${catLabel(category.name, lang)}${zh ? "" : "."}` : zh ? "作品集。" : "Portfolio.";
   const sideLink = (active: boolean) =>
     `flex items-baseline justify-between gap-3 text-left text-sm py-2.5 border-t border-border transition-colors ${
       active ? "text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
@@ -109,7 +129,13 @@ const Work = () => {
                   <span aria-current="page" className="text-foreground">{catLabel(category.name, lang)}</span>
                 </>
               )}
-              {!loading && (
+              {type && (
+                <>
+                  <span aria-hidden="true">/</span>
+                  <span aria-current="page" className="text-foreground">{type.label[lang]}</span>
+                </>
+              )}
+              {!loading && !craft && !overview && (
                 <span className="ml-auto hidden md:inline">
                   {filtered.length} {zh ? "個專案" : "projects"}
                 </span>
@@ -125,10 +151,19 @@ const Work = () => {
                 ? zh
                   ? "這個作品或分類不存在，請瀏覽全部作品。"
                   : "This project or category doesn't exist. Browse all projects instead."
-                : zh
-                  ? "依產業瀏覽 Sonykun Design 的所有客戶網站。每張卡片都可以在預覽窗內捲動完整首頁。"
-                  : "Browse every Sonykun Design client website by industry. Scroll the full homepage inside each preview window."}
+                : type
+                  ? type.intro[lang]
+                  : overview
+                    ? zh
+                      ? "網站、Logo、印刷品、影片、App，每一件都由我親自設計。"
+                      : "Websites, logos, print, video and apps. Every piece is designed by me."
+                    : WORK_TYPES[0].intro[lang]}
             </p>
+            {!invalid && (
+              <div className="mt-12 md:mt-16">
+                <WorkTypeIndex active={type?.id ?? (overview ? null : "websites")} websites={loading || error ? null : items.length} />
+              </div>
+            )}
             {invalid && (
               <Link
                 to="/portfolio"
@@ -140,7 +175,41 @@ const Work = () => {
           </div>
         </section>
 
-        {!invalid && (
+        {!invalid && craft && (
+          <section className="pb-28 md:pb-40 border-t border-border pt-12 md:pt-20">
+            <div className="container-wide"><WorkTypeBody type={craft.id} /></div>
+          </section>
+        )}
+
+        {!invalid && overview &&
+          WORK_TYPES.map((t) => (
+            <section key={t.id} className="border-t border-border py-16 md:py-24">
+              <div className="container-wide">
+                <div className="mb-10 md:mb-14 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+                  <div>
+                    <h2 className="heading-section">{t.label[lang]}</h2>
+                    <p className="mt-4 max-w-xl text-base leading-[1.65] text-muted-foreground">{t.intro[lang]}</p>
+                  </div>
+                  <Link to={`/portfolio/${t.id}`} className="text-sm font-medium border-b-2 border-[hsl(var(--cta))] pb-1 hover:border-foreground transition-colors">
+                    {zh ? `看全部${t.label.zh}` : "See all"} →
+                  </Link>
+                </div>
+                {t.id !== "websites" ? (
+                  <WorkTypeBody type={t.id} limit={3} />
+                ) : error ? (
+                  <p role="status" className="py-8 text-muted-foreground">{zh ? "無法載入作品，請稍後再試。" : "Unable to load portfolio. Please try again later."}</p>
+                ) : (
+                  <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" aria-busy={loading}>
+                    {loading
+                      ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="aspect-[4/5]" />)
+                      : samples.map((item) => <FeedPortfolioCard key={item.id} item={item} />)}
+                  </div>
+                )}
+              </div>
+            </section>
+          ))}
+
+        {!invalid && !craft && !overview && (
           <section className="pb-32 md:pb-48 border-t border-border pt-12 md:pt-16">
             <div className="container-wide">
               {error ? (
@@ -157,10 +226,10 @@ const Work = () => {
                       </span>
                       <select
                         value={category?.slug ?? ""}
-                        onChange={(e) => navigate(e.target.value ? `/portfolio/${e.target.value}` : "/portfolio")}
+                        onChange={(e) => navigate(e.target.value ? `/portfolio/${e.target.value}` : "/portfolio/websites")}
                         className="w-full h-12 px-4 border border-border bg-background text-sm rounded-none"
                       >
-                        <option value="">{zh ? `全部作品（${items.length}）` : `All projects (${items.length})`}</option>
+                        <option value="">{zh ? `全部網站（${items.length}）` : `All websites (${items.length})`}</option>
                         {categories.map((c) => (
                           <option key={c.slug} value={c.slug}>
                             {catLabel(c.name, lang)} ({c.count})
@@ -177,8 +246,8 @@ const Work = () => {
                           {zh ? "產業" : "Industries"}
                         </p>
                         <nav className="flex flex-col border-b border-border">
-                          <Link to="/portfolio" aria-current={!category ? "page" : undefined} className={sideLink(!category)}>
-                            <span>{zh ? "全部作品" : "All projects"}</span>
+                          <Link to="/portfolio/websites" aria-current={!category ? "page" : undefined} className={sideLink(!category)}>
+                            <span>{zh ? "全部網站" : "All websites"}</span>
                             <span className="text-[11px] tabular-nums">{items.length}</span>
                           </Link>
                           {categories.map((c) => (
