@@ -18,8 +18,8 @@ export const WORK_TYPES: { id: WorkTypeId; label: Txt; title: Txt; intro: Txt }[
     label: { en: "Logo & Branding", zh: "Logo 與品牌" },
     title: { en: "Logo & Branding.", zh: "Logo 與品牌。" },
     intro: {
-      en: "A logo has to work on a sign, a card and a tote bag. Here is how mine hold up. Signs and merchandise are shown as mockups.",
-      zh: "Logo 要放在招牌、名片、提袋上都好看才算數。招牌和周邊以示意圖呈現。",
+      en: "A logo has to work on a sign, a card and a book cover. Here is how mine hold up, shown on mockups.",
+      zh: "Logo 要放在招牌、名片、封面上都好看才算數。以下以示意圖呈現。",
     },
   },
   {
@@ -27,8 +27,8 @@ export const WORK_TYPES: { id: WorkTypeId; label: Txt; title: Txt; intro: Txt }[
     label: { en: "Print", zh: "印刷品" },
     title: { en: "Print.", zh: "印刷品。" },
     intro: {
-      en: "Brochures, posters and business cards, shown whole. Click any piece to see it larger.",
-      zh: "型錄、海報、名片，整張完整呈現。點一下可以放大看。",
+      en: "Brochures, posters, business cards and site signage, shown on mockups. Click any piece to see it larger.",
+      zh: "型錄、海報、名片、工地圍板，以示意圖呈現。點一下可以放大看。",
     },
   },
   {
@@ -55,7 +55,7 @@ export const workType = (id?: string) => WORK_TYPES.find((t) => t.id === id) ?? 
 
 const img = (name: string) => `/images/work/${name}.webp`;
 
-export interface BrandWork { slug: string; name: string; what: Txt; line: Txt; images: string[]; wide?: boolean; tag?: Txt }
+export interface BrandWork { slug: string; name: string; what: Txt; line: Txt; images: string[]; tag?: Txt }
 export const BRANDS: BrandWork[] = [
   {
     slug: "accuqi", name: "AccuQi Wellness",
@@ -88,32 +88,43 @@ export const BRANDS: BrandWork[] = [
     images: [1, 2, 3].map((n) => img(`kchen-branding-${n}`)),
   },
   {
-    slug: "elegant-golden", name: "Elegant Golden",
-    what: { en: "Logo directions", zh: "Logo 提案方向" },
-    line: { en: "One mark, two typefaces: script or serif.", zh: "同一個圖案，配兩種字體比較。" },
+    slug: "headwater", name: "Headwater",
+    what: { en: "Logo · Pattern · Brochure", zh: "Logo・底紋・型錄" },
+    line: { en: "Leaves woven into a flower, then repeated as the brand pattern.", zh: "葉子編成一朵花，再延伸成整個品牌的底紋。" },
+    images: [1, 2, 3].map((n) => img(`headwater-branding-${n}`)),
+  },
+  {
+    slug: "harmony", name: "Harmony",
+    what: { en: "Logo · Brochure", zh: "Logo・型錄" },
+    line: { en: "Four leaves meet in the middle to make an H.", zh: "四片葉子在中間交會，剛好是一個 H。" },
+    images: [1, 2, 3].map((n) => img(`harmony-branding-${n}`)),
+  },
+  {
+    slug: "ezpz-living", name: "EZPZ Living",
+    what: { en: "Logo", zh: "Logo" },
+    line: { en: "One small bird sits on the circle and leaves it open.", zh: "一隻小鳥停在圓圈上，圓就不用畫滿。" },
+    images: [1, 2, 3].map((n) => img(`ezpz-living-branding-${n}`)),
+  },
+  {
+    slug: "glenmore", name: "The Rise on the Glenmore",
+    what: { en: "Logo direction", zh: "Logo 提案方向" },
+    line: { en: "Six Gs, turned and linked into one emblem.", zh: "六個 G 轉向相連，變成一枚徽章。" },
     tag: { en: "Concept", zh: "概念設計" },
-    images: [1, 2].map((n) => img(`elegant-golden-logo-${n}`)), wide: true,
+    images: [1, 2, 3].map((n) => img(`glenmore-branding-${n}`)),
   },
 ];
 
-export interface PrintWork { slug: string; name: string; what: Txt; images: { src: string; w: number; h: number }[] }
+/** wide = 3:2 scene (two per row); the rest are 4:5 (four per row). */
+export interface PrintWork { slug: string; name: string; what: Txt; src: string; wide?: boolean }
 export const PRINTS: PrintWork[] = [
-  {
-    slug: "gae-homes", name: "G.A.E Homes", what: { en: "Real estate brochure", zh: "建案型錄" },
-    images: [{ src: img("gae-homes-brochure-1"), w: 1800, h: 695 }, { src: img("gae-homes-brochure-2"), w: 1400, h: 541 }, { src: img("gae-homes-brochure-3"), w: 1400, h: 541 }],
-  },
-  {
-    slug: "vancouver-wine-school", name: "Vancouver Wine School", what: { en: "Bilingual poster", zh: "雙語海報" },
-    images: [{ src: img("vancouver-wine-school-poster"), w: 1100, h: 2299 }],
-  },
-  {
-    slug: "carrie-travel", name: "Carrie Travel", what: { en: "Business card", zh: "名片" },
-    images: [{ src: img("carrie-travel-business-card"), w: 1500, h: 1042 }],
-  },
-  {
-    slug: "pacificwest-dental", name: "Pacificwest Dental Group", what: { en: "Business card", zh: "名片" },
-    images: [{ src: img("pacificwest-dental-business-card"), w: 1200, h: 686 }],
-  },
+  { slug: "headwater-brochure", name: "Headwater", what: { en: "Townhome brochure", zh: "建案型錄" }, src: img("headwater-brochure"), wide: true },
+  { slug: "harmony-brochure", name: "Harmony", what: { en: "Townhome brochure", zh: "建案型錄" }, src: img("harmony-brochure"), wide: true },
+  { slug: "presotea-remax-posters", name: "RE/MAX Team Michelle Yu, Presotea", what: { en: "Posters", zh: "海報" }, src: img("presotea-remax-posters") },
+  { slug: "vancouver-wine-school-poster", name: "Vancouver Wine School", what: { en: "Bilingual poster", zh: "雙語海報" }, src: img("vancouver-wine-school-poster") },
+  { slug: "carrie-travel-business-card", name: "Carrie Travel", what: { en: "Business card", zh: "名片" }, src: img("carrie-travel-business-card") },
+  { slug: "pacificwest-dental-business-card", name: "Pacificwest Dental Group", what: { en: "Business card", zh: "名片" }, src: img("pacificwest-dental-business-card") },
+  { slug: "gae-homes-brochure", name: "G.A.E Homes", what: { en: "Real estate brochure", zh: "地產型錄" }, src: img("gae-homes-brochure"), wide: true },
+  { slug: "total-reliance-hoarding", name: "Total Reliance Development", what: { en: "Site hoarding", zh: "工地圍板" }, src: img("total-reliance-hoarding"), wide: true },
 ];
 
 export interface VideoWork { slug: string; name: string; what: Txt; src: string; poster: string }

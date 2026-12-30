@@ -10,7 +10,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 /** Work-type tabs. Websites come from the CMS; the other kinds from src/data/workTypes.ts. */
 const CRAFT: Record<Exclude<WorkTypeId, "websites">, { key: string; name: string; what: { en: string; zh: string }; src: string; bg?: string; whole?: boolean; hash?: boolean }[]> = {
   branding: BRANDS.slice(0, 4).map((b) => ({ key: b.slug, name: b.name, what: b.what, src: b.images[0], hash: true })),
-  print: PRINTS.map((p) => ({ key: p.slug, name: p.name, what: p.what, src: p.images[0].src, whole: true })),
+  print: PRINTS.filter((p) => !p.wide).map((p) => ({ key: p.slug, name: p.name, what: p.what, src: p.src, hash: true })),
   video: VIDEOS.map((v) => ({ key: v.slug, name: v.name, what: v.what, src: v.poster })),
   apps: APPS.slice(0, 4).map((a) => ({ key: a.slug, name: a.name, what: a.line, src: a.screens[0], bg: a.bg, whole: true, hash: true })),
 };

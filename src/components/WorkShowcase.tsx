@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useLanguage } from "@/i18n/LanguageContext";
 import {
   APPS, BRANDS, PRINTS, TYPE_COUNTS, VIDEOS, WORK_TYPES, appIcon,
-  type AppWork, type BrandWork, type PrintWork, type WorkTypeId,
+  type AppWork, type BrandWork, type WorkTypeId,
 } from "@/data/workTypes";
 
 /** Big type index: the page's main way to move between kinds of work. */
@@ -50,21 +50,13 @@ const BrandRow = ({ item, flip }: { item: BrandWork; flip: boolean }) => {
   return (
     <article id={item.slug} className="scroll-mt-32 grid gap-6 lg:grid-cols-12 lg:gap-10 py-10 md:py-14 border-t border-border first:border-t-0 first:pt-0">
       <div className={`lg:col-span-3 lg:self-end ${flip ? "lg:order-2" : ""}`}>{text}</div>
-      {item.wide ? (
-        <div className="lg:col-span-9 grid gap-2 md:gap-3 sm:grid-cols-2">
-          {item.images.map((src, i) => (
-            <img key={src} src={src} width={1200} height={840} loading="lazy" decoding="async" alt={`${item.name} logo direction ${i + 1}`} className="block h-auto w-full" />
-          ))}
-        </div>
-      ) : (
         <div className="lg:col-span-9 grid grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3">
           {item.images.map((src, i) => (
             <div key={src} className={`overflow-hidden bg-muted ${i === 0 ? "col-span-2 lg:col-span-1" : ""}`}>
-              <img src={src} width={900} height={1125} loading="lazy" decoding="async" alt={`${item.name} brand identity ${i + 1}`} className="block h-auto w-full transition-transform duration-700 ease-out motion-safe:hover:scale-[1.03]" />
+              <img src={src} width={960} height={1200} loading="lazy" decoding="async" alt={`${item.name} brand identity ${i + 1}`} className="block h-auto w-full transition-transform duration-700 ease-out motion-safe:hover:scale-[1.03]" />
             </div>
           ))}
         </div>
-      )}
     </article>
   );
 };
@@ -76,44 +68,25 @@ export const BrandingShowcase = ({ limit }: { limit?: number }) => (
 export const PrintShowcase = () => {
   const { lang } = useLanguage();
   const [open, setOpen] = useState<{ src: string; name: string } | null>(null);
-  const piece = (p: PrintWork, i: number) => {
-    const im = p.images[i];
-    return (
-      <button
-        key={im.src}
-        type="button"
-        onClick={() => setOpen({ src: im.src, name: p.name })}
-        aria-label={`${lang === "zh" ? "放大" : "Enlarge"}: ${p.name} ${i + 1}`}
-        className="block w-full cursor-zoom-in shadow-[0_18px_40px_-18px_hsl(var(--foreground)/0.45)] transition-transform duration-300 motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
-      >
-        <img src={im.src} width={im.w} height={im.h} loading="lazy" decoding="async" alt={`${p.name} ${p.what.en.toLowerCase()} ${i + 1}`} className="block h-auto w-full" />
-      </button>
-    );
-  };
-  const cap = (p: PrintWork) => (
-    <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-      <h3 className="font-display font-bold text-[17px] md:text-[19px] tracking-[-0.02em]">{p.name}</h3>
-      <p className="text-sm text-muted-foreground">{p.what[lang]}</p>
-    </div>
-  );
-  const [brochure, poster, ...cards] = PRINTS;
   return (
     <>
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-16">
-        <div className="lg:col-span-12">
-          <div className="grid gap-3 md:gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2">{piece(brochure, 0)}</div>
-            {piece(brochure, 1)}
-            {piece(brochure, 2)}
-          </div>
-          {cap(brochure)}
-        </div>
-        <div className="lg:col-span-5">
-          <div className="mx-auto max-w-[420px] lg:max-w-none">{piece(poster, 0)}{cap(poster)}</div>
-        </div>
-        <div className="lg:col-span-7 grid content-between gap-12">
-          {cards.map((p) => <div key={p.slug}>{piece(p, 0)}{cap(p)}</div>)}
-        </div>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 md:gap-y-14 lg:grid-cols-4">
+        {PRINTS.map((p) => (
+          <figure key={p.slug} id={p.slug} className={`scroll-mt-32 ${p.wide ? "col-span-2" : ""}`}>
+            <button
+              type="button"
+              onClick={() => setOpen({ src: p.src, name: p.name })}
+              aria-label={`${lang === "zh" ? "放大" : "Enlarge"}: ${p.name}`}
+              className="block w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+            >
+              <img src={p.src} width={p.wide ? 1536 : 1120} height={p.wide ? 1024 : 1400} loading="lazy" decoding="async" alt={`${p.name} ${p.what.en.toLowerCase()}`} className="block h-auto w-full transition-transform duration-700 ease-out motion-safe:hover:scale-[1.03]" />
+            </button>
+            <figcaption className="mt-4">
+              <h3 className="font-display font-bold text-[15px] md:text-[18px] leading-[1.3] tracking-[-0.02em]">{p.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{p.what[lang]}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
       <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
         <DialogContent className="max-w-[94vw] w-auto max-h-[94vh] overflow-auto border-0 p-3 sm:p-4">
