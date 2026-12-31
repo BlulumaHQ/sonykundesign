@@ -17,6 +17,7 @@ import NotFound from "@/pages/NotFound";
 import ThankYou from "@/pages/ThankYou";
 import RichmondWebDesign from "@/pages/RichmondWebDesign";
 import WebsiteGuide from "@/pages/WebsiteGuide";
+import { InsightArticle, InsightsIndex } from "@/pages/Insights";
 
 const wrap = (el: JSX.Element) => <PageTransition>{el}</PageTransition>;
 
@@ -43,6 +44,8 @@ const AnimatedRoutes = () => {
         <Route path="/website-design-richmond-bc" element={wrap(<RichmondWebDesign />)} />
         <Route path="/website-guide" element={wrap(<WebsiteGuide />)} />
         <Route path="/website-guide/:slug" element={wrap(<WebsiteGuide />)} />
+        <Route path="/insights" element={wrap(<InsightsIndex />)} />
+        <Route path="/insights/:slug" element={wrap(<InsightArticle />)} />
         <Route path="/craigslist" element={wrap(<Craigslist />)} />
         <Route path="/privacy" element={wrap(<Privacy />)} />
         <Route path="/terms" element={wrap(<Terms />)} />

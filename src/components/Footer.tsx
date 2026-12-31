@@ -117,6 +117,7 @@ const Footer = () => {
                 <li><Link to="/case-study" className="text-white/80 hover:text-white transition">{t(translations.nav.workCaseStudy, lang)}</Link></li>
                 <li><Link to="/pricing" className="text-white/80 hover:text-white transition">{t(translations.nav.pricing, lang)}</Link></li>
                 <li><Link to="/quote" className="text-white/80 hover:text-white transition">{isZh ? "即時報價" : "Instant quote"}</Link></li>
+                <li><Link to="/insights" className="text-white/80 hover:text-white transition">{isZh ? "文章" : "Insights"}</Link></li>
                 <li><Link to="/contact" className="text-white/80 hover:text-white transition">{t(translations.nav.contact, lang)}</Link></li>
               </ul>
             </div>

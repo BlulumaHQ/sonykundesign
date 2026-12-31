@@ -1,5 +1,7 @@
 // Route titles/descriptions shared by SiteHead (runtime) and the build-time
 // pre-render (scripts/prerenderPlugin.ts). Keep free of "@/..." imports.
+import { INSIGHTS_META, insights } from "../data/insights";
+
 export const SITE = "https://sonykundesign.com";
 
 type Meta = { title: string; description: string };
@@ -66,6 +68,10 @@ export const ROUTE_META: Record<string, { en: Meta; zh: Meta }> = {
       description: "Sony Lin 自己設計和開發的 App：功課、晚餐規劃、旅行等。",
     },
   },
+  "/insights": INSIGHTS_META,
+  ...Object.fromEntries(
+    insights.map((a) => [`/insights/${a.slug}`, { en: { title: a.en.seoTitle, description: a.en.description }, zh: { title: a.zh.seoTitle, description: a.zh.description } }]),
+  ),
   "/quote": {
     en: {
       title: "Instant Website & Logo Quote | Sonykun Design Vancouver",

@@ -37,6 +37,7 @@ Hosting: free hosting on Sonykun's platform (client owns the files and can move 
 - [Home](https://sonykundesign.com/)
 - [Services](https://sonykundesign.com/services): website design, logo design, brand identity and bundles.
 - [Pricing](https://sonykundesign.com/pricing): full CAD price list.
+- [Insights](https://sonykundesign.com/insights): website advice for small business owners, e.g. [5 things your small business website needs](https://sonykundesign.com/insights/small-business-website-checklist).
 - [Portfolio](https://sonykundesign.com/portfolio): small business websites designed and built by Sonykun Design.
 - [Case Studies](https://sonykundesign.com/case-study): the problem, the approach and the result.
 - [Contact](https://sonykundesign.com/contact)

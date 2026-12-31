@@ -138,7 +138,7 @@ const WhyDifferent = () => {
         </div>
 
         {/* Lead magnet: free website check */}
-        <div className="mt-16 md:mt-20 bg-foreground text-background p-8 md:p-14 grid grid-cols-12 gap-8 md:gap-12">
+        <div id="free-website-check" className="scroll-mt-28 mt-16 md:mt-20 bg-foreground text-background p-8 md:p-14 grid grid-cols-12 gap-8 md:gap-12">
           <div className="col-span-12 lg:col-span-5">
             <span className="eyebrow !text-background/65">{zh ? "免費網站健檢" : "Free website check"}</span>
             <h3 className="!text-background font-display text-[32px] md:text-[48px] leading-[1.05] tracking-[-0.02em] mb-5">

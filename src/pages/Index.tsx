@@ -36,6 +36,15 @@ const Index = () => {
   const c = homeContent;
   const root = useRef<HTMLDivElement>(null);
 
+  // Links such as /#free-website-check: go to that section once the page has laid out.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ block: "start" });
+    const timers = [400, 1200].map((ms) => window.setTimeout(go, ms));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
 
   // GSAP scroll choreography: pinned philosophy,
   // and horizontal capabilities ribbon.

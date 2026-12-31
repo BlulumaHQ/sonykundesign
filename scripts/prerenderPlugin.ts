@@ -14,6 +14,7 @@ import { pageMeta, pageMetaZh, homeContent, servicesContent, pricingContent, loc
 import { HREFLANG, localizePath, type UrlLang as Lang, type UrlLocale } from "../src/lib/locale";
 import * as OpenCC from "opencc-js/t2cn";
 import { richmondContent, richmondMeta } from "../src/data/richmondPage";
+import { insights } from "../src/data/insights";
 import { GUIDE_BASE, guideHub, guideIndustries, plainHeading } from "../src/data/websiteGuide";
 
 const CMS_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co";
@@ -155,7 +156,24 @@ function staticPages(root: string): Page[] {
     );
     for (const [p, m] of Object.entries(ROUTE_META)) {
       if (NOINDEX.has(p)) continue;
-      pages.push({ path: p, lang, ...m[lang], priority: p === "/portfolio" ? 0.9 : p === "/contact" ? 0.8 : 0.4 });
+      const post = insights.find((a) => p === `/insights/${a.slug}`);
+      if (post) {
+        const image = `${SITE}${post.cover.src}`;
+        const home = { name: lang === "zh" ? "首頁" : "Home", path: "/" };
+        pages.push({
+          path: p, lang, ...m[lang], priority: 0.7, image, lastmod: post.date,
+          jsonLd: [
+            {
+              "@type": "BlogPosting", headline: post[lang].title, description: post[lang].description, image,
+              datePublished: post.date, dateModified: post.date, inLanguage: HREFLANG[lang], mainEntityOfPage: abs(p, lang),
+              author: { "@type": "Person", name: "Sony Lin", url: SITE }, publisher: { "@type": "Organization", name: "Sonykun Design", url: SITE },
+            },
+            crumbs(lang, [home, { name: lang === "zh" ? "文章" : "Insights", path: "/insights" }, { name: post[lang].title, path: p }]),
+          ],
+        });
+        continue;
+      }
+      pages.push({ path: p, lang, ...m[lang], priority: p === "/portfolio" ? 0.9 : p === "/contact" ? 0.8 : p === "/insights" ? 0.6 : 0.4 });
     }
   }
   pages.push(...guidePages());
