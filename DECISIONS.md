@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：wrangler.jsonc、netlify.toml、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-31：Logo 與品牌頁加入 Kaolin（Sony 自己的白卡品牌，三張灰色混凝土場景）。Sony：「畫一些作品牆，放到該放的公司去」。
 - 2026-12-31：〈5 件事〉文章封面改用 Sony 本人在工作室的照片（文章用「I」寫，原本的髮廊老闆會被當成作者）。Sony 同意。
 - 2026-12-31：新增 /insights 文章區（英／繁／简）和第一篇〈5 things your small business website needs this year〉；入口在頁尾，首頁健檢表單加錨點 #free-website-check。Sony 通過內容和配圖後同意發佈。
 - 2026-12-30：Logo 與印刷品不直接放舊檔，一律用最新的灰色混凝土寫實場景重新呈現（真 logo、真版面合成）。原因：舊檔太久。決定：Sony。Elegant Golden（概念稿）先不放。

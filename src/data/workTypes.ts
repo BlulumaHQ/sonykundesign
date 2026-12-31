@@ -58,6 +58,12 @@ const img = (name: string) => `/images/work/${name}.webp`;
 export interface BrandWork { slug: string; name: string; what: Txt; line: Txt; images: string[]; tag?: Txt }
 export const BRANDS: BrandWork[] = [
   {
+    slug: "kaolin", name: "Kaolin",
+    what: { en: "Name · Logo · Website", zh: "命名・Logo・網站" },
+    line: { en: "A white-card brand. The K and the l are cut like sheets of thick paper seen from the edge.", zh: "專做白色名片的品牌。K 和 l 都切了一刀，像從側面看一張厚紙。" },
+    images: [1, 2, 3].map((n) => img(`kaolin-branding-${n}`)),
+  },
+  {
     slug: "accuqi", name: "AccuQi Wellness",
     what: { en: "Logo · Signage · Brand guide", zh: "Logo・招牌・品牌手冊" },
     line: { en: "A Q that turns into an open hand.", zh: "字母 Q 的尾巴，是一隻張開的手。" },
