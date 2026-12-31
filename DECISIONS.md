@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：wrangler.jsonc、netlify.toml、AGENTS.md 與 git commit 訊息。
 
+- 2026-12-31：〈5 件事〉文章封面改用 Sony 本人在工作室的照片（文章用「I」寫，原本的髮廊老闆會被當成作者）。Sony 同意。
 - 2026-12-31：新增 /insights 文章區（英／繁／简）和第一篇〈5 things your small business website needs this year〉；入口在頁尾，首頁健檢表單加錨點 #free-website-check。Sony 通過內容和配圖後同意發佈。
 - 2026-12-30：Logo 與印刷品不直接放舊檔，一律用最新的灰色混凝土寫實場景重新呈現（真 logo、真版面合成）。原因：舊檔太久。決定：Sony。Elegant Golden（概念稿）先不放。
 - 2026-12-30：作品集改成依類型分頁（網站、Logo 與品牌、印刷品、影片、App），`/portfolio` 變總覽，網站清單搬到 `/portfolio/websites`；非網站作品放 `src/data/workTypes.ts`（Sony：「把以前的 branding logo、名片、海報、影片、apps 都要想辦法加進去」）。不連到 bluluma.com；Carrie Travel 名片的個人聯絡資料已抹掉。分支 portfolio-by-type，等 Sony 看過再上線。

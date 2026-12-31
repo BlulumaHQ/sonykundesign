@@ -67,7 +67,7 @@ export const InsightArticle = () => {
           <div className="container-wide">
             <p className="text-sm text-muted-foreground"><Link to="/insights" className="underline underline-offset-4 hover:text-foreground">{zh ? "文章" : "Insights"}</Link> / {day(a.date, zh)}</p>
             <h1 className="heading-section max-w-5xl mt-5">{c.title}</h1>
-            <img src={a.cover.src} width={a.cover.w} height={a.cover.h} alt={a.cover.alt[zh ? "zh" : "en"]} className="w-full h-auto max-h-[720px] object-cover mt-10 md:mt-14" />
+            <img src={a.cover.src} width={a.cover.w} height={a.cover.h} alt={a.cover.alt[zh ? "zh" : "en"]} className="w-full h-auto max-h-[720px] object-cover object-[50%_5%] mt-10 md:mt-14" />
           </div>
           <div className="mx-auto max-w-[720px] px-6 pt-12 md:pt-16 pb-24 md:pb-32">
             {c.blocks.map((b, i) => <Body key={i} b={b} />)}

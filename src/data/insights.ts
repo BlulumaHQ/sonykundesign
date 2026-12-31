@@ -26,14 +26,11 @@ export const insights: Insight[] = [
     slug: "small-business-website-checklist",
     date: "2026-12-31",
     cover: {
-  "src": "/images/insights/salon-owner-checking-website-on-phone.webp",
-  "w": 1536,
-  "h": 1024,
-  "alt": {
-    "en": "A salon owner checking his website on his phone before opening",
-    "zh": "髮廊老闆開店前用手機檢查自己的網站"
-  }
-},
+      src: "/images/sony-lin-design-studio-hero.webp",
+      w: 1536,
+      h: 1024,
+      alt: { en: "Sony Lin reviewing brand work in his Vancouver design studio", zh: "Sony Lin 在溫哥華設計工作室審閱品牌設計稿" },
+    },
     en: {
   "title": "5 things your small business website needs this year",
   "seoTitle": "5 Things Your Small Business Website Needs This Year | Sonykun Design",
