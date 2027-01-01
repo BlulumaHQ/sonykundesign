@@ -811,7 +811,7 @@ export const pricingContent = {
       { title: { en: "Business Card", zh: "名片" }, price: "$150", body: { en: "Double-sided business card design with 3 design concepts and print-ready files.", zh: "雙面名片設計，3 個設計提案，附印刷檔。" } },
       { title: { en: "Stationery Set", zh: "文具組" }, price: "$275", body: { en: "Business card, letterhead and envelope design for professional brand stationery.", zh: "名片、信紙與信封設計，打造專業品牌文具。" } },
       { title: { en: "Flyer / Poster", zh: "傳單 / 海報" }, price: "$275", body: { en: "Print-ready flyer or poster design for promotions, marketing or events.", zh: "促銷、行銷或活動用的傳單或海報設計，附印刷檔。" } },
-      { title: { en: "Brochure (up to 12 pages)", zh: "型錄（最多 12 頁）" }, price: "$1,200", body: { en: "Corporate brochure design including layout and typography. Additional pages $100 each.", zh: "企業型錄設計，含排版與字體。額外頁數每頁 $100。" } },
+      { title: { en: "Brochure (up to 12 pages)", zh: "型錄（最多 12 頁）" }, price: "$650", body: { en: "Corporate brochure design including layout and typography. Additional pages $50 each.", zh: "企業型錄設計，含排版與字體。額外頁數每頁 $50。" } },
       { title: { en: "Banner & Signage", zh: "布條與招牌" }, price: "$175", body: { en: "Large format banner, storefront sign or signage design for events or storefront display.", zh: "大型布條、店面招牌或活動看板設計。" } },
       { title: { en: "Window Graphics", zh: "櫥窗設計" }, price: { en: "$250 / design", zh: "$250 / 款" }, body: { en: "Storefront window graphic or vinyl design. Discounted when ordered as a set.", zh: "店面櫥窗或貼紙設計。整組訂購另有優惠。" } },
       { title: { en: "Tradeshow Kit", zh: "展覽套組" }, price: "$425", body: { en: "Tradeshow display graphics including backdrop design and flyer design.", zh: "展覽展示設計，包含背板與傳單設計。" } },
