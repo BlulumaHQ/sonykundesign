@@ -134,7 +134,7 @@ export const projects: Project[] = [
     year: 2026,
     featured: true,
     caseStudy: true,
-    liveUrl: "https://one-park-home.bluluma.com/",
+    liveUrl: "https://oneparkhome-a.designpreview.dev/",
   },
   {
     slug: "presotea",
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     year: 2026,
     featured: true,
     caseStudy: true,
-    liveUrl: "https://presotea.bluluma.com/",
+    liveUrl: "https://presotea-a.designpreview.dev/",
   },
   {
     slug: "btn-real-estate",
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     type: "client",
     category: ["Web Design", "Branding"],
     year: 2025,
-    liveUrl: "https://yang-health-therapeutic.bluluma.com/",
+    liveUrl: "https://yanghealththerapeutic-a.designpreview.dev/",
   },
   {
     slug: "unity-tattoo",
@@ -237,7 +237,7 @@ export const projects: Project[] = [
     type: "client",
     category: ["Web Design"],
     year: 2024,
-    liveUrl: "https://nueranutra.bluluma.com/",
+    liveUrl: "https://nueranutra-a.designpreview.dev/",
   },
   {
     slug: "vita-environmental",

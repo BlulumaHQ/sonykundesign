@@ -80,13 +80,13 @@ export const caseStudies: Record<string, CaseStudy> = {
         cmsSlug: "one-park-home-a",
         label: "Version A",
         direction: "Editorial & image-led",
-        url: "https://one-park-home.bluluma.com/",
+        url: "https://oneparkhome-a.designpreview.dev/",
       },
       b: {
         cmsSlug: "one-park-home-b",
         label: "Version B",
         direction: "One-page story & conversion-led",
-        url: "https://oneparkhome-b.netlify.app/",
+        url: "https://oneparkhome-b.designpreview.dev/",
       },
     },
     comparison: {
@@ -154,13 +154,13 @@ export const caseStudies: Record<string, CaseStudy> = {
         cmsSlug: "presotea-a",
         label: "Version A",
         direction: "Brand showcase & menu-first",
-        url: "https://presotea.bluluma.com/",
+        url: "https://presotea-a.designpreview.dev/",
       },
       b: {
         cmsSlug: "presotea-b",
         label: "Version B",
         direction: "Interactive & franchise-ready",
-        url: "https://presotea-b.netlify.app/",
+        url: "https://presotea-b.designpreview.dev/",
       },
     },
     comparison: {
@@ -235,7 +235,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         cmsSlug: "btn-b",
         label: "Version B",
         direction: "Problem-led & conversion-focused",
-        url: "https://btn-b.netlify.app/",
+        url: "https://btn-b.designpreview.dev/",
       },
     },
     comparison: {
