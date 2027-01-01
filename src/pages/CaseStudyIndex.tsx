@@ -77,7 +77,7 @@ const CaseStudyIndex = () => {
                     </Link>
 
                     <div className="flex flex-col flex-1 p-6 md:p-8">
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-3">
+                      <p className="text-[15px] text-muted-foreground mb-3">
                         {project.industry}
                       </p>
                       <h2 className="font-display text-2xl md:text-[26px] font-semibold leading-tight mb-3">

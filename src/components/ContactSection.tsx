@@ -96,7 +96,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
                 <div className="relative">
                   <motion.label
                     htmlFor="name"
-                    className="block text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider"
+                    className="block text-sm font-medium text-muted-foreground mb-1.5 tracking-wider"
                     animate={{ color: focused === "name" ? "hsl(var(--secondary))" : undefined }}
                   >
                     {t(ct.name, lang)}
@@ -115,7 +115,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
                 <div className="relative">
                   <motion.label
                     htmlFor="email"
-                    className="block text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider"
+                    className="block text-sm font-medium text-muted-foreground mb-1.5 tracking-wider"
                     animate={{ color: focused === "email" ? "hsl(var(--secondary))" : undefined }}
                   >
                     {t(ct.email, lang)}
@@ -136,7 +136,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
               <div>
                 <motion.label
                   htmlFor="projectType"
-                  className="block text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider"
+                  className="block text-sm font-medium text-muted-foreground mb-1.5 tracking-wider"
                   animate={{ color: focused === "projectType" ? "hsl(var(--secondary))" : undefined }}
                 >
                   {t(ct.projectType, lang)}
@@ -160,7 +160,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
               <div>
                 <motion.label
                   htmlFor="message"
-                  className="block text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider"
+                  className="block text-sm font-medium text-muted-foreground mb-1.5 tracking-wider"
                   animate={{ color: focused === "message" ? "hsl(var(--secondary))" : undefined }}
                 >
                   {t(ct.message, lang)}
@@ -184,7 +184,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
                 <p className="text-sm text-destructive">{error}</p>
               )}
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-1">
-                <p className="text-xs text-muted-foreground order-2 md:order-1">
+                <p className="text-sm text-muted-foreground order-2 md:order-1">
                   {t(ct.responseTime, lang)}
                 </p>
                 <Button

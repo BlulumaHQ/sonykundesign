@@ -23,14 +23,14 @@ function Ctas({ primary, secondary }: { primary: { to: string; label: string }; 
     <div data-hero-in className="flex flex-col gap-3 sm:flex-row">
       <Link
         to={primary.to}
-        className="group inline-flex items-center justify-between gap-6 bg-cta px-6 py-3.5 md:py-4 text-[12px] uppercase tracking-[0.22em] text-cta-foreground transition-colors hover:bg-cta-hover"
+        className="group inline-flex items-center justify-between gap-6 bg-cta px-6 py-3.5 md:py-4 text-[15px] text-cta-foreground transition-colors hover:bg-cta-hover"
       >
         {primary.label}
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </Link>
       <Link
         to={secondary.to}
-        className="group inline-flex items-center justify-between gap-6 border border-white/40 px-6 py-3.5 md:py-4 text-[12px] uppercase tracking-[0.22em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#1d2836]"
+        className="group inline-flex items-center justify-between gap-6 border border-white/40 px-6 py-3.5 md:py-4 text-[15px] text-white transition-colors hover:border-white hover:bg-white hover:text-[#1d2836]"
       >
         {secondary.label}
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -59,7 +59,7 @@ function Statement({
   const H = main ? "h1" : "h2";
   return (
     <div className={`container-wide flex h-full flex-col justify-center pb-14 ${stacked ? "max-md:justify-end" : ""}`}>
-      <p data-hero-in className="mb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[#FFD147] md:mb-7">
+      <p data-hero-in className="mb-4 text-[15px] font-medium text-[#FFD147] md:mb-7">
         {eyebrow}
       </p>
       <H
@@ -98,7 +98,7 @@ function buildSlides(lang: L): HeroSlide[] {
           body={c.answer[lang]}
           ctas={<Ctas primary={preview} secondary={quote} />}
           meta={
-            <div data-hero-in className="mt-8 hidden items-center gap-5 md:flex [@media(max-height:760px)]:!hidden text-[11px] uppercase tracking-[0.2em] text-white/60">
+            <div data-hero-in className="mt-8 hidden items-center gap-5 md:flex [@media(max-height:760px)]:!hidden text-[15px] text-white/60">
               <span>Sony Lin</span>
               <span className="h-px w-6 bg-white/30" />
               <span>{zh ? "20 年 · 500+ 網站" : "20 years · 500+ websites"}</span>

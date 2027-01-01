@@ -8,6 +8,7 @@ import { localeFromPath, prefixFor } from "@/lib/locale";
 
 const basename = typeof window !== "undefined" ? prefixFor(localeFromPath(window.location.pathname)) || undefined : undefined;
 import AnimatedRoutes from "@/components/AnimatedRoutes";
+import GlobalScrollAnimations from "@/components/GlobalScrollAnimations";
 import MobileBottomCTA from "@/components/MobileBottomCTA";
 
 const queryClient = new QueryClient();
@@ -21,6 +22,7 @@ const App = () => (
         <BrowserRouter basename={basename}>
           <AnimatedRoutes />
           <MobileBottomCTA />
+          <GlobalScrollAnimations />
         </BrowserRouter>
       </LanguageProvider>
     </TooltipProvider>

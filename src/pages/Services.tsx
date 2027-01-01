@@ -47,7 +47,7 @@ const ServiceChapter = ({ index, block, lang }: ServiceBlockProps) => (
 
           <div className="grid md:grid-cols-2 gap-12 md:gap-20">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-6">
+              <p className="text-[15px] text-muted-foreground mb-6">
                 {lang === "zh" ? "服務內容" : "What's included"}
               </p>
               <ul className="divide-y divide-border border-y border-border">
@@ -56,7 +56,7 @@ const ServiceChapter = ({ index, block, lang }: ServiceBlockProps) => (
                     key={i}
                     className="py-4 flex items-baseline gap-5 text-foreground"
                   >
-                    <span className="text-[11px] tabular-nums text-muted-foreground w-6">
+                    <span className="text-[15px] tabular-nums text-muted-foreground w-6">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="leading-[1.6]">{f}</span>
@@ -65,7 +65,7 @@ const ServiceChapter = ({ index, block, lang }: ServiceBlockProps) => (
               </ul>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-6">
+              <p className="text-[15px] text-muted-foreground mb-6">
                 {lang === "zh" ? "交付項目" : "Deliverables"}
               </p>
               <ul className="divide-y divide-border border-y border-border mb-10">
@@ -86,13 +86,13 @@ const ServiceChapter = ({ index, block, lang }: ServiceBlockProps) => (
                 <div className="flex flex-wrap justify-end gap-x-6 gap-y-3">
                   <Link
                     to="/portfolio"
-                    className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70"
+                    className="inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70"
                   >
                     {lang === "zh" ? "看作品集 →" : "See our work →"}
                   </Link>
                   <Link
                     to="/pricing"
-                    className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70"
+                    className="inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70"
                   >
                     {block.link[lang]}
                   </Link>
@@ -126,7 +126,7 @@ const Services = () => {
           <div className="container-wide">
             <div className="flex items-end justify-between mb-10">
               <span className="eyebrow !mb-0">{c.hero.eyebrow[lang]}</span>
-              <span className="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span className="hidden md:inline text-[15px] text-muted-foreground">
                 {isZh ? "四個章節" : "Four chapters"}
               </span>
             </div>
@@ -156,7 +156,7 @@ const Services = () => {
               <ul className="divide-y divide-border border-y border-border">
                 {c.facts.items[lang].map((f, i) => (
                   <li key={i} className="py-4 flex items-baseline gap-5 text-foreground">
-                    <span className="text-[11px] tabular-nums text-muted-foreground w-6">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-[15px] tabular-nums text-muted-foreground w-6">{String(i + 1).padStart(2, "0")}</span>
                     <span className="leading-[1.6]">{f}</span>
                   </li>
                 ))}
@@ -180,7 +180,7 @@ const Services = () => {
             </div>
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-4 bg-foreground text-background px-6 py-4 rounded-full text-[12px] uppercase tracking-[0.22em] hover:bg-foreground/85 self-end"
+              className="group inline-flex items-center gap-4 bg-foreground text-background px-6 py-4 rounded-full text-[15px] hover:bg-foreground/85 self-end"
             >
               {c.midCta.cta[lang]}
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -212,7 +212,7 @@ const Services = () => {
                     key={i}
                     className="py-10 md:py-14 grid grid-cols-12 gap-6 md:gap-10 items-start group hover:bg-muted/30 transition-colors -mx-6 px-6 md:-mx-12 md:px-12"
                   >
-                    <div className="col-span-12 md:col-span-1 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                    <div className="col-span-12 md:col-span-1 text-[15px] text-muted-foreground">
                       {String(i + 1).padStart(2, "0")}
                     </div>
                     <div className="col-span-12 md:col-span-4">
@@ -220,7 +220,7 @@ const Services = () => {
                         {card.title[lang]}
                       </h3>
                       {card.badge && (
-                        <span className="inline-block mt-3 text-[10px] uppercase tracking-[0.22em] border border-foreground px-2 py-1">
+                        <span className="inline-block mt-3 text-[15px] border border-foreground px-2 py-1">
                           {card.badge[lang]}
                         </span>
                       )}
@@ -242,7 +242,7 @@ const Services = () => {
                       <p className="font-display text-2xl 2xl:text-3xl tracking-tight">
                         {card.price}
                       </p>
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mt-1">
+                      <p className="text-[15px] text-muted-foreground mt-1">
                         {card.tagline[lang]}
                       </p>
                     </div>
@@ -274,7 +274,7 @@ const Services = () => {
 
             <div className="grid md:grid-cols-2 gap-12 md:gap-20">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-background/65 mb-6">
+                <p className="text-[15px] text-background/65 mb-6">
                   {c.hosting.handle.title[lang]}
                 </p>
                 <ul className="divide-y divide-background/15 border-y border-background/15">
@@ -283,7 +283,7 @@ const Services = () => {
                       key={i}
                       className="py-4 flex items-baseline gap-5 text-background/90"
                     >
-                      <span className="text-[11px] text-background/65 tabular-nums w-6">
+                      <span className="text-[15px] text-background/65 tabular-nums w-6">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="leading-[1.6]">{item}</span>
@@ -292,7 +292,7 @@ const Services = () => {
                 </ul>
               </div>
               <div className="space-y-8">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-background/65">
+                <p className="text-[15px] text-background/65">
                   {c.hosting.options.title[lang]}
                 </p>
                 <div className="border-t border-background/20 pt-6">
@@ -349,7 +349,7 @@ const Services = () => {
               </p>
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-4 bg-background text-foreground px-8 py-5 rounded-full text-[12px] uppercase tracking-[0.22em] hover:bg-background/90"
+                className="group inline-flex items-center gap-4 bg-background text-foreground px-8 py-5 rounded-full text-[15px] hover:bg-background/90"
               >
                 {c.bottomCta.cta[lang]}
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

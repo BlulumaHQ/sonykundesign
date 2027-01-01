@@ -27,7 +27,7 @@ export const WorkTypeIndex = ({ active, websites }: { active: WorkTypeId | null;
             <span className={`bg-no-repeat bg-left-bottom transition-[background-size] duration-300 bg-[linear-gradient(hsl(var(--cta)),hsl(var(--cta)))] group-hover:bg-[length:100%_38%] ${on ? "bg-[length:100%_38%]" : "bg-[length:0%_38%]"}`}>
               {t.label[lang]}
             </span>
-            {count !== null && <span className="font-sans text-[11px] md:text-[12px] font-medium tracking-normal tabular-nums text-muted-foreground">{count}</span>}
+            {count !== null && <span className="font-sans text-[15px] text-[15px] font-medium tracking-normal tabular-nums text-muted-foreground">{count}</span>}
           </Link>
         );
       })}
@@ -40,7 +40,7 @@ const Meta = ({ name, what, line, tag }: { name: string; what: string; line?: st
     <h3 className="font-display font-bold text-[20px] md:text-[24px] leading-[1.2] tracking-[-0.02em]">{name}</h3>
     <p className="mt-2 text-sm text-muted-foreground">{what}</p>
     {line && <p className="mt-5 text-base leading-[1.65] text-foreground/80 max-w-sm">{line}</p>}
-    {tag && <span className="mt-4 inline-block border border-foreground/40 px-2.5 py-1 text-xs">{tag}</span>}
+    {tag && <span className="mt-4 inline-block border border-foreground/40 px-2.5 py-1 text-sm">{tag}</span>}
   </>
 );
 

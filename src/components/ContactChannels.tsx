@@ -86,8 +86,8 @@ export const ChatMenu = ({ compact = false }: { compact?: boolean }) => {
         aria-haspopup="dialog"
         className={
           compact
-            ? "inline-flex items-center gap-1 whitespace-nowrap text-[12px] text-foreground px-1 py-1"
-            : `inline-flex items-center gap-2 whitespace-nowrap ${zh ? "text-[13px] tracking-[0.18em]" : "text-[11px] tracking-[0.22em]"} uppercase text-muted-foreground hover:text-foreground transition-colors`
+            ? "inline-flex items-center gap-1 whitespace-nowrap text-[15px] text-foreground px-1 py-1"
+            : `inline-flex items-center gap-2 whitespace-nowrap ${zh ? "text-[13px] " : "text-[15px] "} text-muted-foreground hover:text-foreground transition-colors`
         }
       >
         <MessageCircle className="w-4 h-4" strokeWidth={1.8} />
@@ -153,7 +153,7 @@ export const ChatMenu = ({ compact = false }: { compact?: boolean }) => {
             {showWeChat && (
               <div className="md:hidden mt-4 text-center">
                 <img src={CHANNELS[1].qr} alt="WeChat QR code — Sony Lin" width={600} height={600} className="w-48 h-48 mx-auto border border-border" />
-                <p className="text-xs text-muted-foreground mt-2">
+                <p className="text-sm text-muted-foreground mt-2">
                   {zh ? "截圖後在微信「掃一掃」選相簿，或長按圖片識別。" : "Screenshot it, then open WeChat Scan and pick it from your photos."}
                 </p>
               </div>
@@ -198,7 +198,7 @@ export const ContactChannelsSection = () => {
                 </span>
                 <div>
                   <p className="font-display text-lg leading-tight">{label(c, zh)}</p>
-                  <p className="text-xs text-muted-foreground">{c.note[lang]}</p>
+                  <p className="text-sm text-muted-foreground">{c.note[lang]}</p>
                 </div>
               </div>
               <img
@@ -209,7 +209,7 @@ export const ContactChannelsSection = () => {
                 loading="lazy"
                 className="w-full aspect-square"
               />
-              <span className="mt-auto sm:mt-4 text-[12px] uppercase tracking-[0.2em] border-b border-foreground self-start pb-0.5">
+              <span className="mt-auto sm:mt-4 text-[15px] border-b border-foreground self-start pb-0.5">
                 {zh ? (c.id === "wechat" ? "掃描加好友" : "開啟對話") : c.id === "wechat" ? "Scan to add" : "Open chat"}
               </span>
             </a>

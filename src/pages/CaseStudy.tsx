@@ -19,10 +19,10 @@ const VersionCard = ({ v, letter, chosen }: { v: CaseStudyData["versions"]["a"];
     <div className={`rounded-2xl border bg-background overflow-hidden ${chosen ? "border-foreground ring-1 ring-foreground" : "border-border"}`}>
       <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-border">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{v.label}</p>
+          <p className="text-sm font-semibold text-muted-foreground">{v.label}</p>
           <p className="font-display font-semibold text-foreground">{v.direction}</p>
         </div>
-        {chosen && <span className="rounded-full bg-foreground text-background text-xs font-semibold px-3 py-1">Launched</span>}
+        {chosen && <span className="rounded-full bg-foreground text-background text-sm font-semibold px-3 py-1">Launched</span>}
       </div>
       {shots.full ? (
         <ScrollablePreview src={shots.full} alt={`${v.label} — ${v.direction}`} shape="wide" />
@@ -173,17 +173,17 @@ const CaseStudy = () => {
               </div>
               <div className="grid md:grid-cols-2 gap-6 mt-8">
                 <div className="rounded-xl border border-border bg-background p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-2">Version A works best for</p>
+                  <p className="text-sm font-semibold text-muted-foreground mb-2">Version A works best for</p>
                   <p className="text-body">{study.comparison.aBestFor}</p>
                 </div>
                 <div className="rounded-xl border border-border bg-background p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-2">Version B works best for</p>
+                  <p className="text-sm font-semibold text-muted-foreground mb-2">Version B works best for</p>
                   <p className="text-body">{study.comparison.bBestFor}</p>
                 </div>
               </div>
               {study.decision && (
                 <div className="mt-10 rounded-2xl bg-foreground text-background p-8 md:p-10">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-70 mb-3">The decision · Version {study.decision.chosen}</p>
+                  <p className="text-sm font-semibold opacity-70 mb-3">The decision · Version {study.decision.chosen}</p>
                   <h3 className="text-2xl font-display font-semibold mb-4" style={{ color: "inherit" }}>{study.decision.heading}</h3>
                   {study.decision.paragraphs.map((p, i) => (
                     <p key={i} className="text-lg opacity-90 mb-3 last:mb-0">{p}</p>

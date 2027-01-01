@@ -59,7 +59,7 @@ const Contact = () => {
                 <span className="inline-block w-8 h-px bg-[#5B7189] align-middle mr-3" />
                 {isZh ? "聯絡我" : "Get in touch"}
               </span>
-              <span className="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span className="hidden md:inline text-[15px] text-muted-foreground">
                 {isZh ? "免費預覽 · 不收訂金" : "Free preview · no deposit"}
               </span>
             </div>
@@ -75,7 +75,7 @@ const Contact = () => {
                   : "Tell me about your business and what you're looking for. I'll respond within 1–2 business days with a free, browseable preview of your website — you see the result before you pay."}
               </p>
               <div className="col-span-12 md:col-span-5 md:text-right">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-2">
+                <p className="text-[15px] text-muted-foreground mb-2">
                   {isZh ? "或直接聯繫" : "Or reach me directly"}
                 </p>
                 <a href="tel:6042621168" className="font-display text-2xl md:text-3xl tracking-tight hover:text-[#5B7189] transition-colors">
@@ -95,7 +95,7 @@ const Contact = () => {
               return (
                 <div key={d.label} className="min-w-0 py-5 sm:p-6 md:p-10 sm:first:pl-0">
                   <Icon className="w-4 h-4 text-[#5B7189] mb-4" strokeWidth={1.5} />
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground mb-3">
+                  <p className="text-[15px] text-muted-foreground mb-3">
                     {d.label}
                   </p>
                   {d.href ? (
@@ -134,7 +134,7 @@ const Contact = () => {
                     ? "越多細節越好 — 不過幾句話也沒關係。我會親自閱讀每一封訊息，並準備一份個人化的回覆。"
                     : "The more detail the better — but a few sentences is fine too. I personally read every message and reply with a tailored response."}
                 </p>
-                <div className="border-t border-border pt-6 space-y-4 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                <div className="border-t border-border pt-6 space-y-4 text-sm text-muted-foreground">
                   <div className="flex items-center justify-between"><span>{isZh ? "起價" : "Starting at"}</span><span className="text-foreground">$375 CAD</span></div>
                   <div className="flex items-center justify-between"><span>{isZh ? "交付時間" : "Turnaround"}</span><span className="text-foreground">3 {isZh ? "天" : "days"}</span></div>
                   <div className="flex items-center justify-between"><span>{isZh ? "經驗" : "Experience"}</span><span className="text-foreground">20+ {isZh ? "年" : "yrs"}</span></div>
@@ -171,7 +171,7 @@ const Contact = () => {
                       .getElementById("contact-form")
                       ?.scrollIntoView({ behavior: "smooth", block: "start" })
                   }
-                  className="group inline-flex items-center justify-between gap-6 bg-foreground text-background px-7 py-5 text-[12px] uppercase tracking-[0.22em] hover:bg-[#5B7189] transition-colors"
+                  className="group inline-flex items-center justify-between gap-6 bg-foreground text-background px-7 py-5 text-[15px] hover:bg-[#5B7189] transition-colors"
                 >
                   {isZh ? "取得免費預覽" : "Get Your Free Preview"}
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

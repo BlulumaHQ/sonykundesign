@@ -24,7 +24,7 @@ const Header = () => {
     <div className="flex items-center" role="group" aria-label="Language">
       {LOCALES.map((l, i) => (
         <span key={l.id} className="flex items-center">
-          {i > 0 && <span className="text-muted-foreground/40 px-1 text-[11px]">/</span>}
+          {i > 0 && <span className="text-muted-foreground/40 px-1 text-[15px]">/</span>}
           <button
             type="button"
             onClick={() => setLocale(l.id)}
@@ -77,11 +77,11 @@ const Header = () => {
   ];
 
   // 中文字級略放大以匹配英文視覺重量
-  const navTextSize = lang === "zh" ? "text-[13px]" : "text-[11px]";
-  const navTracking = lang === "zh" ? "tracking-[0.18em]" : "tracking-[0.22em]";
+  const navTextSize = lang === "zh" ? "text-base" : "text-base";
+  const navTracking = lang === "zh" ? "" : "";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAFAFA]/85 backdrop-blur-md border-b border-border/60">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#F1F3F5] border-b border-border">
       <div className="container-wide flex items-center justify-between h-20 md:h-24">
         <Link to="/" className="flex items-center">
           <img src={logo} alt="Sonykun Design" className="h-14 md:h-16 w-auto" />
@@ -102,7 +102,7 @@ const Header = () => {
                   onClick={() => setWorkOpen((v) => !v)}
                   aria-haspopup="menu"
                   aria-expanded={workOpen}
-                  className={`${navTextSize} uppercase ${navTracking} inline-flex items-center gap-1.5 transition-colors ${
+                  className={`${navTextSize} ${navTracking} inline-flex items-center gap-1.5 transition-colors ${
                     isWorkActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -126,7 +126,7 @@ const Header = () => {
                             to={c.href}
                             role="menuitem"
                             onClick={() => setWorkOpen(false)}
-                            className={`block px-5 py-3.5 ${navTextSize} uppercase ${navTracking} border-b border-border last:border-b-0 transition-colors ${
+                            className={`block px-5 py-3.5 ${navTextSize} ${navTracking} border-b border-border last:border-b-0 transition-colors ${
                               location.pathname.startsWith(c.href)
                                 ? "text-foreground bg-muted/60"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
@@ -146,7 +146,7 @@ const Header = () => {
               to={link.href}
               end={link.href === "/"}
               className={({ isActive }) =>
-                `${navTextSize} uppercase ${navTracking} transition-colors ${
+                `${navTextSize} ${navTracking} transition-colors ${
                   isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 }`
               }
@@ -156,10 +156,10 @@ const Header = () => {
             ),
           )}
           <ChatMenu />
-          <LangSwitch size="text-[12px] tracking-[0.08em]" />
+          <LangSwitch size="text-[15px] tracking-[0.08em]" />
           <Link
             to="/contact"
-            className="text-[11px] uppercase tracking-[0.22em] border border-foreground px-4 py-2.5 hover:bg-cta hover:border-cta hover:text-cta-foreground transition-colors"
+            className="text-[15px] bg-cta text-cta-foreground font-medium px-5 py-3 hover:bg-cta-hover transition-colors"
           >
             {lang === "zh" ? "取得免費預覽" : "Free preview"}
           </Link>
@@ -168,7 +168,7 @@ const Header = () => {
         {/* Mobile: language switcher + hamburger */}
         <div className="lg:hidden flex items-center gap-3">
           <ChatMenu compact />
-          <LangSwitch size="text-[12px] px-0.5 py-1" />
+          <LangSwitch size="text-[15px] px-0.5 py-1" />
           <button
             className="flex flex-col gap-1.5 p-2"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -242,7 +242,7 @@ const Header = () => {
               <Link
                 to="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="mt-4 inline-block self-start text-[11px] uppercase tracking-[0.22em] border border-foreground px-5 py-3"
+                className="mt-4 inline-block self-start text-[15px] border border-foreground px-5 py-3"
               >
                 {lang === "zh" ? "取得免費預覽" : "Free preview"}
               </Link>

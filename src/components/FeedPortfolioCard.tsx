@@ -13,7 +13,7 @@ const FeedPortfolioCard = ({ item }: { item: FeedItem }) => {
       <div className="mt-5 flex min-w-0 items-center justify-between gap-3 font-display text-lg font-medium tracking-tight text-foreground">
         <span className="truncate">{item.title}</span><span className="feed-portfolio-arrow shrink-0" aria-hidden="true">→</span>
       </div>
-      {services.length > 0 && <p className="mt-1.5 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{services.join(" · ")}</p>}
+      {services.length > 0 && <p className="mt-1.5 text-[15px] text-muted-foreground">{services.join(" · ")}</p>}
     </Link>
   );
 };

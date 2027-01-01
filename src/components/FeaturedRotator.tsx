@@ -53,7 +53,7 @@ const ScrollFrame = ({ item, hint }: { item: FeedItem; hint: string }) => {
         className="featured-scroll-img block w-full h-auto"
       />
       {travel > 0 && (
-        <span className="pointer-events-none absolute bottom-4 right-4 bg-background/90 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-foreground transition-opacity duration-300 group-hover:opacity-0">
+        <span className="pointer-events-none absolute bottom-4 right-4 bg-background/90 px-3 py-1.5 text-[15px] text-foreground transition-opacity duration-300 group-hover:opacity-0">
           {hint}
         </span>
       )}
@@ -127,7 +127,7 @@ const FeaturedRotator = () => {
           <span className="eyebrow !mb-0 tabular-nums">
             {zh ? "近期作品" : "Recent work"} / {pad(position)}
           </span>
-          <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground tabular-nums">
+          <span className="text-[15px] text-muted-foreground tabular-nums">
             {pad(position)} — {pad(count)}
           </span>
         </div>
@@ -144,7 +144,7 @@ const FeaturedRotator = () => {
               {current.title.replace(/\s+-\s+[AB]$/, "")}
             </h2>
             <p className="text-sm text-muted-foreground leading-[1.7] mb-6">{current.excerpt || services}</p>
-            <dl className="grid grid-cols-2 gap-y-3 text-[11px] uppercase tracking-[0.18em]">
+            <dl className="grid grid-cols-2 gap-y-3 text-[15px] ">
               <dt className="text-muted-foreground">{zh ? "產業" : "Industry"}</dt>
               <dd>{category ? catLabel(category, lang) : "—"}</dd>
               <dt className="text-muted-foreground">{zh ? "年份" : "Year"}</dt>
@@ -153,7 +153,7 @@ const FeaturedRotator = () => {
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
               <Link
                 to={`/portfolio/${current.slug}`}
-                className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70"
+                className="inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70"
               >
                 {zh ? "查看作品" : "View project"} <ArrowRight className="w-4 h-4" />
               </Link>
@@ -162,7 +162,7 @@ const FeaturedRotator = () => {
                   href={current.live_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70"
+                  className="inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70"
                 >
                   {zh ? "查看上線網站" : "View live"} <ArrowUpRight className="w-4 h-4" />
                 </a>

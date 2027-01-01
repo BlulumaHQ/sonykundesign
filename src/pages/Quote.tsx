@@ -117,7 +117,7 @@ const Quote = () => {
               <span className="font-medium">{o[lang]}</span>
               {o.price > 0 && <span className={`text-sm tabular-nums ${on ? "text-background/70" : "text-muted-foreground"}`}>{money(o.price)}</span>}
             </span>
-            {(zh ? o.noteZh : o.noteEn) && <span className={`block text-xs mt-1 ${on ? "text-background/65" : "text-muted-foreground"}`}>{zh ? o.noteZh : o.noteEn}</span>}
+            {(zh ? o.noteZh : o.noteEn) && <span className={`block text-sm mt-1 ${on ? "text-background/65" : "text-muted-foreground"}`}>{zh ? o.noteZh : o.noteEn}</span>}
           </button>
         );
       })}
@@ -149,7 +149,7 @@ const Quote = () => {
 
   const Step = ({ n, title, children }: { n: number; title: string; children: React.ReactNode }) => (
     <div className="py-10 border-t border-border">
-      <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-2">{String(n).padStart(2, "0")}</p>
+      <p className="text-[15px] text-muted-foreground mb-2">{String(n).padStart(2, "0")}</p>
       <h2 className="font-display text-2xl md:text-3xl tracking-tight mb-6">{title}</h2>
       {children}
     </div>
@@ -193,7 +193,7 @@ const Quote = () => {
             {/* Live total + lead capture */}
             <aside className="col-span-12 lg:col-span-4">
               <div className="lg:sticky lg:top-28 border border-foreground p-6">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">{zh ? "你的參考價" : "Your reference price"}</p>
+                <p className="text-[15px] text-muted-foreground">{zh ? "你的參考價" : "Your reference price"}</p>
                 <p className="font-display text-4xl md:text-5xl tracking-tight mt-2 tabular-nums">
                   {total ? `${money(total)}–${money(high)}` : "$0"}
                 </p>
@@ -228,7 +228,7 @@ const Quote = () => {
                   <button
                     type="submit"
                     disabled={submitting || !lines.length}
-                    className="mt-4 w-full inline-flex items-center justify-between gap-4 bg-foreground text-background px-5 py-4 text-[12px] uppercase tracking-[0.2em] disabled:opacity-40"
+                    className="mt-4 w-full inline-flex items-center justify-between gap-4 bg-foreground text-background px-5 py-4 text-[15px] disabled:opacity-40"
                   >
                     {submitting ? (zh ? "送出中…" : "Sending…") : zh ? "傳送報價給 Sony" : "Send to Sony"}
                     <ArrowRight className="w-4 h-4" />
@@ -236,7 +236,7 @@ const Quote = () => {
                 </form>
 
                 <div className="mt-6 border-t border-border pt-5">
-                  <p className="text-xs text-muted-foreground mb-3">{zh ? "或直接傳訊息問我：" : "Or just message me:"}</p>
+                  <p className="text-sm text-muted-foreground mb-3">{zh ? "或直接傳訊息問我：" : "Or just message me:"}</p>
                   <div className="flex gap-2">
                     {CHANNELS.map((c) => (
                       <a key={c.id} href={c.href} target="_blank" rel="noopener noreferrer" aria-label={c.name} className="w-10 h-10 rounded-xl flex items-center justify-center text-white" style={{ background: c.color }}>

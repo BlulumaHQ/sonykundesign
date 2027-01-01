@@ -19,14 +19,14 @@ const Footer = () => {
   return (
     <footer className="bg-charcoal text-white relative overflow-hidden">
       {/* Top: Oversized contact CTA */}
-      <div className="container-wide pt-24 md:pt-32 pb-16 md:pb-20">
+      <div className="ft-cta container-wide pt-24 md:pt-32 pb-16 md:pb-20">
         <div className="grid grid-cols-12 gap-8 md:gap-12 items-end">
           <div className="col-span-12 lg:col-span-8">
             <p className="eyebrow !text-white/65 !mb-6">
               <span className="inline-block w-8 h-px bg-[#5B7189] align-middle mr-3" />
               {isZh ? "下一步 · 開始合作" : "Next · Let's collaborate"}
             </p>
-            <h2 className="font-display font-medium leading-[0.92] tracking-[-0.035em] text-[clamp(2.5rem,9vw,8rem)]">
+            <h2 className="!text-white font-display font-medium leading-[0.92] tracking-[-0.035em] text-[clamp(2.5rem,9vw,8rem)]">
               {isZh ? (
                 <>有想法嗎？<br /><span className="text-white/65">我們來實現它。</span></>
               ) : (
@@ -37,7 +37,7 @@ const Footer = () => {
           <div className="col-span-12 lg:col-span-4 flex lg:justify-end">
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-5 border border-white/30 px-7 py-5 text-[11px] uppercase tracking-[0.24em] hover:bg-white hover:text-charcoal transition-colors"
+              className="group inline-flex items-center gap-5 border border-white/30 px-7 py-5 text-[15px] hover:bg-white hover:text-charcoal transition-colors"
             >
               {isZh ? "索取免費預覽" : "Get a free preview"}
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -50,7 +50,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="container-wide py-14 md:py-16 grid grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="col-span-12 lg:col-span-4">
-            <p className="text-[10px] uppercase tracking-[0.24em] text-white/65 mb-4">{isZh ? "直接找我" : "Talk to me"}</p>
+            <p className="text-[15px] text-white/65 mb-4">{isZh ? "直接找我" : "Talk to me"}</p>
             <p className="font-display text-2xl md:text-3xl tracking-tight leading-tight">
               {isZh ? "用你習慣的通訊軟體，直接傳訊息給我。" : "Message me on the app you already use."}
             </p>
@@ -80,7 +80,7 @@ const Footer = () => {
           <div className="grid grid-cols-12 gap-10 md:gap-12">
             {/* Brand column */}
             <div className="col-span-12 lg:col-span-6">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-white/65 mb-6">
+              <p className="text-[15px] text-white/65 mb-6">
                 {isZh ? "Sonykun Design 工作室" : "Sonykun Design Studio"}
               </p>
               <p className="text-white/75 text-base leading-[1.75] max-w-sm mb-8">
@@ -111,7 +111,7 @@ const Footer = () => {
             </div>
 
             <div className="col-span-6 lg:col-span-3">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-white/65 mb-5">{isZh ? "工作室" : "Studio"}</p>
+              <p className="text-[15px] text-white/65 mb-5">{isZh ? "工作室" : "Studio"}</p>
               <ul className="space-y-3 text-sm">
                 <li><Link to="/portfolio" className="text-white/80 hover:text-white transition">{t(translations.nav.workPortfolio, lang)}</Link></li>
                 <li><Link to="/case-study" className="text-white/80 hover:text-white transition">{t(translations.nav.workCaseStudy, lang)}</Link></li>
@@ -123,7 +123,7 @@ const Footer = () => {
             </div>
 
             <div className="col-span-6 lg:col-span-3">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-white/65 mb-5">{isZh ? "服務" : "Services"}</p>
+              <p className="text-[15px] text-white/65 mb-5">{isZh ? "服務" : "Services"}</p>
               <ul className="space-y-3 text-sm">
                 <li><Link to="/services" className="text-white/80 hover:text-white transition">{isZh ? "網站設計" : "Web design"}</Link></li>
                 <li><Link to="/portfolio/restaurant-food-beverage" className="text-white/80 hover:text-white transition">{isZh ? "餐廳網站設計" : "Restaurant websites"}</Link></li>
@@ -149,7 +149,7 @@ const Footer = () => {
           <p className="font-display text-lg md:text-xl tracking-tight text-white/70 md:text-center">
             {isZh ? "工具人人都有，眼光只有一個。" : "Everyone has the tools. Taste is the difference."}
           </p>
-          <div className="flex flex-col md:items-end gap-2 text-[10px] uppercase tracking-[0.24em] text-white/65">
+          <div className="flex flex-col md:items-end gap-2 text-[15px] text-white/65">
             <div className="flex items-center gap-5">
               <Link to="/privacy" className="hover:text-white transition">{t(translations.nav.privacy, lang)}</Link>
               <span className="text-white/20">/</span>

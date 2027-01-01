@@ -95,7 +95,7 @@ const HeroSection = () => {
 
           {/* Trust strip */}
           <motion.div
-            className="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs uppercase tracking-[0.18em] text-muted-foreground"
+            className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm text-muted-foreground"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.05, duration: 0.5 }}
@@ -117,7 +117,7 @@ const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.4, duration: 0.6 }}
-          className="hidden md:flex absolute right-0 bottom-0 items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground transition-colors"
+          className="hidden md:flex absolute right-0 bottom-0 items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <span>{isZh ? "向下捲動" : "Scroll"}</span>
           <motion.span

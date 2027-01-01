@@ -28,7 +28,7 @@ const PricingCard = ({ title, price, features, highlighted, badge }: PricingCard
   >
     {badge && (
       <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-        <span className="bg-primary text-primary-foreground text-xs font-semibold px-4 py-1 rounded-full whitespace-nowrap">
+        <span className="bg-primary text-primary-foreground text-sm font-semibold px-4 py-1 rounded-full whitespace-nowrap">
           {badge}
         </span>
       </div>

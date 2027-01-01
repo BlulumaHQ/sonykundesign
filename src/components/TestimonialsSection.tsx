@@ -1,5 +1,4 @@
 import { Star, ExternalLink } from "lucide-react";
-import Marquee from "./Marquee";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const testimonialData = {
@@ -26,7 +25,7 @@ const testimonialData = {
 const Stars = () => (
   <div className="flex gap-1 mb-4">
     {[...Array(5)].map((_, i) => (
-      <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+      <Star key={i} className="w-4 h-4 fill-[#2C3A4B] text-[#2C3A4B]" />
     ))}
   </div>
 );
@@ -46,33 +45,33 @@ const TestimonialsSection = () => {
               {isZh ? "客戶這樣說。" : "What clients say."}
             </h2>
           </div>
-          <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          <span className="text-[15px] text-muted-foreground">
             {isZh ? "已完成 500+ 網站" : "500+ websites built"}
           </span>
         </div>
       </div>
 
-      <Marquee speed={60} pauseOnHover>
-        <div className="flex items-stretch gap-5 pr-5">
+      <div className="container-wide">
+        <div className="reviews">
           {testimonials.map((item, i) => (
             <article
               key={`${item.name}-${i}`}
-              className="w-[320px] sm:w-[360px] md:w-[400px] flex-shrink-0 bg-background border border-border p-7 flex flex-col"
+              className="review bg-background p-7 flex flex-col"
             >
               <Stars />
-              <blockquote className="text-foreground leading-relaxed mb-6 flex-1 text-sm">
+              <blockquote className="text-foreground leading-relaxed mb-6 flex-1 text-[17px]">
                 "{item.quote}"
               </blockquote>
               <div className="mb-4 border-t border-border pt-4">
                 <p className="font-display font-semibold text-foreground">{item.name}</p>
-                <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mt-1">{item.company}</p>
+                <p className="text-sm text-muted-foreground mt-1">{item.company}</p>
               </div>
               {item.url && (
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between gap-2 border border-foreground px-4 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-foreground hover:text-background transition-colors"
+                  className="inline-flex items-center justify-between gap-2 border border-foreground px-4 py-3 text-[15px] hover:bg-foreground hover:text-background transition-colors"
                 >
                   {isZh ? "查看網站" : "Visit Website"}
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -81,7 +80,7 @@ const TestimonialsSection = () => {
             </article>
           ))}
         </div>
-      </Marquee>
+      </div>
     </section>
   );
 };

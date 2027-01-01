@@ -1,5 +1,4 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
 import PageTransition from "./PageTransition";
 import SiteHead from "./SiteHead";
 import Index from "@/pages/Index";
@@ -26,7 +25,6 @@ const AnimatedRoutes = () => {
   return (
     <>
     <SiteHead />
-    <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={wrap(<Index />)} />
         <Route path="/work" element={<LegacyPortfolioRedirect />} />
@@ -52,7 +50,6 @@ const AnimatedRoutes = () => {
         <Route path="/thank-you" element={wrap(<ThankYou />)} />
         <Route path="*" element={wrap(<NotFound />)} />
       </Routes>
-    </AnimatePresence>
     </>
   );
 };

@@ -32,7 +32,7 @@ const PriceRow = ({
   save,
 }: RowProps) => (
   <div className="py-10 md:py-14 grid grid-cols-12 gap-6 md:gap-10 items-start group hover:bg-muted/30 transition-colors -mx-6 px-6 md:-mx-12 md:px-12">
-    <div className="col-span-12 md:col-span-1 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+    <div className="col-span-12 md:col-span-1 text-[15px] text-muted-foreground">
       {String(index).padStart(2, "0")}
     </div>
     <div className="col-span-12 md:col-span-4">
@@ -40,7 +40,7 @@ const PriceRow = ({
         {title}
       </h3>
       {badge && (
-        <span className="inline-block mt-3 text-[10px] uppercase tracking-[0.22em] border border-foreground px-2 py-1">
+        <span className="inline-block mt-3 text-[15px] border border-foreground px-2 py-1">
           {badge}
         </span>
       )}
@@ -60,12 +60,12 @@ const PriceRow = ({
     <div className="col-span-12 md:col-start-2 md:col-span-11 xl:col-span-2 xl:col-start-auto xl:text-right">
       <p className="font-display text-3xl xl:text-2xl 2xl:text-3xl tracking-tight">{price}</p>
       {save && (
-        <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mt-1">
+        <p className="text-[15px] text-muted-foreground mt-1">
           {save}
         </p>
       )}
       {note && (
-        <p className="text-[11px] text-muted-foreground mt-1">{note}</p>
+        <p className="text-[15px] text-muted-foreground mt-1">{note}</p>
       )}
     </div>
   </div>
@@ -91,7 +91,7 @@ const Pricing = () => {
           <div className="container-wide">
             <div className="flex items-end justify-between mb-10">
               <span className="eyebrow !mb-0">{c.header.eyebrow[lang]}</span>
-              <span className="hidden md:inline text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+              <span className="hidden md:inline text-[15px] text-muted-foreground">
                 {isZh ? "先看預覽 · 再付款" : "Preview first · pay after"}
               </span>
             </div>
@@ -359,7 +359,7 @@ const Pricing = () => {
               </p>
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-4 bg-background text-foreground px-8 py-5 rounded-full text-[12px] uppercase tracking-[0.22em] hover:bg-background/90"
+                className="group inline-flex items-center gap-4 bg-background text-foreground px-8 py-5 rounded-full text-[15px] hover:bg-background/90"
               >
                 {c.bottomCta.cta[lang]}
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

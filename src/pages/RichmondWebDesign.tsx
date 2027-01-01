@@ -47,19 +47,19 @@ const RichmondWebDesign = () => {
               <ul className="divide-y divide-border border-y border-border">
                 {c.facts[lang].map((f, i) => (
                   <li key={i} className="py-4 flex items-baseline gap-5 text-foreground">
-                    <span className="text-[11px] tabular-nums text-muted-foreground w-6">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-[15px] tabular-nums text-muted-foreground w-6">{String(i + 1).padStart(2, "0")}</span>
                     <span className="leading-[1.6]">{f}</span>
                   </li>
                 ))}
               </ul>
               <div className="flex flex-wrap gap-x-6 gap-y-3 pt-8">
-                <Link to="/services" className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70">
+                <Link to="/services" className="inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70">
                   {isZh ? "服務項目 →" : "Services →"}
                 </Link>
-                <Link to="/pricing" className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70">
+                <Link to="/pricing" className="inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70">
                   {isZh ? "查看完整價格 →" : "See full pricing →"}
                 </Link>
-                <Link to="/portfolio" className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70">
+                <Link to="/portfolio" className="inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70">
                   {isZh ? "看作品集 →" : "See our work →"}
                 </Link>
               </div>
@@ -75,7 +75,7 @@ const RichmondWebDesign = () => {
               <h2 className="font-display text-[32px] md:text-[56px] leading-[1.05] tracking-[-0.025em] max-w-2xl">{c.caseTitle[lang]}</h2>
               <p className="text-body mt-6 max-w-xl">{c.caseBody[lang]}</p>
             </div>
-            <Link to="/case-study/one-park-home" className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70 self-end">
+            <Link to="/case-study/one-park-home" className="inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70 self-end">
               {c.caseLink[lang]}
             </Link>
           </div>
@@ -104,7 +104,7 @@ const RichmondWebDesign = () => {
               <p className="text-lg md:text-xl text-background/65 max-w-xl leading-[1.6]">{cta.body[lang]}</p>
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-4 bg-background text-foreground px-8 py-5 rounded-full text-[12px] uppercase tracking-[0.22em] hover:bg-background/90"
+                className="group inline-flex items-center gap-4 bg-background text-foreground px-8 py-5 rounded-full text-[15px] hover:bg-background/90"
               >
                 {cta.cta[lang]}
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

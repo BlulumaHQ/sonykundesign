@@ -56,9 +56,9 @@ export default {
         cta: { DEFAULT: "hsl(var(--cta))", foreground: "hsl(var(--cta-foreground))", hover: "hsl(var(--cta-hover))" },
       },
       fontFamily: {
-        display: ['Unbounded', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        body: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        accent: ['Instrument Serif', 'Georgia', 'serif'],
+        display: ['Special Gothic Variable', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
+        body: ['Special Gothic Variable', 'system-ui', '-apple-system', 'sans-serif'],
+        accent: ['inherit'],
       },
       borderRadius: {
         lg: "var(--radius)",

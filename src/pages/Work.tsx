@@ -103,7 +103,7 @@ const Work = () => {
       active ? "text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
     }`;
   const pageBtn = (active: boolean) =>
-    `min-w-11 h-11 px-3 inline-flex items-center justify-center text-[11px] uppercase tracking-[0.22em] border transition-colors ${
+    `min-w-11 h-11 px-3 inline-flex items-center justify-center text-[15px] border transition-colors ${
       active ? "bg-foreground text-background border-foreground" : "border-border hover:border-foreground"
     }`;
 
@@ -118,7 +118,7 @@ const Work = () => {
           <div className="container-wide relative z-10">
             <nav
               aria-label={zh ? "麵包屑導覽" : "Breadcrumb"}
-              className="mb-10 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
+              className="mb-10 flex flex-wrap items-center gap-2 text-[15px] text-muted-foreground"
             >
               <Link to="/" className="hover:text-foreground">{zh ? "首頁" : "Home"}</Link>
               <span aria-hidden="true">/</span>
@@ -167,7 +167,7 @@ const Work = () => {
             {invalid && (
               <Link
                 to="/portfolio"
-                className="mt-10 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70"
+                className="mt-10 inline-flex items-center gap-2 text-[15px] border-b border-foreground pb-1 hover:opacity-70"
               >
                 {zh ? "全部作品" : "All projects"} →
               </Link>
@@ -221,7 +221,7 @@ const Work = () => {
                   {/* Mobile category selector */}
                   <div className="lg:hidden mb-10">
                     <label className="block">
-                      <span className="block text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground mb-3">
+                      <span className="block text-[15px] font-medium text-muted-foreground mb-3">
                         {zh ? "產業分類" : "Industry"}
                       </span>
                       <select
@@ -242,13 +242,13 @@ const Work = () => {
                   <div className="lg:flex lg:gap-16 xl:gap-20">
                     <aside className="hidden lg:block lg:w-[220px] lg:shrink-0" aria-label={zh ? "作品分類" : "Portfolio categories"}>
                       <div className="sticky top-32">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground mb-6">
+                        <p className="text-[15px] font-medium text-muted-foreground mb-6">
                           {zh ? "產業" : "Industries"}
                         </p>
                         <nav className="flex flex-col border-b border-border">
                           <Link to="/portfolio/websites" aria-current={!category ? "page" : undefined} className={sideLink(!category)}>
                             <span>{zh ? "全部網站" : "All websites"}</span>
-                            <span className="text-[11px] tabular-nums">{items.length}</span>
+                            <span className="text-[15px] tabular-nums">{items.length}</span>
                           </Link>
                           {categories.map((c) => (
                             <Link
@@ -258,7 +258,7 @@ const Work = () => {
                               className={sideLink(category?.slug === c.slug)}
                             >
                               <span>{catLabel(c.name, lang)}</span>
-                              <span className="text-[11px] tabular-nums">{c.count}</span>
+                              <span className="text-[15px] tabular-nums">{c.count}</span>
                             </Link>
                           ))}
                         </nav>
@@ -288,11 +288,11 @@ const Work = () => {
                       {pagination.totalPages > 1 && (
                         <nav aria-label={zh ? "分頁" : "Pagination"} className="mt-16 pt-8 border-t border-border flex flex-wrap items-center justify-between gap-4">
                           {pagination.page > 1 ? (
-                            <Link to={pageUrl(pagination.page - 1)} className="text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70">
+                            <Link to={pageUrl(pagination.page - 1)} className="text-[15px] border-b border-foreground pb-1 hover:opacity-70">
                               ← {zh ? "上一頁" : "Previous"}
                             </Link>
                           ) : (
-                            <span aria-disabled="true" className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground/50">← {zh ? "上一頁" : "Previous"}</span>
+                            <span aria-disabled="true" className="text-[15px] text-muted-foreground/50">← {zh ? "上一頁" : "Previous"}</span>
                           )}
                           <div className="flex flex-wrap gap-2">
                             {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map((n) => (
@@ -302,11 +302,11 @@ const Work = () => {
                             ))}
                           </div>
                           {pagination.page < pagination.totalPages ? (
-                            <Link to={pageUrl(pagination.page + 1)} className="text-[11px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70">
+                            <Link to={pageUrl(pagination.page + 1)} className="text-[15px] border-b border-foreground pb-1 hover:opacity-70">
                               {zh ? "下一頁" : "Next"} →
                             </Link>
                           ) : (
-                            <span aria-disabled="true" className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground/50">{zh ? "下一頁" : "Next"} →</span>
+                            <span aria-disabled="true" className="text-[15px] text-muted-foreground/50">{zh ? "下一頁" : "Next"} →</span>
                           )}
                         </nav>
                       )}

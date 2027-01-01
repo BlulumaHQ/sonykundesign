@@ -1,15 +1,6 @@
-import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
-const PageTransition = ({ children }: { children: ReactNode }) => (
-  <motion.div
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-    transition={{ duration: 0.4, ease: "easeOut" }}
-  >
-    {children}
-  </motion.div>
-);
+/** Plain wrapper: pages swap at once, with a short CSS fade that never blocks scrolling. */
+const PageTransition = ({ children }: { children: ReactNode }) => <div className="page-in">{children}</div>;
 
 export default PageTransition;

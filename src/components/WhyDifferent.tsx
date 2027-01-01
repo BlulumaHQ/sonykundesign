@@ -98,21 +98,21 @@ const WhyDifferent = () => {
         <div className="hidden md:block">
           <div className="grid grid-cols-[0.8fr_1.2fr_1.5fr] border-b border-foreground">
             <div />
-            <div className="px-5 py-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            <div className="px-5 py-4 text-[15px] text-muted-foreground">
               {zh ? "三十秒的 AI 網站" : "A 30-second AI site"}
             </div>
-            <div className="px-5 py-4 bg-foreground text-background text-[11px] uppercase tracking-[0.18em]">
+            <div className="px-5 py-4 bg-foreground text-background text-[15px] ">
               {zh ? "找我做" : "Working with me"}
             </div>
           </div>
           {ROWS.map((r, i) => (
             <div key={i} className="grid grid-cols-[0.8fr_1.2fr_1.5fr] border-b border-border">
               <div className="py-5 pr-4 font-display text-xl tracking-tight">{r.label[lang]}</div>
-              <div className="px-5 py-5 text-sm leading-[1.6] text-foreground/70 flex gap-2.5 items-start">
+              <div className="px-5 py-5 text-base leading-[1.6] text-foreground/70 flex gap-2.5 items-start">
                 <Minus className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" />
                 <span>{r.ai[lang]}</span>
               </div>
-              <div className="px-5 py-5 text-sm md:text-base leading-[1.6] bg-muted/60 font-medium flex gap-2.5 items-start">
+              <div className="px-5 py-5 text-base leading-[1.6] bg-muted/60 font-medium flex gap-2.5 items-start">
                 <Check className="w-4 h-4 mt-1 shrink-0 text-[#5B7189]" strokeWidth={2.4} />
                 <span>{r.me[lang]}</span>
               </div>
@@ -125,7 +125,7 @@ const WhyDifferent = () => {
           {ROWS.map((r, i) => (
             <div key={i} className="border border-border p-4">
               <p className="font-display text-xl tracking-tight mb-3">{r.label[lang]}</p>
-              <p className="text-[14px] text-foreground/70 flex gap-2 items-start mb-3">
+              <p className="text-base text-foreground/70 flex gap-2 items-start mb-3">
                 <Minus className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>{r.ai[lang]}</span>
               </p>
@@ -172,11 +172,11 @@ const WhyDifferent = () => {
               </label>
             </div>
             <Turnstile error={error} />
-            {error && <p className="text-sm text-red-300">{error}</p>}
+            {error && <p className="text-base text-red-300">{error}</p>}
             <button
               type="submit"
               disabled={submitting}
-              className="group mt-2 inline-flex items-center justify-between gap-6 bg-background text-foreground px-7 py-5 text-[12px] uppercase tracking-[0.22em] hover:bg-background/90 disabled:opacity-60 sm:justify-self-start"
+              className="group mt-2 inline-flex items-center justify-between gap-6 bg-background text-foreground px-7 py-5 text-[15px] hover:bg-background/90 disabled:opacity-60 sm:justify-self-start"
             >
               {submitting ? (zh ? "送出中…" : "Sending…") : zh ? "幫我看網站" : "Check my website"}
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -86,15 +86,15 @@ export const CompareSection = () => {
             {COLS.map((c, i) => (
               <div key={i} className={`px-5 py-5 ${i === 0 ? "bg-foreground text-background" : ""}`}>
                 <p className="font-display text-xl tracking-tight">{c[lang]}</p>
-                <p className={`text-[11px] uppercase tracking-[0.18em] mt-1 ${i === 0 ? "text-background/65" : "text-muted-foreground"}`}>{c.sub[lang]}</p>
+                <p className={`text-[15px] mt-1 ${i === 0 ? "text-background/65" : "text-muted-foreground"}`}>{c.sub[lang]}</p>
               </div>
             ))}
           </div>
           {ROWS.map((r, ri) => (
             <div key={ri} className="grid grid-cols-[1.1fr_1.4fr_1.2fr_1.2fr] border-b border-border">
-              <div className="py-5 pr-4 text-[12px] uppercase tracking-[0.16em] text-muted-foreground">{r.label[lang]}</div>
+              <div className="py-5 pr-4 text-[15px] text-muted-foreground">{r.label[lang]}</div>
               {r.cells.map((cell, ci) => (
-                <div key={ci} className={`px-5 py-5 text-sm leading-[1.6] flex gap-2.5 items-start ${ci === 0 ? "bg-muted/60 font-medium" : "text-foreground/70"}`}>
+                <div key={ci} className={`px-5 py-5 text-base leading-[1.6] flex gap-2.5 items-start ${ci === 0 ? "bg-muted/60 font-medium" : "text-foreground/70"}`}>
                   {cell.good ? <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#5B7189]" strokeWidth={2.4} /> : cell.bad ? <Minus className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" /> : <span className="w-4 shrink-0" />}
                   <span>{cell[lang]}</span>
                 </div>
@@ -107,18 +107,18 @@ export const CompareSection = () => {
         <div className="lg:hidden grid sm:grid-cols-2 gap-4">
           {ROWS.map((r, ri) => (
             <div key={ri} className="border border-border">
-              <p className="px-4 pt-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{r.label[lang]}</p>
-              <div className="mx-4 mt-3 bg-foreground text-background px-4 py-3 text-sm flex gap-2 items-start">
+              <p className="px-4 pt-4 text-[15px] text-muted-foreground">{r.label[lang]}</p>
+              <div className="mx-4 mt-3 bg-foreground text-background px-4 py-3 text-base flex gap-2 items-start">
                 <Check className="w-4 h-4 mt-0.5 shrink-0" strokeWidth={2.4} />
                 <span>
-                  <span className="block text-[10px] uppercase tracking-[0.18em] text-background/65 mb-0.5">Sonykun Design</span>
+                  <span className="block text-[15px] text-background/65 mb-0.5">Sonykun Design</span>
                   {r.cells[0][lang]}
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-3 p-4 text-[13px] text-foreground/70">
+              <div className="grid grid-cols-2 gap-3 p-4 text-[15px] text-foreground/70">
                 {[1, 2].map((ci) => (
                   <div key={ci}>
-                    <span className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground mb-0.5">{COLS[ci][lang]}</span>
+                    <span className="block text-[15px] text-muted-foreground mb-0.5">{COLS[ci][lang]}</span>
                     {r.cells[ci][lang]}
                   </div>
                 ))}
@@ -171,25 +171,25 @@ export const PrintSection = () => {
                   width={1024}
                   height={1024}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  className="w-full h-full object-cover "
                 />
               </div>
               <div className="mt-4 flex items-baseline justify-between gap-3">
                 <p className="font-display text-lg md:text-xl tracking-tight">{p[lang]}</p>
                 <ArrowUpRight className="w-4 h-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
               </div>
-              <p className="text-sm text-muted-foreground mt-1">{zh ? p.subZh : p.subEn}</p>
+              <p className="text-base text-muted-foreground mt-1">{zh ? p.subZh : p.subEn}</p>
             </Link>
           ))}
         </div>
 
         <div className="mt-14 pt-8 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <p className="text-sm text-muted-foreground max-w-xl">
+          <p className="text-base text-muted-foreground max-w-xl">
             {zh ? "印刷費依數量與材質另計，會跟設計一起報價。" : "Printing is quoted with your design, based on quantity and material."}
           </p>
           <Link
             to="/quote"
-            className="group inline-flex items-center gap-4 bg-foreground text-background px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors self-start"
+            className="group inline-flex items-center gap-4 bg-foreground text-background px-6 py-4 text-[15px] hover:bg-foreground/85 transition-colors self-start"
           >
             {zh ? "詢問設計 + 印刷" : "Ask about design + print"}
             <ArrowUpRight className="w-4 h-4" />

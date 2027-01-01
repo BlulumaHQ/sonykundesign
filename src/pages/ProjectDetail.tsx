@@ -47,7 +47,7 @@ export const PortfolioProjectContent = ({ item }: { item: FeedItem }) => {
         <div className="container-wide">
           <nav
             aria-label={zh ? "麵包屑導覽" : "Breadcrumb"}
-            className="mb-10 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
+            className="mb-10 flex flex-wrap items-center gap-2 text-[15px] text-muted-foreground"
           >
             <Link to="/" className="hover:text-foreground">{zh ? "首頁" : "Home"}</Link>
             <span aria-hidden="true">/</span>
@@ -67,7 +67,7 @@ export const PortfolioProjectContent = ({ item }: { item: FeedItem }) => {
           </h1>
 
           <div className="mt-12 md:mt-16 grid grid-cols-12 gap-8 md:gap-12 pt-8 border-t border-border">
-            <dl className="col-span-12 md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-y-6 gap-x-8 text-[11px] uppercase tracking-[0.18em]">
+            <dl className="col-span-12 md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-y-6 gap-x-8 text-[15px] ">
               {categoryName && (
                 <div>
                   <dt className="text-muted-foreground mb-2">{zh ? "產業" : "Industry"}</dt>
@@ -98,7 +98,7 @@ export const PortfolioProjectContent = ({ item }: { item: FeedItem }) => {
                   href={item.live_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-between gap-6 bg-foreground text-background px-6 py-4 text-[12px] uppercase tracking-[0.22em] hover:bg-foreground/85 transition-colors"
+                  className="group inline-flex items-center justify-between gap-6 bg-foreground text-background px-6 py-4 text-[15px] hover:bg-foreground/85 transition-colors"
                 >
                   {zh ? "瀏覽網站" : "Visit website"}
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -120,7 +120,7 @@ export const PortfolioProjectContent = ({ item }: { item: FeedItem }) => {
           <div className="container-wide">
             <div className="flex items-end justify-between mb-12">
               <h2 className="heading-section">{zh ? "頁面" : "Pages"}</h2>
-              <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground tabular-nums">
+              <span className="text-[15px] text-muted-foreground tabular-nums">
                 {String(pages.length).padStart(2, "0")}
               </span>
             </div>
@@ -131,7 +131,7 @@ export const PortfolioProjectContent = ({ item }: { item: FeedItem }) => {
                     <img src={image.url} alt={image.caption || item.title} loading="lazy" decoding="async" className="block h-auto w-full" />
                   </div>
                   {image.caption && (
-                    <figcaption className="mt-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{image.caption}</figcaption>
+                    <figcaption className="mt-3 text-[15px] text-muted-foreground">{image.caption}</figcaption>
                   )}
                 </figure>
               ))}
@@ -160,10 +160,10 @@ export const PortfolioProjectContent = ({ item }: { item: FeedItem }) => {
 
       <section className="py-16 md:py-20 border-t border-border">
         <div className="container-wide flex flex-wrap items-center justify-between gap-6">
-          <Link to="/portfolio" className="text-[12px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70">
+          <Link to="/portfolio" className="text-[15px] border-b border-foreground pb-1 hover:opacity-70">
             ← {zh ? "全部作品" : "All projects"}
           </Link>
-          <Link to="/contact" className="text-[12px] uppercase tracking-[0.22em] border-b border-foreground pb-1 hover:opacity-70">
+          <Link to="/contact" className="text-[15px] border-b border-foreground pb-1 hover:opacity-70">
             {zh ? "取得免費預覽" : "Get your free preview"} →
           </Link>
         </div>

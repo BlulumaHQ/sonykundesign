@@ -38,7 +38,7 @@ const HomeFeaturedWork = () => {
               role="tab"
               aria-selected={active}
               onClick={() => setTab(t.id)}
-              className={`px-4 py-2 text-[12px] uppercase tracking-[0.16em] border transition-colors ${
+              className={`px-4 py-2 text-[15px] border transition-colors ${
                 active ? "bg-foreground text-background border-foreground" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
               }`}
             >
