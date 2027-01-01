@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createServer, type Plugin, type ResolvedConfig } from "vite";
 import { cleanHtml } from "./cleanHtml";
+import { pagePreloads, readManifest, styledHtml } from "./styledHtml";
 import { GUIDE_LIVE, NOINDEX, ROUTE_META, SITE } from "../src/lib/seoRoutes";
 import { pageMeta, pageMetaZh, homeContent, servicesContent, pricingContent, localBusinessJsonLd } from "../src/i18n/pageContent";
 import { HREFLANG, localizePath, type UrlLang as Lang, type UrlLocale } from "../src/lib/locale";
@@ -34,6 +35,7 @@ interface Page {
   lastmod?: string;
   jsonLd?: object[];
   body?: string;
+  styled?: boolean; // body carries the site's own classes: show it straight away
 }
 
 const esc = (s: string) =>
@@ -49,12 +51,23 @@ const crumbs = (lang: Lang, items: { name: string; path: string }[]) => ({
 const setTag = (html: string, re: RegExp, tag: string) =>
   re.test(html) ? html.replace(re, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 
+/** Chinese pages load their own Chinese fonts. English pages load none: the few 中文 labels use system fonts. */
+const zhFonts = (family: string) => {
+  if (!family) return "";
+  const href = `https://fonts.googleapis.com/css2?${family}&display=swap`;
+  return `<link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="${href}" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="${href}" /></noscript>`;
+};
+
 function render(template: string, p: Page) {
   const t = esc(p.title);
   const d = esc(p.description);
   const img = esc(p.image ?? DEFAULT_IMAGE);
   const canonical = abs(p.path, p.enOnly ? "en" : p.lang);
   let html = template.replace(/<html lang="[^"]*">/, `<html lang="${p.lang === "zh" ? "zh-Hant" : "en"}">`);
+  html = html.replace("<!-- zh-fonts -->", zhFonts(p.lang === "zh" ? "family=Noto+Sans+TC:wght@400;500;700" : ""));
   html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${t}</title>`);
   html = setTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${d}">`);
   html = setTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}">`);
@@ -87,8 +100,8 @@ function render(template: string, p: Page) {
     const hide = "position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none";
     const show = `<noscript><style>[data-prerender]{position:static!important;overflow:visible!important;opacity:1!important;pointer-events:auto!important;max-width:760px;margin:0 auto;padding:24px;line-height:1.6}</style></noscript>`;
     html = html
-      .replace("</head>", () => `  ${show}\n</head>`)
-      .replace('<div id="root"></div>', () => `<div id="root"><div data-prerender style="${hide}">${p.body}</div></div>`);
+      .replace("</head>", () => `  ${p.styled ? "" : show}\n</head>`)
+      .replace('<div id="root"></div>', () => `<div id="root"><div data-prerender${p.styled ? "" : ` style="${hide}"`}>${p.body}</div></div>`);
   }
   return html;
 }
@@ -291,7 +304,7 @@ function portfolioPages(rows: FeedRow[]): Page[] {
 }
 
 /** Fill in `body` for every page that has its own React route, from the real components. */
-async function addPageText(pages: Page[], config: ResolvedConfig, rows: FeedRow[]) {
+async function addPageText(pages: Page[], config: ResolvedConfig, rows: FeedRow[], manifest: ReturnType<typeof readManifest>) {
   // The dev server compiles JSX for React's development runtime, which is empty under NODE_ENV=production.
   const env = process.env.NODE_ENV;
   process.env.NODE_ENV = "development";
@@ -304,12 +317,19 @@ async function addPageText(pages: Page[], config: ResolvedConfig, rows: FeedRow[
     optimizeDeps: { noDiscovery: true, include: [] },
   });
   try {
-    const { renderRoute } = (await server.ssrLoadModule("/src/prerender.tsx")) as { renderRoute: (p: string, l: Lang, feed?: FeedRow[]) => string };
+    const { renderRoute, ready } = (await server.ssrLoadModule("/src/prerender.tsx")) as { renderRoute: (p: string, l: Lang, feed?: FeedRow[]) => string; ready: () => Promise<unknown> };
+    await ready();
     for (const p of pages) {
       // Project and category pages load the CMS feed in the browser, so hand it to the render.
       // If that fails they keep the short text built from the feed in portfolioPages.
       const isFeedPage = p.path.startsWith("/portfolio/");
       try {
+        // Pages that need the CMS feed keep the plain text version; every other page is shown as it will look.
+        if (!p.path.startsWith("/portfolio")) {
+          p.body = styledHtml(renderRoute(p.path, p.lang), config.root, manifest);
+          p.styled = true;
+          continue;
+        }
         let text = cleanHtml(renderRoute(p.path, p.lang, isFeedPage ? rows : undefined));
         if (isFeedPage) {
           const slug = p.path.slice("/portfolio/".length);
@@ -350,6 +370,7 @@ function renderCn(html: string, p: Page) {
   const zhUrl = abs(p.path, "zh");
   const cnUrl = abs(p.path, "zh-cn");
   let out = html
+    .replaceAll("family=Noto+Sans+TC", "family=Noto+Sans+SC")
     .replace('<html lang="zh-Hant">', '<html lang="zh-Hans">')
     .replace(`<link rel="canonical" href="${zhUrl}">`, `<link rel="canonical" href="${cnUrl}">`)
     .replace(`<meta property="og:url" content="${zhUrl}">`, `<meta property="og:url" content="${cnUrl}">`)
@@ -396,6 +417,7 @@ export default function prerenderPlugin(): Plugin {
       if (!fs.existsSync(indexFile)) return;
       const template = fs.readFileSync(indexFile, "utf8");
       const pages = staticPages(config.root);
+      const manifest = readManifest(outDir);
       let rows: FeedRow[] = [];
       try {
         rows = await fetchPortfolio();
@@ -405,14 +427,16 @@ export default function prerenderPlugin(): Plugin {
         config.logger.warn(`sonykun-prerender: portfolio skipped (${(e as Error).message})`);
       }
       try {
-        await addPageText(pages, config, rows);
+        await addPageText(pages, config, rows, manifest);
       } catch (e) {
         config.logger.warn(`sonykun-prerender: page text skipped (${(e as Error).message})`);
       }
       // First paint: start the headline font, and on the homepage the first two work pictures, with the HTML itself.
       const font = fs.readdirSync(path.join(outDir, "assets")).find((f) => /^special-gothic-latin-standard-normal.*\.woff2$/.test(f));
       const shot = (n: string) => `<link rel="preload" as="image" imagesrcset="/images/work/${n}-sm.webp 560w, /images/work/${n}.webp 960w" imagesizes="(max-width: 767px) 50vw, 25vw" fetchpriority="high">`;
+      const preloads = pagePreloads(path.join(config.root, "src/components/AnimatedRoutes.tsx"), manifest);
       const heads = (route: string) => [
+        preloads(route),
         font ? `<link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin>` : "",
         ...(route === "/" ? [shot("kaolin-branding-1"), shot("gbao-branding-3")] : []),
       ].join("");

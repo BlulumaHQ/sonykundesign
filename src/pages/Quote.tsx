@@ -164,7 +164,7 @@ const Quote = () => {
         <div className="container-wide">
           <span className="eyebrow">{zh ? "即時報價" : "Instant quote"}</span>
           <h1 className="heading-section max-w-3xl">{zh ? "選一選，馬上看到參考價" : "Pick what you need. See your price now."}</h1>
-          <p className="mt-5 text-base text-foreground/70 max-w-2xl leading-[1.7]">
+          <p className="mt-5 text-base text-foreground/80 max-w-2xl leading-[1.7]">
             {zh
               ? "價格跟價目表一樣，每位客戶都相同。這是參考價範圍，看過你的內容後我會給你正式報價。"
               : "Same public prices for every client. This is a reference range — I'll confirm the final quote once I've seen your content."}

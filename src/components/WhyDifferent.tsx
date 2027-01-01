@@ -87,7 +87,7 @@ const WhyDifferent = () => {
             <span className="eyebrow">{zh ? "AI 時代的設計師" : "A designer in the AI era"}</span>
             <h2 className="heading-section">{zh ? "我為什麼不一樣？" : "Why am I different?"}</h2>
           </div>
-          <p className="col-span-12 lg:col-span-5 text-base md:text-lg text-foreground/70 leading-[1.7]">
+          <p className="col-span-12 lg:col-span-5 text-base md:text-lg text-foreground/80 leading-[1.7]">
             {zh
               ? "現在 AI 三十秒就能生出一個網站，人人都會下指令。我也用 AI，它讓我做得更快；但每個設計決定都是我做的。你付錢買的，是背後二十年的判斷力。"
               : "AI can make a website in 30 seconds now, and anyone can type a prompt. I use AI too. It makes me faster, but every design decision is still mine. What you pay for is 20 years of judgment."}
@@ -108,7 +108,7 @@ const WhyDifferent = () => {
           {ROWS.map((r, i) => (
             <div key={i} className="grid grid-cols-[0.8fr_1.2fr_1.5fr] border-b border-border">
               <div className="py-5 pr-4 font-display text-xl tracking-tight">{r.label[lang]}</div>
-              <div className="px-5 py-5 text-base leading-[1.6] text-foreground/70 flex gap-2.5 items-start">
+              <div className="px-5 py-5 text-base leading-[1.6] text-foreground/80 flex gap-2.5 items-start">
                 <Minus className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" />
                 <span>{r.ai[lang]}</span>
               </div>
@@ -125,7 +125,7 @@ const WhyDifferent = () => {
           {ROWS.map((r, i) => (
             <div key={i} className="border border-border p-4">
               <p className="font-display text-xl tracking-tight mb-3">{r.label[lang]}</p>
-              <p className="text-base text-foreground/70 flex gap-2 items-start mb-3">
+              <p className="text-base text-foreground/80 flex gap-2 items-start mb-3">
                 <Minus className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>{r.ai[lang]}</span>
               </p>

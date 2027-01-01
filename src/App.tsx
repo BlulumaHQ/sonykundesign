@@ -1,8 +1,5 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
+import { LazyMotion } from "framer-motion";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { localeFromPath, prefixFor } from "@/lib/locale";
 
@@ -11,22 +8,18 @@ import AnimatedRoutes from "@/components/AnimatedRoutes";
 import GlobalScrollAnimations from "@/components/GlobalScrollAnimations";
 import MobileBottomCTA from "@/components/MobileBottomCTA";
 
-const queryClient = new QueryClient();
+const motionFeatures = () => import("@/lib/motionFeatures").then((m) => m.default);
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
+    <LazyMotion features={motionFeatures}>
       <LanguageProvider>
-        <Toaster />
-        <Sonner />
         <BrowserRouter basename={basename}>
           <AnimatedRoutes />
           <MobileBottomCTA />
           <GlobalScrollAnimations />
         </BrowserRouter>
       </LanguageProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+    </LazyMotion>
 );
 
 export default App;

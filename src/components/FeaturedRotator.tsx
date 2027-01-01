@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { usePortfolioFeed, type FeedItem } from "@/lib/portfolioFeed";
 import { categoryZhLookup, serviceLabel } from "@/lib/feedLabels";

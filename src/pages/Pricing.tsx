@@ -102,7 +102,7 @@ const Pricing = () => {
             />
             <p
               data-reveal
-              className="text-subtitle max-w-2xl mt-10 text-foreground/70"
+              className="text-subtitle max-w-2xl mt-10 text-foreground/80"
             >
               {c.header.subtext[lang]}
             </p>
@@ -216,7 +216,7 @@ const Pricing = () => {
                 );
               })}
             </div>
-            <p className="text-base md:text-xl text-foreground/70 italic max-w-3xl mt-16 leading-[1.55]">
+            <p className="text-base md:text-xl text-foreground/80 italic max-w-3xl mt-16 leading-[1.55]">
               "{c.branding.closingLine[lang]}"
             </p>
           </div>

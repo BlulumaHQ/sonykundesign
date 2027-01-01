@@ -77,7 +77,7 @@ export const InsightArticle = () => {
           <div className="container-wide grid md:grid-cols-[1fr_auto] gap-10 items-end">
             <div>
               <h2 className="font-display text-[32px] md:text-[56px] leading-[1.15] tracking-[-0.02em]">{zh ? "想找人幫你看一眼？" : "Want a second pair of eyes?"}</h2>
-              <p className="mt-5 text-lg text-foreground/70 max-w-xl leading-[1.6]">{zh ? "把網址傳給我，我免費幫你檢查，告訴你最該先修哪裡。" : "Send me your address and I'll check it for free and tell you what I'd fix first."}</p>
+              <p className="mt-5 text-lg text-foreground/80 max-w-xl leading-[1.6]">{zh ? "把網址傳給我，我免費幫你檢查，告訴你最該先修哪裡。" : "Send me your address and I'll check it for free and tell you what I'd fix first."}</p>
             </div>
             <Link to="/#free-website-check" className="group inline-flex items-center gap-4 bg-foreground text-background px-8 py-5 rounded-full text-base font-medium hover:bg-foreground/90">
               {zh ? "免費網站健檢" : "Free website check"}

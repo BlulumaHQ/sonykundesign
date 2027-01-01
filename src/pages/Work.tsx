@@ -146,7 +146,7 @@ const Work = () => {
             ) : (
               <SplitTextReveal key={heroTitle} as="h1" text={heroTitle} className="heading-hero" />
             )}
-            <p data-reveal className="text-subtitle max-w-2xl mt-10 text-foreground/70">
+            <p data-reveal className="text-subtitle max-w-2xl mt-10 text-foreground/80">
               {invalid
                 ? zh
                   ? "這個作品或分類不存在，請瀏覽全部作品。"

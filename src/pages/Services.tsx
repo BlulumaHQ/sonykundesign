@@ -40,7 +40,7 @@ const ServiceChapter = ({ index, block, lang }: ServiceBlockProps) => (
           </h2>
           <p
             data-reveal
-            className="text-subtitle max-w-2xl mb-16 text-foreground/70"
+            className="text-subtitle max-w-2xl mb-16 text-foreground/80"
           >
             {block.body[lang]}
           </p>
@@ -137,7 +137,7 @@ const Services = () => {
             />
             <p
               data-reveal
-              className="text-subtitle max-w-2xl mt-10 text-foreground/70"
+              className="text-subtitle max-w-2xl mt-10 text-foreground/80"
             >
               {c.hero.subtext[lang]}
             </p>

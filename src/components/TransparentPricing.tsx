@@ -1,5 +1,5 @@
 import { Shield, Server } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const TransparentPricing = () => {

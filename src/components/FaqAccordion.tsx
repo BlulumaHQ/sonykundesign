@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
 
 export interface FaqItem {
@@ -50,6 +50,7 @@ const FaqColumn = ({ items }: ColumnProps) => {
                 </motion.div>
               )}
             </AnimatePresence>
+            {!isOpen && <p hidden>{item.a}</p>}
           </li>
         );
       })}

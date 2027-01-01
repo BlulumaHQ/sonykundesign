@@ -73,7 +73,7 @@ const IndustryTiles = ({ exclude, small }: { exclude?: string; small?: boolean }
             <div className={`flex flex-1 items-start justify-between gap-4 ${small ? "p-4 md:p-5" : "p-5 md:p-6"}`}>
               <div>
                 <h3 className={small ? "text-lg" : "text-2xl"}>{g.name}</h3>
-                {!small && <p className="mt-2 text-[15px] text-foreground/70">{g.teaser}</p>}
+                {!small && <p className="mt-2 text-[15px] text-foreground/80">{g.teaser}</p>}
               </div>
               <ArrowUpRight className="mt-1.5 w-5 h-5 shrink-0 text-slate transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </div>
@@ -200,7 +200,7 @@ const Industry = ({ g }: { g: GuideIndustry }) => {
             <div className="mx-auto max-w-[340px] border border-foreground">
               <HomeWireframe slug={g.slug} name={g.name} />
             </div>
-            <figcaption className="mt-4 text-center text-sm text-foreground/70">示意圖，我自己畫的，不是真實客戶的網站。</figcaption>
+            <figcaption className="mt-4 text-center text-sm text-foreground/80">示意圖，我自己畫的，不是真實客戶的網站。</figcaption>
           </figure>
           <div className="lg:col-span-7">
             <h2 className={H2}>{g.wireTitle}</h2>

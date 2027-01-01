@@ -29,7 +29,7 @@ const RichmondWebDesign = () => {
             <div className="container-wide">
               <span className="eyebrow">{c.eyebrow[lang]}</span>
               <SplitTextReveal as="h1" text={c.h1[lang]} className="heading-hero" />
-              <p data-reveal className="text-subtitle max-w-2xl mt-10 text-foreground/70">
+              <p data-reveal className="text-subtitle max-w-2xl mt-10 text-foreground/80">
                 {c.answer[lang]}
               </p>
             </div>

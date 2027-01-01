@@ -1,22 +1,28 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import PageTransition from "./PageTransition";
 import SiteHead from "./SiteHead";
-import Index from "@/pages/Index";
-import Work, { LegacyPortfolioRedirect } from "@/pages/Work";
-import CaseStudyIndex from "@/pages/CaseStudyIndex";
-import CaseStudy from "@/pages/CaseStudy";
-import Services from "@/pages/Services";
-import Contact from "@/pages/Contact";
-import Quote from "@/pages/Quote";
-import Pricing from "@/pages/Pricing";
-import Craigslist from "@/pages/Craigslist";
-import Privacy from "@/pages/Privacy";
-import Terms from "@/pages/Terms";
-import NotFound from "@/pages/NotFound";
-import ThankYou from "@/pages/ThankYou";
-import RichmondWebDesign from "@/pages/RichmondWebDesign";
-import WebsiteGuide from "@/pages/WebsiteGuide";
-import { InsightArticle, InsightsIndex } from "@/pages/Insights";
+import { Suspense } from "react";
+import { lazyPage } from "@/lib/lazyPage";
+
+// Each page is its own file, so a visitor downloads only the page they open.
+const Index = lazyPage(["/"], () => import("@/pages/Index").then((m) => m.default));
+const Work = lazyPage(["/portfolio", "/portfolio/:category", "/portfolio/:category/page/:page", "/portfolio/page/:page"], () => import("@/pages/Work").then((m) => m.default));
+const LegacyPortfolioRedirect = lazyPage(["/work", "/work/:slug"], () => import("@/pages/Work").then((m) => m.LegacyPortfolioRedirect));
+const CaseStudyIndex = lazyPage(["/case-study"], () => import("@/pages/CaseStudyIndex").then((m) => m.default));
+const CaseStudy = lazyPage(["/case-study/:slug"], () => import("@/pages/CaseStudy").then((m) => m.default));
+const Services = lazyPage(["/services"], () => import("@/pages/Services").then((m) => m.default));
+const Contact = lazyPage(["/contact"], () => import("@/pages/Contact").then((m) => m.default));
+const Quote = lazyPage(["/quote"], () => import("@/pages/Quote").then((m) => m.default));
+const Pricing = lazyPage(["/pricing"], () => import("@/pages/Pricing").then((m) => m.default));
+const Craigslist = lazyPage(["/craigslist"], () => import("@/pages/Craigslist").then((m) => m.default));
+const Privacy = lazyPage(["/privacy"], () => import("@/pages/Privacy").then((m) => m.default));
+const Terms = lazyPage(["/terms"], () => import("@/pages/Terms").then((m) => m.default));
+const NotFound = lazyPage(["*"], () => import("@/pages/NotFound").then((m) => m.default));
+const ThankYou = lazyPage(["/thank-you"], () => import("@/pages/ThankYou").then((m) => m.default));
+const RichmondWebDesign = lazyPage(["/website-design-richmond-bc"], () => import("@/pages/RichmondWebDesign").then((m) => m.default));
+const WebsiteGuide = lazyPage(["/website-guide", "/website-guide/:slug"], () => import("@/pages/WebsiteGuide").then((m) => m.default));
+const InsightArticle = lazyPage(["/insights/:slug"], () => import("@/pages/Insights").then((m) => m.InsightArticle));
+const InsightsIndex = lazyPage(["/insights"], () => import("@/pages/Insights").then((m) => m.InsightsIndex));
 
 const wrap = (el: JSX.Element) => <PageTransition>{el}</PageTransition>;
 
@@ -25,6 +31,7 @@ const AnimatedRoutes = () => {
   return (
     <>
     <SiteHead />
+      <Suspense fallback={<div className="min-h-screen" />}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={wrap(<Index />)} />
         <Route path="/work" element={<LegacyPortfolioRedirect />} />
@@ -50,6 +57,7 @@ const AnimatedRoutes = () => {
         <Route path="/thank-you" element={wrap(<ThankYou />)} />
         <Route path="*" element={wrap(<NotFound />)} />
       </Routes>
+      </Suspense>
     </>
   );
 };

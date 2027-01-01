@@ -69,7 +69,7 @@ const Contact = () => {
               className="heading-hero"
             />
             <div className="mt-10 grid grid-cols-12 gap-6 md:gap-12 items-end">
-              <p className="col-span-12 md:col-span-7 text-subtitle text-foreground/70 max-w-2xl">
+              <p className="col-span-12 md:col-span-7 text-subtitle text-foreground/80 max-w-2xl">
                 {isZh
                   ? "告訴我您的業務與需求 — 我會在 1–2 個工作天內回覆，並為您打造一個完全免費、可即時瀏覽的網站預覽。付款前先看到成果。"
                   : "Tell me about your business and what you're looking for. I'll respond within 1–2 business days with a free, browseable preview of your website — you see the result before you pay."}

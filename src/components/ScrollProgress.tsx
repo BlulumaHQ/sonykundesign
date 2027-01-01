@@ -1,4 +1,4 @@
-import { motion, useScroll } from "framer-motion";
+import { m as motion, useScroll } from "framer-motion";
 
 const ScrollProgress = () => {
   const { scrollYProgress } = useScroll();

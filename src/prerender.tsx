@@ -7,6 +7,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import AnimatedRoutes from "@/components/AnimatedRoutes";
 import { seedFeed, type FeedItem } from "@/lib/portfolioFeed";
+import { preloadAllPages } from "@/lib/lazyPage";
+
+/** Load every page first: rendering cannot wait for a page file. */
+export const ready = () => preloadAllPages();
 
 export function renderRoute(path: string, lang: "en" | "zh", feed?: FeedItem[]) {
   seedFeed(feed);

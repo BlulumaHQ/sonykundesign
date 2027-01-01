@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
 import Turnstile from "./Turnstile";
 import { useLanguage } from "@/i18n/LanguageContext";

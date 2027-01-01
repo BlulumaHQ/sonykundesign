@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import logo from "@/assets/logo.svg";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -16,7 +16,7 @@ const Header = () => {
   const location = useLocation();
   const { lang, locale, setLocale } = useLanguage();
   const LOCALES: { id: UrlLocale; label: string; aria: string }[] = [
-    { id: "en", label: "EN", aria: "English" },
+    { id: "en", label: "EN", aria: "EN, English" },
     { id: "zh", label: "繁", aria: "繁體中文" },
     { id: "zh-cn", label: "简", aria: "简体中文" },
   ];

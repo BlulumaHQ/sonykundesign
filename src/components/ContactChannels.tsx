@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { MessageCircle, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { CHANNEL_ICON_PATHS } from "@/data/channelIcons";
@@ -177,7 +177,7 @@ export const ContactChannelsSection = () => {
             <span className="eyebrow">{zh ? "直接找我" : "Talk to me"}</span>
             <h2 className="heading-section">{zh ? "用你最習慣的方式，直接找我" : "Message me on the app you already use"}</h2>
           </div>
-          <p className="col-span-12 md:col-span-5 text-base text-foreground/70 leading-[1.7]">
+          <p className="col-span-12 md:col-span-5 text-base text-foreground/80 leading-[1.7]">
             {zh
               ? "沒有客服、沒有轉接。你傳來的每一則訊息，都是我本人看、我本人回。"
               : "No call centre, no hand-offs. Every message you send is read and answered by me."}

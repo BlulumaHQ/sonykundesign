@@ -1,8 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
+import { PostgrestClient } from "@supabase/postgrest-js";
 
-// Public read-only CMS access; this client never persists an auth session.
-export const cms = createClient(
-  "https://uzdjwpkgldzhnoxjeyrw.supabase.co",
-  "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi",
-  { auth: { persistSession: false } },
-);
+// Public read-only CMS access. Only the query part of supabase-js, so visitors do not download the rest.
+export const cms = new PostgrestClient("https://uzdjwpkgldzhnoxjeyrw.supabase.co/rest/v1", {
+  headers: { apikey: "sb_publishable_ifsg2zxajGqu19GsJ2X4RQ_KHBHGIvi" },
+});

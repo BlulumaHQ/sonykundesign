@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const CustomCursor = () => {
   const [pos, setPos] = useState({ x: 0, y: 0 });

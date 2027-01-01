@@ -72,7 +72,7 @@ export const CompareSection = () => {
             <span className="eyebrow">{zh ? "三種選擇比一比" : "Compare your options"}</span>
             <h2 className="heading-section">{zh ? "人人都會煮飯，好餐廳還是有人排隊" : "Everyone can cook. Some meals are still worth a chef."}</h2>
           </div>
-          <p className="col-span-12 lg:col-span-5 text-base text-foreground/70 leading-[1.7]">
+          <p className="col-span-12 lg:col-span-5 text-base text-foreground/80 leading-[1.7]">
             {zh
               ? "工具人人都有。差別在於誰來判斷什麼好看、什麼能幫你賺錢。"
               : "Everyone has the same tools now. The difference is who decides what looks right and what actually brings you customers."}
@@ -94,7 +94,7 @@ export const CompareSection = () => {
             <div key={ri} className="grid grid-cols-[1.1fr_1.4fr_1.2fr_1.2fr] border-b border-border">
               <div className="py-5 pr-4 text-[15px] text-muted-foreground">{r.label[lang]}</div>
               {r.cells.map((cell, ci) => (
-                <div key={ci} className={`px-5 py-5 text-base leading-[1.6] flex gap-2.5 items-start ${ci === 0 ? "bg-muted/60 font-medium" : "text-foreground/70"}`}>
+                <div key={ci} className={`px-5 py-5 text-base leading-[1.6] flex gap-2.5 items-start ${ci === 0 ? "bg-muted/60 font-medium" : "text-foreground/80"}`}>
                   {cell.good ? <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#5B7189]" strokeWidth={2.4} /> : cell.bad ? <Minus className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" /> : <span className="w-4 shrink-0" />}
                   <span>{cell[lang]}</span>
                 </div>
@@ -115,7 +115,7 @@ export const CompareSection = () => {
                   {r.cells[0][lang]}
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-3 p-4 text-[15px] text-foreground/70">
+              <div className="grid grid-cols-2 gap-3 p-4 text-[15px] text-foreground/80">
                 {[1, 2].map((ci) => (
                   <div key={ci}>
                     <span className="block text-[15px] text-muted-foreground mb-0.5">{COLS[ci][lang]}</span>
@@ -153,7 +153,7 @@ export const PrintSection = () => {
             <h2 className="heading-section">{zh ? "設計好，直接幫你印" : "Designed, then printed for you"}</h2>
           </div>
           <div className="col-span-12 lg:col-span-5">
-            <p className="text-base text-foreground/70 leading-[1.7]">
+            <p className="text-base text-foreground/80 leading-[1.7]">
               {zh
                 ? "從名片到周邊商品，我設計、親自校對印刷檔、幫你下單。你只付一張單，等收貨就好。"
                 : "From business cards to merch: I design it, proof the print files myself and place the order. One invoice, delivered to your door."}
