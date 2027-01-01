@@ -12,6 +12,9 @@ const TILES = [
 ].map((t) => ({ ...BRANDS.find((b) => b.slug === t.slug)!, start: t.start }));
 
 const STEP_MS = 2600;
+const small = (src: string) => src.replace(/\.webp$/, "-sm.webp");
+/** Phones show two tiles per row, desktops four: a 560px copy is enough for most screens. */
+const pic = (src: string) => ({ src: small(src), srcSet: `${small(src)} 560w, ${src} 960w`, sizes: "(max-width: 767px) 50vw, 25vw" });
 
 /**
  * The hero: one tile at a time wipes to its next picture. The page itself never moves,
@@ -33,7 +36,10 @@ const WorkWall = () => {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    TILES.forEach((t) => t.images.forEach((src) => { new Image().src = src; }));
+    // The pictures behind the first four wait until the page is ready, so they never slow the first screen.
+    const warm = window.setTimeout(() => TILES.forEach((t) => t.images.forEach((src) => {
+      const im = new Image(); const p = pic(src); im.sizes = p.sizes; im.srcset = p.srcSet;
+    })), 1800);
     let visible = true;
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     if (wall.current) io.observe(wall.current);
@@ -42,7 +48,7 @@ const WorkWall = () => {
       if (!visible || hold.current || document.hidden) return;
       advance(order[turn.current++ % order.length]);
     }, STEP_MS);
-    return () => { window.clearInterval(id); io.disconnect(); };
+    return () => { window.clearTimeout(warm); window.clearInterval(id); io.disconnect(); };
   }, []);
 
   return (
@@ -51,8 +57,8 @@ const WorkWall = () => {
         <li key={t.slug} style={{ ["--i" as string]: i }}>
           <Link to={`/portfolio/branding#${t.slug}`} onMouseEnter={() => advance(i)}>
             <span className="wall-pic">
-              <img src={t.images[prev[i]]} alt="" width={960} height={1200} />
-              <img key={shown[i]} className="wall-new" src={t.images[shown[i]]} alt={`${t.name}: ${t.what[lang]}`} width={960} height={1200} />
+              <img {...pic(t.images[prev[i]])} alt="" width={960} height={1200} />
+              <img key={shown[i]} className="wall-new" {...pic(t.images[shown[i]])} {...(i < 2 ? { fetchpriority: "high" } : {})} alt={`${t.name}: ${t.what[lang]}`} width={960} height={1200} />
             </span>
             <span className="wall-name"><b>{t.name}</b><span>{t.what[lang]}</span></span>
           </Link>

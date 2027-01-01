@@ -199,6 +199,8 @@ const CLIENT_ROUTE = /^(\/zh|\/zh-cn)?(\/(work|portfolio|case-study)(\/.*)?|\/cr
 function withHeaders(req: Request, res: Response): Response {
   const host = new URL(req.url).hostname.replace(/\.$/, "");
   const headers = new Headers(res.headers);
+  headers.set("Strict-Transport-Security", "max-age=31536000");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Content-Security-Policy", "frame-ancestors 'self'");

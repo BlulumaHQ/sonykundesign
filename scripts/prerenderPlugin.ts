@@ -409,12 +409,19 @@ export default function prerenderPlugin(): Plugin {
       } catch (e) {
         config.logger.warn(`sonykun-prerender: page text skipped (${(e as Error).message})`);
       }
+      // First paint: start the headline font, and on the homepage the first two work pictures, with the HTML itself.
+      const font = fs.readdirSync(path.join(outDir, "assets")).find((f) => /^special-gothic-latin-standard-normal.*\.woff2$/.test(f));
+      const shot = (n: string) => `<link rel="preload" as="image" imagesrcset="/images/work/${n}-sm.webp 560w, /images/work/${n}.webp 960w" imagesizes="(max-width: 767px) 50vw, 25vw" fetchpriority="high">`;
+      const heads = (route: string) => [
+        font ? `<link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin>` : "",
+        ...(route === "/" ? [shot("kaolin-branding-1"), shot("gbao-branding-3")] : []),
+      ].join("");
       for (const p of pages) {
         // /contact -> contact.html: served at /contact on Netlify and Cloudflare Pages without a trailing-slash redirect.
         const rel = localizePath(p.path, p.lang);
         const file = rel === "/" ? indexFile : path.join(outDir, `${rel.slice(1)}.html`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        const html = render(template, p);
+        const html = render(template, p).replace("</head>", () => `${heads(p.path)}</head>`);
         fs.writeFileSync(file, html);
         if (p.lang === "zh" && !p.enOnly) {
           const cnRel = localizePath(p.path, "zh-cn");
