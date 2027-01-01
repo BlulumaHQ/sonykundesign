@@ -79,7 +79,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
             </p>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.15}>
+          <div>{/* No entrance animation: the form must be there the moment a visitor scrolls to it. */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <input type="hidden" name="source" value={source} />
               {UTM_KEYS.map((k) => {
@@ -197,7 +197,7 @@ const ContactSection = ({ source = "sonykun.ca home form", embedded = false }: C
                 </Button>
               </div>
             </form>
-          </ScrollReveal>
+          </div>
         </div>
       </div>
     </section>
