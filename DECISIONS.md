@@ -2,6 +2,7 @@
 
 新的放最上面。格式：`- YYYY-MM-DD：決定內容（為什麼）`。資料來源：wrangler.jsonc、netlify.toml、AGENTS.md 與 git commit 訊息。
 
+- 2027-01-01｜上線檢查有紅燈就不上線：main 檢查過才推到 live 分支，Cloudflare 從 live 部署｜12 月 18 次紅燈有 16 次已上線｜Claude 提出，Sony 同意先修漏洞
 - 2026-12-31：Logo 與品牌頁加入 Kaolin（Sony 自己的白卡品牌，三張灰色混凝土場景）。Sony：「畫一些作品牆，放到該放的公司去」。
 - 2026-12-31：〈5 件事〉文章封面改用 Sony 本人在工作室的照片（文章用「I」寫，原本的髮廊老闆會被當成作者）。Sony 同意。
 - 2026-12-31：新增 /insights 文章區（英／繁／简）和第一篇〈5 things your small business website needs this year〉；入口在頁尾，首頁健檢表單加錨點 #free-website-check。Sony 通過內容和配圖後同意發佈。
