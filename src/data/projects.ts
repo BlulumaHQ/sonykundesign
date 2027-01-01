@@ -164,7 +164,7 @@ export const projects: Project[] = [
     year: 2026,
     featured: true,
     caseStudy: true,
-    liveUrl: "https://btn.bluluma.com/",
+    liveUrl: "https://btnpro.ca/",
   },
   // ── Standard Projects ──
   {
@@ -189,7 +189,7 @@ export const projects: Project[] = [
     type: "client",
     category: ["Web Design", "Branding"],
     year: 2025,
-    liveUrl: "http://littlemountain.bluluma.com/",
+    liveUrl: "https://littlemountaindental.ca/",
   },
   {
     slug: "friendly-dental",
@@ -225,7 +225,7 @@ export const projects: Project[] = [
     type: "client",
     category: ["Web Design", "Branding"],
     year: 2024,
-    liveUrl: "https://unity-tattoo.bluluma.com/",
+    liveUrl: "https://unity-tattoo.com/",
   },
   {
     slug: "nuera-nutra",
