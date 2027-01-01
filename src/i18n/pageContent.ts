@@ -781,7 +781,7 @@ export const pricingContent = {
       },
       {
         title: { en: "AI Receptionist", zh: "AI 電話接待" },
-        price: { en: "$1,250 + $20/month", zh: "$1,250 + $20/月" },
+        price: { en: "$788 + $20/month", zh: "$788 + $20/月" },
         body: {
           en: "An AI phone receptionist set up and trained on your business information. One-time setup, then $20/month for management. Vapi and Twilio accounts are opened under your own credit card.",
           zh: "AI 電話接待，依您的業務資訊完成設定與訓練。一次性設定費，之後每月 $20 管理費。Vapi 與 Twilio 帳號以您自己的信用卡申請。",
