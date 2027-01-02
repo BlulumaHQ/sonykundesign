@@ -17,6 +17,8 @@ interface Env {
 const TO = "sony@bluluma.com";
 const FROM = "Sonykun Design Website <noreply@send.sonykundesign.com>";
 const SITE = "Sonykun Design";
+import { replyLang } from "./reply-lang";
+
 const N8N_LEAD_WEBHOOK = "https://n8n-production-69d1bdd4.up.railway.app/webhook/lead?brand=Sonykun";
 const N8N_TIMEOUT_MS = 8000;
 const PLATFORM_HOST = /(^|\.)(lovable\.app|workers\.dev|pages\.dev|netlify\.app)$/i;
@@ -85,7 +87,8 @@ async function sendToN8n(req: Request, fields: Record<string, string>, name: str
     const res = await fetch(N8N_LEAD_WEBHOOK, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, phone: fields.phone || "", message, page: fields.source || req.headers.get("referer") || "" }),
+      body: JSON.stringify({ name, email, phone: fields.phone || "", message, page: fields.source || req.headers.get("referer") || "",
+        lang: replyLang(req.headers.get("referer") || "", fields.message || "", name, req.headers.get("accept-language") || "") }),
       signal: AbortSignal.timeout(N8N_TIMEOUT_MS),
     });
     if (!res.ok) console.error("n8n lead webhook failed", res.status);

@@ -32,7 +32,7 @@ describe("/api/contact", () => {
     expect((await post()).status).toBe(200);
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toContain("brand=Sonykun");
-    expect(calls[0].body).toEqual({ name: "Test Person", email: "test@example.com", phone: "000", message: "business: Cafe\nquote: 5 pages", page: "instant quote" });
+    expect(calls[0].body).toEqual({ name: "Test Person", email: "test@example.com", phone: "000", message: "business: Cafe\nquote: 5 pages", page: "instant quote", lang: "en" });
   });
   it.each([500, 404, "down"] as const)("falls back to email when n8n returns %s", async (n8n) => {
     fake(n8n);
